@@ -1,0 +1,4 @@
+[S2 jgcf unsigned qq-leaf t-loss-month] K3_lr0.001_l21e-05: best_epoch 2970 val 0.5954 test 0.5549 auc 0.5480 (333s)
+[S2 jgcf unsigned qq-leaf t-loss-month] K3_lr0.01_l20.0001: best_epoch 2999 val 0.6412 test 0.5295 auc 0.6024 (332s)
+[S2 jgcf unsigned qq-leaf t-loss-month] K3_lr0.01_l21e-05: best_epoch 2930 val 0.6489 test 0.5250 auc 0.5959 (329s)
+[S2 jgcf unsigned qq-leaf t-loss-month] REFIT K3_lr0.01_l21e-05 x 2931 epochs: test 0.6427 auc 0.6882 (186s)

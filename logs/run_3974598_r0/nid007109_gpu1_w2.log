@@ -1,0 +1,5 @@
+[S2 jgcf unsigned qq-none t-loss-week] K1_lr0.001_l20.0001: best_epoch 730 val 0.6944 test 0.6790 auc 0.7275 (193s)
+[S2 jgcf unsigned qq-none t-loss-week] K1_lr0.001_l21e-05: best_epoch 730 val 0.6940 test 0.6784 auc 0.7269 (192s)
+[S2 jgcf unsigned qq-none t-loss-week] K1_lr0.01_l20.0001: best_epoch 90 val 0.6952 test 0.6782 auc 0.7266 (192s)
+[S2 jgcf unsigned qq-none t-loss-week] K1_lr0.01_l21e-05: best_epoch 90 val 0.6952 test 0.6778 auc 0.7262 (192s)
+[S2 jgcf unsigned qq-none t-loss-week] K2_lr0.001_l20.0001: best_epoch 2810 val 0.7003 test 0.6742 auc 0.7303 (252s)

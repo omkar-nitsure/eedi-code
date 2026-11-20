@@ -1,0 +1,12 @@
+S1 lightgcn chosen on validation signed   qq-leaf    t-loss-week  acc 0.7018 vs IRT 0.6910: diff +0.0108 [95% +0.0085, +0.0131] Wilcoxon p 5.1e-19 | students better/worse/tied 1175/839/840
+S1 lightgcn signed plain        signed   qq-none    t-none       acc 0.6981 vs IRT 0.6910: diff +0.0070 [95% +0.0049, +0.0092] Wilcoxon p 3.1e-10 | students better/worse/tied 1126/885/843
+S1 lightgcn unsigned plain      unsigned qq-none    t-none       acc 0.6962 vs IRT 0.6910: diff +0.0052 [95% +0.0030, +0.0074] Wilcoxon p 4.4e-07 | students better/worse/tied 1123/938/793
+S1 jgcf chosen on validation    signed   qq-none    t-loss-week  acc 0.7009 vs IRT 0.6910: diff +0.0099 [95% +0.0077, +0.0121] Wilcoxon p 1.8e-18 | students better/worse/tied 1149/814/891
+S1 jgcf signed plain            signed   qq-none    t-none       acc 0.6985 vs IRT 0.6910: diff +0.0075 [95% +0.0056, +0.0093] Wilcoxon p 7.2e-16 | students better/worse/tied 1098/811/945
+S1 jgcf unsigned plain          unsigned qq-none    t-none       acc 0.6877 vs IRT 0.6910: diff -0.0033 [95% -0.0061, -0.0006] Wilcoxon p 2.4e-01 | students better/worse/tied 1075/1098/681
+S2 lightgcn chosen on validation signed   qq-none    t-loss-week  acc 0.7014 vs IRT 0.6920: diff +0.0094 [95% +0.0071, +0.0118] Wilcoxon p 5.6e-14 | students better/worse/tied 1173/873/808
+S2 lightgcn signed plain        signed   qq-none    t-none       acc 0.7000 vs IRT 0.6920: diff +0.0081 [95% +0.0060, +0.0101] Wilcoxon p 9.3e-15 | students better/worse/tied 1143/836/875
+S2 lightgcn unsigned plain      unsigned qq-none    t-none       acc 0.6995 vs IRT 0.6920: diff +0.0075 [95% +0.0055, +0.0095] Wilcoxon p 9.0e-13 | students better/worse/tied 1157/855/842
+S2 jgcf chosen on validation    signed   qq-none    t-loss-week  acc 0.7009 vs IRT 0.6920: diff +0.0089 [95% +0.0065, +0.0114] Wilcoxon p 2.6e-13 | students better/worse/tied 1188/883/783
+S2 jgcf signed plain            signed   qq-none    t-none       acc 0.7004 vs IRT 0.6920: diff +0.0084 [95% +0.0063, +0.0106] Wilcoxon p 1.9e-13 | students better/worse/tied 1190/893/771
+S2 jgcf unsigned plain          unsigned qq-none    t-none       acc 0.6954 vs IRT 0.6920: diff +0.0034 [95% +0.0012, +0.0056] Wilcoxon p 6.7e-05 | students better/worse/tied 1058/887/909

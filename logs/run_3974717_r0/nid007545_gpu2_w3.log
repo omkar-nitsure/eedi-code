@@ -1,0 +1,4 @@
+[S2 jgcf signed qq-leaf t-none] K3_lr0.001_l21e-05: best_epoch 2990 val 0.6687 test 0.6620 auc 0.7113 (344s)
+[S2 jgcf signed qq-leaf t-none] K3_lr0.01_l20.0001: best_epoch 2700 val 0.6910 test 0.6822 auc 0.7302 (345s)
+[S2 jgcf signed qq-leaf t-none] K3_lr0.01_l21e-05: best_epoch 1370 val 0.6891 test 0.6802 auc 0.7273 (343s)
+[S2 jgcf signed qq-leaf t-none] REFIT K1_lr0.001_l20.0001 x 431 epochs: test 0.6994 auc 0.7518 (35s)

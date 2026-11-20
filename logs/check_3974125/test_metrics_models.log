@@ -1,0 +1,7 @@
+ALL METRIC TESTS PASSED
+ok graph = WSDM graph (weights and propagation, with and without edge weights)
+ok signed / weighted propagation = dense reference
+ok LightGCN = WSDM LightGCNEncoder
+ok JGCF = WWW JGCFEncoder
+ok scores and initialisation
+ALL MODEL TESTS PASSED

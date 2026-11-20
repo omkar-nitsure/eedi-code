@@ -1,0 +1,9 @@
+usage: run_eedi.py [-h] [--out-root OUT_ROOT] [--setting {S1,S2}]
+                   [--model {lightgcn,jgcf}] [--design {unsigned,signed}]
+                   [--qq {none,jaccard,leaf}]
+                   [--temporal {none,loss-week,loss-month,edge-week,edge-month}]
+                   [--device DEVICE] [--threads THREADS] [--epochs EPOCHS]
+                   [--layers LAYERS [LAYERS ...]] [--lrs LRS [LRS ...]]
+                   [--l2s L2S [L2S ...]] [--no-refit] [--force]
+                   {prepare,baselines,variant,list-variants}
+run_eedi.py: error: argument --model: invalid choice: 'bogus' (choose from lightgcn, jgcf)

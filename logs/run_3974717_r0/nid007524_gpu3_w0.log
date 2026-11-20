@@ -1,0 +1,2 @@
+[S2 lightgcn unsigned qq-jaccard t-edge-week] K3_lr0.01_l21e-05: best_epoch 250 val 0.6583 test 0.6002 auc 0.6854 (288s)
+[S2 lightgcn unsigned qq-jaccard t-edge-week] REFIT K2_lr0.001_l20.0001 x 1231 epochs: test 0.6989 auc 0.7500 (102s)

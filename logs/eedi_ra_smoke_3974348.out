@@ -1,0 +1,6 @@
+node nid007652 start Wed Nov 18 21:49:51 CET 2026 PER_GPU=4 THREADS=8 OUT=outputs_smoke_ra TASKS=/users/onitsure/EEDI/jobs/tasks_smoke_ra.txt (8) CLAIM=/users/onitsure/EEDI/logs/claims_smoke_ra EXTRA='--epochs 5' CHECK_EPOCHS=5
+workers done Wed Nov 18 21:53:30 CET 2026: 8 of 8 tasks done; failures here: 0
+8 variants, 104 records checked
+CHECK_OK
+tables: exit 0
+end Wed Nov 18 21:53:39 CET 2026

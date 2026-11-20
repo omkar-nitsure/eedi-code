@@ -1,0 +1,10 @@
+== Wed Nov 18 23:20:41 CET 2026 job 3974605 restart 0 partition debug nodes nid[007032,007109,007300,007324] (4) PER_GPU=4 THREADS=8 OUT=outputs TASKS=/users/onitsure/EEDI/jobs/tasks_all.txt (120) CLAIM=/users/onitsure/EEDI/logs/claims EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=0 logs /users/onitsure/EEDI/logs/run_3974605_r0
+/users/onitsure/EEDI/jobs/claims.sh: line 38: /users/onitsure/EEDI/logs/claims/3/owner: Stale file handle
+/users/onitsure/EEDI/jobs/claims.sh: line 38: /users/onitsure/EEDI/logs/claims/3/owner: No such file or directory
+/users/onitsure/EEDI/jobs/claims.sh: line 38: /users/onitsure/EEDI/logs/claims/6/owner: No such file or directory
+/users/onitsure/EEDI/jobs/claims.sh: line 38: /users/onitsure/EEDI/logs/claims/8/owner: No such file or directory
+/users/onitsure/EEDI/jobs/claims.sh: line 38: /users/onitsure/EEDI/logs/claims/11/owner: No such file or directory
+/users/onitsure/EEDI/jobs/claims.sh: line 38: /users/onitsure/EEDI/logs/claims/11/owner: No such file or directory
+[2026-11-18T23:42:55.009] error: *** STEP 3974605.0 ON nid007032 CANCELLED AT 2026-11-18T23:42:55 DUE TO TIME LIMIT ***
+[2026-11-18T23:42:55.009] error: *** JOB 3974605 ON nid007032 CANCELLED AT 2026-11-18T23:42:55 DUE TO TIME LIMIT ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.

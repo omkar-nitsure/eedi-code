@@ -1,0 +1,1 @@
+[S2 jgcf unsigned qq-jaccard t-edge-month] REFIT K3_lr0.01_l21e-05 x 3000 epochs: test 0.6463 auc 0.6920 (77s)

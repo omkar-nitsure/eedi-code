@@ -1,0 +1,6 @@
+[S2 lightgcn signed qq-leaf t-edge-month] K1_lr0.001_l20.0001: best_epoch 580 val 0.7054 test 0.6958 auc 0.7464 (177s)
+[S2 lightgcn signed qq-leaf t-edge-month] K1_lr0.001_l21e-05: best_epoch 580 val 0.7055 test 0.6957 auc 0.7463 (176s)
+[S2 lightgcn signed qq-leaf t-edge-month] K1_lr0.01_l20.0001: best_epoch 70 val 0.7046 test 0.6945 auc 0.7445 (176s)
+[S2 lightgcn signed qq-leaf t-edge-month] K1_lr0.01_l21e-05: best_epoch 70 val 0.7047 test 0.6943 auc 0.7443 (185s)
+[S2 lightgcn signed qq-leaf t-edge-month] K2_lr0.001_l20.0001: best_epoch 1110 val 0.7059 test 0.6964 auc 0.7471 (239s)
+[S2 lightgcn signed qq-leaf t-edge-month] K2_lr0.001_l21e-05: best_epoch 990 val 0.7057 test 0.6968 auc 0.7475 (244s)

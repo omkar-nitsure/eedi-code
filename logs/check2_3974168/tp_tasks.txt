@@ -1,0 +1,16 @@
+--setting S2 --model lightgcn --design unsigned --qq none --temporal none
+--setting S2 --model lightgcn --design unsigned --qq none --temporal edge-week
+--setting S2 --model lightgcn --design unsigned --qq leaf --temporal none
+--setting S2 --model lightgcn --design unsigned --qq leaf --temporal edge-week
+--setting S2 --model lightgcn --design signed --qq none --temporal none
+--setting S2 --model lightgcn --design signed --qq none --temporal edge-week
+--setting S2 --model lightgcn --design signed --qq leaf --temporal none
+--setting S2 --model lightgcn --design signed --qq leaf --temporal edge-week
+--setting S2 --model jgcf --design unsigned --qq none --temporal none
+--setting S2 --model jgcf --design unsigned --qq none --temporal edge-week
+--setting S2 --model jgcf --design unsigned --qq leaf --temporal none
+--setting S2 --model jgcf --design unsigned --qq leaf --temporal edge-week
+--setting S2 --model jgcf --design signed --qq none --temporal none
+--setting S2 --model jgcf --design signed --qq none --temporal edge-week
+--setting S2 --model jgcf --design signed --qq leaf --temporal none
+--setting S2 --model jgcf --design signed --qq leaf --temporal edge-week

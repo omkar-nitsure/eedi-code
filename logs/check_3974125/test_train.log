@@ -1,0 +1,14 @@
+--- S1
+ok loss formula (BCE, temporal loss weights, ego L2) and hold-out fraction
+ok temporal weights and signs per stage
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/tests/test_train.py", line 127, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/tests/test_train.py", line 120, in main
+    test_determinism_and_label_independence(d, "trainonly")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/tests/test_train.py", line 82, in test_determinism_and_label_independence
+    assert np.array_equal(r1["test_logits"], r2["test_logits"]) and r1["curve"] == r2["curve"], "not deterministic"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not deterministic

@@ -1,0 +1,4 @@
+[S2 jgcf unsigned qq-leaf t-loss-week] K2_lr0.01_l20.0001: best_epoch 2870 val 0.6345 test 0.6091 auc 0.6440 (299s)
+[S2 jgcf unsigned qq-leaf t-loss-week] K2_lr0.01_l21e-05: best_epoch 2930 val 0.6419 test 0.6054 auc 0.6381 (298s)
+[S2 jgcf unsigned qq-leaf t-loss-week] K3_lr0.001_l20.0001: best_epoch 2910 val 0.5862 test 0.5450 auc 0.5357 (342s)
+[S2 jgcf unsigned qq-leaf t-loss-week] K3_lr0.001_l21e-05: best_epoch 2999 val 0.5900 test 0.5524 auc 0.5461 (345s)

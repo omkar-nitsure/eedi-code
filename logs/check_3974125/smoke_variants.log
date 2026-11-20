@@ -1,0 +1,2264 @@
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-none__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp120509.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-none__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp120507.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-leaf__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp120531.npz'
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq none --temporal loss-week
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-none__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp120511.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-leaf__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp120529.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-none__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp120515.npz'
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-none__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp120513.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-jaccard__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp120519.npz'
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-leaf__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp120530.npz'
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-leaf__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp120527.npz'
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-jaccard__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp120523.npz'
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-jaccard__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp120517.npz'
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-jaccard__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp120525.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-jaccard__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp120521.npz'
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq none --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq leaf --temporal edge-week
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq none --temporal loss-month
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq none --temporal edge-month
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq leaf --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq none --temporal edge-week
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq jaccard --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq leaf --temporal loss-week
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq jaccard --temporal loss-week
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq jaccard --temporal edge-month
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq leaf --temporal loss-month
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq jaccard --temporal loss-month
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-none__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp121173.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/unsigned/qq-leaf__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp121149.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-none__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp121164.npz'
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq none --temporal loss-week
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq none --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq leaf --temporal edge-month
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-none__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp121182.npz'
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-none__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp121198.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-leaf__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp121261.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-leaf__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp121270.npz'
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-none__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp121207.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-leaf__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp121279.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-jaccard__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp121216.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-jaccard__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp121252.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-jaccard__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp121243.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-jaccard__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp121234.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-jaccard__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp121225.npz'
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq none --temporal loss-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq none --temporal edge-week
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq leaf --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq jaccard --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq none --temporal edge-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq leaf --temporal loss-week
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq jaccard --temporal edge-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq jaccard --temporal loss-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq leaf --temporal loss-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq jaccard --temporal loss-week
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-leaf__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp121796.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/lightgcn/signed/qq-leaf__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp121798.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-none__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp121814.npz'
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-none__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp121834.npz'
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq leaf --temporal edge-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq leaf --temporal edge-week
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-none__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp121852.npz'
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq none --temporal none
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq none --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq none --temporal edge-week
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-none__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp121836.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-none__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp121864.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-jaccard__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp121927.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-jaccard__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp121882.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-jaccard__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp121912.npz'
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-jaccard__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp121873.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-leaf__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp121945.npz'
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-jaccard__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp121921.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-leaf__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp121943.npz'
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq none --temporal loss-month
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq none --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq jaccard --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq jaccard --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq jaccard --temporal loss-month
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq leaf --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq leaf --temporal none
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq jaccard --temporal none
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-leaf__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp122433.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-none__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp122457.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-none__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp122475.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-leaf__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp122455.npz'
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/unsigned/qq-leaf__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp122435.npz'
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq leaf --temporal loss-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq none --temporal none
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq none --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq leaf --temporal edge-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq leaf --temporal edge-month
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-none__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp122514.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-none__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp122491.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-leaf__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp122591.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-none__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp122523.npz'
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-jaccard__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp122569.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-jaccard__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp122560.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-jaccard__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp122579.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-jaccard__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp122551.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-jaccard__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp122582.npz'
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq none --temporal edge-week
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq none --temporal loss-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq none --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq leaf --temporal none
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq jaccard --temporal loss-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq jaccard --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq jaccard --temporal none
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq jaccard --temporal edge-month
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-leaf__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123091.npz'
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq leaf --temporal edge-week
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-none__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp123152.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-jaccard__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp123185.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-none__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123166.npz'
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq none --temporal loss-month
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-none__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp123175.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-jaccard__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123205.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-leaf__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp123108.npz'
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-none__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123142.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-none__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp123117.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-leaf__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123087.npz'
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S1/jgcf/signed/qq-leaf__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp123089.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-jaccard__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp123196.npz'
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-jaccard__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123194.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-jaccard__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp123214.npz'
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq jaccard --temporal none
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq none --temporal edge-week
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq none --temporal edge-month
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq none --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq leaf --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq leaf --temporal loss-month
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq none --temporal none
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq jaccard --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq leaf --temporal loss-week
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq jaccard --temporal loss-week
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq jaccard --temporal loss-month
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-leaf__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp123720.npz'
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq leaf --temporal none
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-leaf__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123734.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-leaf__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123757.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-leaf__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp123748.npz'
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq leaf --temporal loss-week
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq leaf --temporal loss-month
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq leaf --temporal edge-week
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/signed/qq-none__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp123781.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/unsigned/qq-leaf__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp123778.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/signed/qq-none__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp123806.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/signed/qq-none__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123797.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/signed/qq-none__t-edge-month/trainonly/K1_lr0.01_l20.0001.npz.tmp123817.npz'
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/signed/qq-none__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123815.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/signed/qq-jaccard__t-none/trainonly/K1_lr0.01_l20.0001.npz.tmp123833.npz'
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/signed/qq-jaccard__t-loss-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123835.npz'
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/signed/qq-jaccard__t-loss-month/trainonly/K1_lr0.01_l20.0001.npz.tmp123851.npz'
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    else:
+        ^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    tmp = f"{path}.tmp{os.getpid()}.npz"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_smoke/S2/lightgcn/signed/qq-jaccard__t-edge-week/trainonly/K1_lr0.01_l20.0001.npz.tmp123853.npz'
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq none --temporal none
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq leaf --temporal edge-month
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq none --temporal loss-month
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq jaccard --temporal none
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq none --temporal edge-week
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq jaccard --temporal loss-week
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq jaccard --temporal loss-month
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq none --temporal loss-week
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq none --temporal edge-month
+[S2 lightgcn signed qq-jaccard t-edge-month] K1_lr0.01_l20.0001: best_epoch 2 val 0.5226 test 0.5199 auc 0.5242 (3s)
+[S2 lightgcn signed qq-leaf t-none] K1_lr0.01_l20.0001: best_epoch 2 val 0.5208 test 0.5188 auc 0.5230 (4s)
+[S2 lightgcn signed qq-jaccard t-edge-month] K2_lr0.01_l20.0001: best_epoch 2 val 0.5374 test 0.5315 auc 0.5407 (3s)
+[S2 lightgcn signed qq-leaf t-none] K2_lr0.01_l20.0001: best_epoch 2 val 0.5356 test 0.5310 auc 0.5395 (3s)
+[S2 lightgcn signed qq-jaccard t-edge-month] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5355 auc 0.5478 (2s)
+[S2 lightgcn signed qq-leaf t-loss-month] K1_lr0.01_l20.0001: best_epoch 2 val 0.5175 test 0.5149 auc 0.5169 (7s)
+[S2 lightgcn signed qq-leaf t-loss-week] K1_lr0.01_l20.0001: best_epoch 2 val 0.5136 test 0.5090 auc 0.5120 (7s)
+[S2 lightgcn signed qq-leaf t-edge-week] K1_lr0.01_l20.0001: best_epoch 2 val 0.5222 test 0.5186 auc 0.5235 (7s)
+[S2 lightgcn signed qq-leaf t-edge-month] K1_lr0.01_l20.0001: best_epoch 2 val 0.5223 test 0.5199 auc 0.5242 (7s)
+[S2 lightgcn signed qq-leaf t-none] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5337 auc 0.5462 (2s)
+[S2 jgcf unsigned qq-none t-none] K1_lr0.01_l20.0001: best_epoch 0 val 0.5112 test 0.4994 auc 0.5846 (7s)
+[S2 lightgcn signed qq-leaf t-loss-week] K2_lr0.01_l20.0001: best_epoch 2 val 0.5226 test 0.5155 auc 0.5209 (3s)
+[S2 lightgcn signed qq-leaf t-loss-month] K2_lr0.01_l20.0001: best_epoch 2 val 0.5292 test 0.5219 auc 0.5292 (3s)
+[S2 jgcf unsigned qq-none t-loss-month] K1_lr0.01_l20.0001: best_epoch 0 val 0.5192 test 0.5061 auc 0.5751 (8s)
+[S2 jgcf unsigned qq-none t-loss-week] K1_lr0.01_l20.0001: best_epoch 0 val 0.5254 test 0.5121 auc 0.5638 (8s)
+[S2 jgcf unsigned qq-none t-edge-week] K1_lr0.01_l20.0001: best_epoch 2 val 0.5243 test 0.5108 auc 0.6276 (8s)
+[S2 jgcf unsigned qq-jaccard t-loss-week] K1_lr0.01_l20.0001: best_epoch 2 val 0.5169 test 0.5005 auc 0.6414 (8s)
+[S2 jgcf unsigned qq-none t-edge-month] K1_lr0.01_l20.0001: best_epoch 0 val 0.5129 test 0.5009 auc 0.5848 (8s)
+[S2 jgcf unsigned qq-jaccard t-none] K1_lr0.01_l20.0001: best_epoch 2 val 0.5107 test 0.4968 auc 0.6419 (8s)
+[S2 jgcf unsigned qq-jaccard t-loss-month] K1_lr0.01_l20.0001: best_epoch 2 val 0.5163 test 0.5007 auc 0.6472 (8s)
+[S2 lightgcn signed qq-leaf t-edge-week] K2_lr0.01_l20.0001: best_epoch 2 val 0.5365 test 0.5303 auc 0.5388 (3s)
+[S2 lightgcn signed qq-leaf t-edge-month] K2_lr0.01_l20.0001: best_epoch 2 val 0.5373 test 0.5319 auc 0.5407 (3s)
+[S2 jgcf unsigned qq-none t-none] K2_lr0.01_l20.0001: best_epoch 0 val 0.5026 test 0.4874 auc 0.5288 (4s)
+[S2 lightgcn signed qq-leaf t-loss-week] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5184 auc 0.5233 (3s)
+[S2 lightgcn signed qq-leaf t-loss-month] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5253 auc 0.5334 (3s)
+[S2 jgcf unsigned qq-none t-none] REFIT K1_lr0.01_l20.0001 x 1 epochs: test 0.4963 auc 0.5903 (1s)
+[S2 jgcf unsigned qq-none t-loss-week] K2_lr0.01_l20.0001: best_epoch 2 val 0.5031 test 0.4874 auc 0.5315 (4s)
+[S2 jgcf unsigned qq-none t-loss-month] K2_lr0.01_l20.0001: best_epoch 2 val 0.5031 test 0.4874 auc 0.5315 (4s)
+[S2 jgcf unsigned qq-none t-edge-month] K2_lr0.01_l20.0001: best_epoch 0 val 0.5026 test 0.4874 auc 0.5280 (4s)
+[S2 jgcf unsigned qq-jaccard t-loss-month] K2_lr0.01_l20.0001: best_epoch 2 val 0.5291 test 0.5290 auc 0.5586 (4s)
+[S2 jgcf unsigned qq-jaccard t-loss-week] K2_lr0.01_l20.0001: best_epoch 2 val 0.5321 test 0.5179 auc 0.5640 (4s)
+[S2 jgcf unsigned qq-none t-edge-week] K2_lr0.01_l20.0001: best_epoch 0 val 0.5026 test 0.4874 auc 0.5254 (4s)
+[S2 jgcf unsigned qq-jaccard t-none] K2_lr0.01_l20.0001: best_epoch 2 val 0.5210 test 0.5201 auc 0.5498 (4s)
+[S2 lightgcn signed qq-leaf t-edge-week] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5343 auc 0.5459 (3s)
+[S2 lightgcn signed qq-leaf t-edge-month] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5358 auc 0.5481 (3s)
+[S2 jgcf unsigned qq-none t-loss-week] REFIT K1_lr0.01_l20.0001 x 1 epochs: test 0.5107 auc 0.5626 (1s)
+[S2 jgcf unsigned qq-none t-loss-month] REFIT K1_lr0.01_l20.0001 x 1 epochs: test 0.5055 auc 0.5769 (1s)
+[S2 jgcf unsigned qq-none t-edge-month] REFIT K1_lr0.01_l20.0001 x 1 epochs: test 0.4972 auc 0.5888 (1s)
+[S2 jgcf unsigned qq-none t-edge-week] REFIT K1_lr0.01_l20.0001 x 3 epochs: test 0.5173 auc 0.6330 (2s)
+[S2 jgcf unsigned qq-jaccard t-none] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5354 auc 0.5569 (3s)
+[S2 jgcf unsigned qq-jaccard t-loss-week] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5259 auc 0.5672 (3s)
+[S2 jgcf unsigned qq-jaccard t-loss-month] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5339 auc 0.5633 (3s)
+[S2 jgcf unsigned qq-jaccard t-edge-week] K1_lr0.01_l20.0001: best_epoch 2 val 0.5391 test 0.5223 auc 0.6437 (4s)
+[S2 jgcf unsigned qq-jaccard t-edge-month] K1_lr0.01_l20.0001: best_epoch 2 val 0.5149 test 0.5002 auc 0.6413 (3s)
+[S2 jgcf unsigned qq-jaccard t-edge-week] K2_lr0.01_l20.0001: best_epoch 2 val 0.5190 test 0.5110 auc 0.5516 (3s)
+[S2 jgcf unsigned qq-jaccard t-edge-month] K2_lr0.01_l20.0001: best_epoch 2 val 0.5214 test 0.5170 auc 0.5503 (3s)
+[S2 jgcf unsigned qq-leaf t-none] K1_lr0.01_l20.0001: best_epoch 2 val 0.5059 test 0.4911 auc 0.6403 (4s)
+[S2 jgcf unsigned qq-leaf t-loss-month] K1_lr0.01_l20.0001: best_epoch 2 val 0.5121 test 0.4942 auc 0.6479 (3s)
+[S2 jgcf unsigned qq-leaf t-loss-week] K1_lr0.01_l20.0001: best_epoch 2 val 0.5128 test 0.4951 auc 0.6423 (4s)
+[S2 jgcf unsigned qq-leaf t-edge-week] K1_lr0.01_l20.0001: best_epoch 2 val 0.5373 test 0.5202 auc 0.6421 (3s)
+[S2 jgcf unsigned qq-jaccard t-edge-week] REFIT K1_lr0.01_l20.0001 x 3 epochs: test 0.5265 auc 0.6502 (2s)
+[S2 jgcf unsigned qq-jaccard t-edge-month] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5257 auc 0.5635 (3s)
+[S2 jgcf unsigned qq-leaf t-none] K2_lr0.01_l20.0001: best_epoch 2 val 0.5233 test 0.5203 auc 0.5420 (3s)
+[S2 jgcf unsigned qq-leaf t-loss-month] K2_lr0.01_l20.0001: best_epoch 2 val 0.5236 test 0.5213 auc 0.5448 (3s)
+[S2 jgcf unsigned qq-leaf t-loss-week] K2_lr0.01_l20.0001: best_epoch 2 val 0.5259 test 0.5200 auc 0.5492 (3s)
+[S2 jgcf unsigned qq-leaf t-edge-week] K2_lr0.01_l20.0001: best_epoch 2 val 0.5135 test 0.5101 auc 0.5431 (3s)
+[S2 jgcf signed qq-none t-none] K1_lr0.01_l20.0001: best_epoch 2 val 0.6651 test 0.6565 auc 0.7090 (6s)
+[S2 jgcf signed qq-none t-loss-week] K1_lr0.01_l20.0001: best_epoch 2 val 0.6698 test 0.6586 auc 0.7093 (6s)
+[S2 jgcf signed qq-none t-loss-month] K1_lr0.01_l20.0001: best_epoch 2 val 0.6688 test 0.6583 auc 0.7092 (6s)
+[S2 jgcf unsigned qq-leaf t-edge-month] K1_lr0.01_l20.0001: best_epoch 2 val 0.5130 test 0.4978 auc 0.6397 (6s)
+[S2 jgcf signed qq-none t-edge-month] K1_lr0.01_l20.0001: best_epoch 2 val 0.6699 test 0.6611 auc 0.7133 (5s)
+[S2 jgcf signed qq-none t-edge-week] K1_lr0.01_l20.0001: best_epoch 2 val 0.6723 test 0.6634 auc 0.7162 (6s)
+[S2 jgcf signed qq-jaccard t-loss-week] K1_lr0.01_l20.0001: best_epoch 2 val 0.6438 test 0.6349 auc 0.7013 (6s)
+[S2 jgcf signed qq-jaccard t-none] K1_lr0.01_l20.0001: best_epoch 0 val 0.6423 test 0.6249 auc 0.6789 (6s)
+[S2 jgcf unsigned qq-leaf t-none] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5309 auc 0.5460 (3s)
+[S2 jgcf unsigned qq-leaf t-edge-week] REFIT K1_lr0.01_l20.0001 x 3 epochs: test 0.5243 auc 0.6489 (2s)
+[S2 jgcf unsigned qq-leaf t-loss-week] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5229 auc 0.5517 (3s)
+[S2 jgcf unsigned qq-leaf t-loss-month] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5267 auc 0.5476 (3s)
+[S2 jgcf signed qq-none t-none] K2_lr0.01_l20.0001: best_epoch 0 val 0.6613 test 0.6555 auc 0.7088 (4s)
+[S2 jgcf signed qq-none t-loss-week] K2_lr0.01_l20.0001: best_epoch 0 val 0.6615 test 0.6542 auc 0.7091 (4s)
+[S2 jgcf signed qq-none t-loss-month] K2_lr0.01_l20.0001: best_epoch 0 val 0.6614 test 0.6552 auc 0.7088 (4s)
+[S2 jgcf unsigned qq-leaf t-edge-month] K2_lr0.01_l20.0001: best_epoch 2 val 0.5196 test 0.5104 auc 0.5420 (4s)
+[S2 jgcf signed qq-none t-edge-month] K2_lr0.01_l20.0001: best_epoch 0 val 0.6690 test 0.6641 auc 0.7147 (4s)
+[S2 jgcf signed qq-none t-edge-week] K2_lr0.01_l20.0001: best_epoch 0 val 0.6735 test 0.6685 auc 0.7175 (4s)
+[S2 jgcf signed qq-jaccard t-loss-week] K2_lr0.01_l20.0001: best_epoch 0 val 0.6355 test 0.6333 auc 0.6892 (4s)
+[S2 jgcf signed qq-jaccard t-none] K2_lr0.01_l20.0001: best_epoch 0 val 0.6337 test 0.6306 auc 0.6900 (4s)
+[S2 jgcf signed qq-jaccard t-none] REFIT K1_lr0.01_l20.0001 x 1 epochs: test 0.6332 auc 0.6886 (1s)
+[S2 jgcf signed qq-none t-edge-week] REFIT K2_lr0.01_l20.0001 x 1 epochs: test 0.6756 auc 0.7248 (1s)
+[S2 jgcf signed qq-none t-loss-month] REFIT K1_lr0.01_l20.0001 x 3 epochs: test 0.6685 auc 0.7193 (2s)
+[S2 jgcf signed qq-none t-loss-week] REFIT K1_lr0.01_l20.0001 x 3 epochs: test 0.6686 auc 0.7200 (2s)
+[S2 jgcf signed qq-none t-none] REFIT K1_lr0.01_l20.0001 x 3 epochs: test 0.6620 auc 0.7166 (2s)
+[S2 jgcf signed qq-jaccard t-loss-week] REFIT K1_lr0.01_l20.0001 x 3 epochs: test 0.6408 auc 0.7087 (2s)
+[S2 jgcf signed qq-none t-edge-month] REFIT K1_lr0.01_l20.0001 x 3 epochs: test 0.6673 auc 0.7215 (2s)
+[S2 jgcf unsigned qq-leaf t-edge-month] REFIT K2_lr0.01_l20.0001 x 3 epochs: test 0.5185 auc 0.5527 (3s)
+[S2 jgcf signed qq-jaccard t-edge-week] K1_lr0.01_l20.0001: best_epoch 0 val 0.6473 test 0.6326 auc 0.6877 (4s)
+[S2 jgcf signed qq-jaccard t-loss-month] K1_lr0.01_l20.0001: best_epoch 2 val 0.6390 test 0.6303 auc 0.6996 (4s)
+[S2 jgcf signed qq-leaf t-none] K1_lr0.01_l20.0001: best_epoch 0 val 0.6414 test 0.6263 auc 0.6806 (4s)
+[S2 jgcf signed qq-leaf t-loss-week] K1_lr0.01_l20.0001: best_epoch 2 val 0.6418 test 0.6315 auc 0.7011 (4s)
+[S2 jgcf signed qq-jaccard t-edge-month] K1_lr0.01_l20.0001: best_epoch 0 val 0.6458 test 0.6292 auc 0.6855 (4s)
+[S2 jgcf signed qq-leaf t-loss-month] K1_lr0.01_l20.0001: best_epoch 0 val 0.6383 test 0.6226 auc 0.6739 (4s)
+[S2 jgcf signed qq-jaccard t-edge-week] K2_lr0.01_l20.0001: best_epoch 0 val 0.6425 test 0.6388 auc 0.6952 (3s)
+[S2 jgcf signed qq-jaccard t-loss-month] K2_lr0.01_l20.0001: best_epoch 0 val 0.6351 test 0.6322 auc 0.6891 (3s)
+[S2 jgcf signed qq-jaccard t-edge-week] REFIT K1_lr0.01_l20.0001 x 1 epochs: test 0.6397 auc 0.6953 (1s)
+[S2 jgcf signed qq-leaf t-edge-week] K1_lr0.01_l20.0001: best_epoch 0 val 0.6468 test 0.6338 auc 0.6890 (3s)
+[S2 jgcf signed qq-leaf t-edge-month] K1_lr0.01_l20.0001: best_epoch 0 val 0.6451 test 0.6307 auc 0.6869 (3s)
+[S2 jgcf signed qq-jaccard t-loss-month] REFIT K1_lr0.01_l20.0001 x 3 epochs: test 0.6344 auc 0.7059 (2s)
+[S2 jgcf signed qq-leaf t-none] K2_lr0.01_l20.0001: best_epoch 0 val 0.6317 test 0.6284 auc 0.6886 (3s)
+[S2 jgcf signed qq-leaf t-loss-week] K2_lr0.01_l20.0001: best_epoch 0 val 0.6339 test 0.6314 auc 0.6872 (3s)
+[S2 jgcf signed qq-jaccard t-edge-month] K2_lr0.01_l20.0001: best_epoch 0 val 0.6398 test 0.6364 auc 0.6938 (4s)
+[S2 jgcf signed qq-leaf t-loss-month] K2_lr0.01_l20.0001: best_epoch 0 val 0.6333 test 0.6307 auc 0.6873 (3s)
+[S2 jgcf signed qq-leaf t-none] REFIT K1_lr0.01_l20.0001 x 1 epochs: test 0.6321 auc 0.6890 (1s)
+[S2 jgcf signed qq-leaf t-loss-month] REFIT K1_lr0.01_l20.0001 x 1 epochs: test 0.6312 auc 0.6856 (1s)
+[S2 jgcf signed qq-jaccard t-edge-month] REFIT K1_lr0.01_l20.0001 x 1 epochs: test 0.6387 auc 0.6940 (1s)
+[S2 jgcf signed qq-leaf t-loss-week] REFIT K1_lr0.01_l20.0001 x 3 epochs: test 0.6372 auc 0.7080 (2s)
+[S2 jgcf signed qq-leaf t-edge-week] K2_lr0.01_l20.0001: best_epoch 0 val 0.6405 test 0.6365 auc 0.6936 (3s)
+[S2 jgcf signed qq-leaf t-edge-month] K2_lr0.01_l20.0001: best_epoch 0 val 0.6379 test 0.6336 auc 0.6924 (3s)
+[S2 jgcf signed qq-leaf t-edge-week] REFIT K1_lr0.01_l20.0001 x 1 epochs: test 0.6401 auc 0.6955 (1s)
+[S2 jgcf signed qq-leaf t-edge-month] REFIT K1_lr0.01_l20.0001 x 1 epochs: test 0.6384 auc 0.6940 (1s)

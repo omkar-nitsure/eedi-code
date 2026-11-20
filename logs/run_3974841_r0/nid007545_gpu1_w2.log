@@ -1,0 +1,2 @@
+[S2 lightgcn signed qq-jaccard t-loss-week] K3_lr0.01_l21e-05: best_epoch 80 val 0.7086 test 0.6983 auc 0.7469 (295s)
+[S2 lightgcn signed qq-jaccard t-loss-week] REFIT K3_lr0.01_l21e-05 x 81 epochs: test 0.7026 auc 0.7548 (7s)

@@ -1,0 +1,4 @@
+[S2 jgcf unsigned qq-jaccard t-none] K2_lr0.01_l20.0001: best_epoch 740 val 0.6398 test 0.6038 auc 0.6497 (261s)
+[S2 jgcf unsigned qq-jaccard t-none] K2_lr0.01_l21e-05: best_epoch 2890 val 0.6424 test 0.5571 auc 0.6322 (260s)
+[S2 jgcf unsigned qq-jaccard t-none] K3_lr0.001_l20.0001: best_epoch 2990 val 0.5955 test 0.5647 auc 0.5790 (298s)
+[S2 jgcf unsigned qq-jaccard t-none] K3_lr0.001_l21e-05: best_epoch 2980 val 0.5975 test 0.5688 auc 0.5819 (325s)

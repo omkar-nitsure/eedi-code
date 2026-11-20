@@ -1,0 +1,7 @@
+[S2 lightgcn unsigned qq-none t-none] K1_lr0.001_l20.0001: best_epoch 1140 val 0.6343 test 0.5990 auc 0.6613 (146s)
+[S2 lightgcn unsigned qq-none t-none] K1_lr0.001_l21e-05: best_epoch 1080 val 0.6332 test 0.5988 auc 0.6633 (145s)
+[S2 lightgcn unsigned qq-none t-none] K1_lr0.01_l20.0001: best_epoch 160 val 0.6307 test 0.5938 auc 0.6464 (145s)
+[S2 lightgcn unsigned qq-none t-none] K1_lr0.01_l21e-05: best_epoch 170 val 0.6291 test 0.5925 auc 0.6412 (145s)
+[S2 lightgcn unsigned qq-none t-none] K2_lr0.001_l20.0001: best_epoch 1110 val 0.7047 test 0.6924 auc 0.7414 (187s)
+[S2 lightgcn unsigned qq-none t-none] K2_lr0.001_l21e-05: best_epoch 1110 val 0.7044 test 0.6921 auc 0.7409 (207s)
+[S2 lightgcn unsigned qq-none t-none] K2_lr0.01_l20.0001: best_epoch 130 val 0.7040 test 0.6907 auc 0.7393 (209s)

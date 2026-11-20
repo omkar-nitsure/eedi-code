@@ -1,0 +1,5 @@
+[S2 jgcf unsigned qq-leaf t-edge-month] K1_lr0.001_l20.0001: best_epoch 1510 val 0.6390 test 0.6041 auc 0.6588 (206s)
+[S2 jgcf unsigned qq-leaf t-edge-month] K1_lr0.001_l21e-05: best_epoch 1290 val 0.6387 test 0.6039 auc 0.6620 (205s)
+[S2 jgcf unsigned qq-leaf t-edge-month] K1_lr0.01_l20.0001: best_epoch 160 val 0.6470 test 0.6166 auc 0.6752 (205s)
+[S2 jgcf unsigned qq-leaf t-edge-month] K1_lr0.01_l21e-05: best_epoch 160 val 0.6468 test 0.6159 auc 0.6747 (210s)
+[S2 jgcf unsigned qq-leaf t-edge-month] K2_lr0.001_l20.0001: best_epoch 2990 val 0.6381 test 0.5611 auc 0.6362 (272s)

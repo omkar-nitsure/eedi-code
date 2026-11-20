@@ -1,0 +1,17 @@
+--setting S2 --model jgcf --design unsigned --qq jaccard --temporal none
+--setting S2 --model jgcf --design unsigned --qq jaccard --temporal loss-week
+--setting S2 --model jgcf --design unsigned --qq jaccard --temporal loss-month
+--setting S2 --model jgcf --design unsigned --qq jaccard --temporal edge-week
+--setting S2 --model jgcf --design unsigned --qq jaccard --temporal edge-month
+--setting S2 --model jgcf --design unsigned --qq leaf --temporal none
+--setting S2 --model jgcf --design unsigned --qq leaf --temporal loss-week
+--setting S2 --model jgcf --design unsigned --qq leaf --temporal loss-month
+--setting S1 --model bogus --design signed --qq none --temporal none
+--setting S1 --model jgcf --design unsigned --qq jaccard --temporal none
+--setting S1 --model jgcf --design unsigned --qq jaccard --temporal loss-week
+--setting S1 --model jgcf --design unsigned --qq jaccard --temporal loss-month
+--setting S1 --model jgcf --design unsigned --qq jaccard --temporal edge-week
+--setting S1 --model jgcf --design unsigned --qq jaccard --temporal edge-month
+--setting S1 --model jgcf --design unsigned --qq leaf --temporal none
+--setting S1 --model jgcf --design unsigned --qq leaf --temporal loss-week
+--setting S1 --model jgcf --design unsigned --qq leaf --temporal loss-month

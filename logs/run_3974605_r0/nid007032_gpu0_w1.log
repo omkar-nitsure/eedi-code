@@ -1,0 +1,4 @@
+[S2 jgcf signed qq-none t-edge-month] K2_lr0.001_l20.0001: best_epoch 2410 val 0.7064 test 0.7012 auc 0.7487 (284s)
+[S2 jgcf signed qq-none t-edge-month] K2_lr0.001_l21e-05: best_epoch 2230 val 0.7061 test 0.7008 auc 0.7486 (284s)
+[S2 jgcf signed qq-none t-edge-month] K2_lr0.01_l20.0001: best_epoch 330 val 0.7063 test 0.7012 auc 0.7487 (286s)
+[S2 jgcf signed qq-none t-edge-month] K2_lr0.01_l21e-05: best_epoch 340 val 0.7059 test 0.7014 auc 0.7489 (315s)

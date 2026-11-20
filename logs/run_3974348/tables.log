@@ -1,0 +1,109 @@
+# Eedi T34: right/wrong prediction, per-student accuracy
+
+Refit = main result; train-only = robustness check. Every choice (grid point, epoch, variant) is by train-only validation per-student accuracy.
+
+
+## S1
+
+### Baselines
+
+```
+      baseline  val_acc_student  trainonly_test_acc_student  trainonly_test_auc  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc
+always_correct           0.5026                      0.4874              0.5000                  0.4874                 0.4805          0.5000
+  student_rate           0.6272                      0.6185              0.6740                  0.6241                 0.6255          0.6781
+ question_rate           0.6249                      0.6176              0.6524                  0.6187                 0.6146          0.6559
+    irt (C=10)           0.6951                      0.6864              0.7360                  0.6910                 0.6900          0.7421
+```
+
+
+### Plain models (no question graph, no temporal weighting)
+
+```
+Empty DataFrame
+Columns: [model, design, qq, temporal, point, refit_epochs, val_acc_student, refit_test_acc_student, refit_test_acc_pooled, refit_test_auc, trainonly_test_acc_student]
+Index: []
+```
+
+
+### Variant chosen on validation, per model
+
+```
+   model design      qq   temporal              point  refit_epochs  val_acc_student  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc  trainonly_test_acc_student
+    jgcf signed jaccard loss-month  K1_lr0.01_l21e-05             5           0.6324                  0.6287                 0.6312          0.6989                      0.6228
+lightgcn signed    leaf  loss-week K3_lr0.01_l20.0001             5           0.5661                  0.5510                 0.5499          0.5721                      0.5519
+```
+
+
+### Variant chosen on validation, per model and edge design
+
+```
+   model   design      qq   temporal              point  refit_epochs  val_acc_student  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc  trainonly_test_acc_student
+    jgcf   signed jaccard loss-month  K1_lr0.01_l21e-05             5           0.6324                  0.6287                 0.6312          0.6989                      0.6228
+    jgcf unsigned    none edge-month K1_lr0.001_l21e-05             5           0.5234                  0.5114                 0.5083          0.5721                      0.5103
+lightgcn   signed    leaf  loss-week K3_lr0.01_l20.0001             5           0.5661                  0.5510                 0.5499          0.5721                      0.5519
+lightgcn unsigned jaccard       none K1_lr0.01_l20.0001             5           0.5452                  0.5383                 0.5362          0.5767                      0.5343
+```
+
+
+### All variants
+
+```
+   model   design      qq   temporal              point  refit_epochs  val_acc_student  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc  trainonly_test_acc_student
+    jgcf   signed jaccard loss-month  K1_lr0.01_l21e-05             5           0.6324                  0.6287                 0.6312          0.6989                      0.6228
+    jgcf unsigned    none edge-month K1_lr0.001_l21e-05             5           0.5234                  0.5114                 0.5083          0.5721                      0.5103
+lightgcn   signed    leaf  loss-week K3_lr0.01_l20.0001             5           0.5661                  0.5510                 0.5499          0.5721                      0.5519
+lightgcn unsigned jaccard       none K1_lr0.01_l20.0001             5           0.5452                  0.5383                 0.5362          0.5767                      0.5343
+```
+
+
+## S2
+
+### Baselines
+
+```
+      baseline  val_acc_student  trainonly_test_acc_student  trainonly_test_auc  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc
+always_correct           0.5026                      0.4874              0.5000                  0.4874                 0.4805          0.5000
+  student_rate           0.6272                      0.6185              0.6740                  0.6241                 0.6255          0.6781
+ question_rate           0.6254                      0.6211              0.6572                  0.6217                 0.6178          0.6583
+    irt (C=10)           0.6953                      0.6883              0.7391                  0.6919                 0.6912          0.7435
+```
+
+
+### Plain models (no question graph, no temporal weighting)
+
+```
+model   design   qq temporal              point  refit_epochs  val_acc_student  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc  trainonly_test_acc_student
+ jgcf unsigned none     none K1_lr0.001_l21e-05             5           0.5189                  0.5073                 0.5034          0.5976                      0.5057
+```
+
+
+### Variant chosen on validation, per model
+
+```
+   model design   qq   temporal              point  refit_epochs  val_acc_student  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc  trainonly_test_acc_student
+    jgcf signed leaf  edge-week K1_lr0.01_l20.0001             1           0.6468                  0.6401                 0.6423          0.6955                      0.6338
+lightgcn signed none edge-month K3_lr0.01_l20.0001             5           0.6042                  0.5976                 0.5930          0.6399                      0.5885
+```
+
+
+### Variant chosen on validation, per model and edge design
+
+```
+   model   design      qq   temporal              point  refit_epochs  val_acc_student  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc  trainonly_test_acc_student
+    jgcf   signed    leaf  edge-week K1_lr0.01_l20.0001             1           0.6468                  0.6401                 0.6423          0.6955                      0.6338
+    jgcf unsigned    none       none K1_lr0.001_l21e-05             5           0.5189                  0.5073                 0.5034          0.5976                      0.5057
+lightgcn   signed    none edge-month K3_lr0.01_l20.0001             5           0.6042                  0.5976                 0.5930          0.6399                      0.5885
+lightgcn unsigned jaccard loss-month K1_lr0.01_l20.0001             5           0.5476                  0.5378                 0.5338          0.5673                      0.5350
+```
+
+
+### All variants
+
+```
+   model   design      qq   temporal              point  refit_epochs  val_acc_student  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc  trainonly_test_acc_student
+    jgcf   signed    leaf  edge-week K1_lr0.01_l20.0001             1           0.6468                  0.6401                 0.6423          0.6955                      0.6338
+    jgcf unsigned    none       none K1_lr0.001_l21e-05             5           0.5189                  0.5073                 0.5034          0.5976                      0.5057
+lightgcn   signed    none edge-month K3_lr0.01_l20.0001             5           0.6042                  0.5976                 0.5930          0.6399                      0.5885
+lightgcn unsigned jaccard loss-month K1_lr0.01_l20.0001             5           0.5476                  0.5378                 0.5338          0.5673                      0.5350
+```
+

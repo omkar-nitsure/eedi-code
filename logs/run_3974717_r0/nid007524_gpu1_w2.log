@@ -1,0 +1,5 @@
+[S2 lightgcn signed qq-jaccard t-edge-month] K2_lr0.001_l21e-05: best_epoch 990 val 0.7060 test 0.6970 auc 0.7478 (269s)
+[S2 lightgcn signed qq-jaccard t-edge-month] K2_lr0.01_l20.0001: best_epoch 120 val 0.7053 test 0.6960 auc 0.7469 (209s)
+[S2 lightgcn signed qq-jaccard t-edge-month] K2_lr0.01_l21e-05: best_epoch 120 val 0.7053 test 0.6958 auc 0.7465 (196s)
+[S2 lightgcn signed qq-jaccard t-edge-month] K3_lr0.001_l20.0001: best_epoch 1510 val 0.7062 test 0.6973 auc 0.7482 (241s)
+[S2 lightgcn signed qq-jaccard t-edge-month] K3_lr0.001_l21e-05: best_epoch 1500 val 0.7064 test 0.6973 auc 0.7478 (241s)

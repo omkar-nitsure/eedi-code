@@ -1,0 +1,4 @@
+[S2 jgcf unsigned qq-none t-none] K3_lr0.001_l21e-05: best_epoch 2990 val 0.6450 test 0.5606 auc 0.6143 (321s)
+[S2 jgcf unsigned qq-none t-none] K3_lr0.01_l20.0001: best_epoch 2880 val 0.6873 test 0.6426 auc 0.6916 (321s)
+[S2 jgcf unsigned qq-none t-none] K3_lr0.01_l21e-05: best_epoch 2990 val 0.6892 test 0.6500 auc 0.7027 (321s)
+[S2 jgcf unsigned qq-none t-none] REFIT K2_lr0.01_l21e-05 x 2781 epochs: test 0.6954 auc 0.7467 (197s)

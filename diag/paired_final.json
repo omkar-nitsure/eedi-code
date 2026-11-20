@@ -1,0 +1,184 @@
+{
+ "final": {
+  "config": [
+   "S1",
+   "lightgcn",
+   "signed",
+   "none",
+   "loss-month"
+  ],
+  "hp": "K3_lr0.001_l20.0001 x 1441 epochs",
+  "acc_student": 0.7009858010158736,
+  "acc_pooled": 0.7008772921321937,
+  "auc": 0.7541443356274309,
+  "n_pairs": 115013,
+  "n_students": 2854
+ },
+ "comparisons": {
+  "irt (C=100)": {
+   "hp": "baseline",
+   "acc_student": 0.691037146416345,
+   "acc_pooled": 0.6900002608400789,
+   "auc": 0.7418063858418291,
+   "final_minus": 0.009948654599528593,
+   "ci95": [
+    0.007836230301706434,
+    0.01200975921193887
+   ],
+   "wilcoxon_p": 3.407631301860501e-19,
+   "final_better": 1154,
+   "final_worse": 812,
+   "tied": 888
+  },
+  "student_rate": {
+   "hp": "baseline",
+   "acc_student": 0.6240873510857444,
+   "acc_pooled": 0.6255205933242329,
+   "auc": 0.678053133547215,
+   "final_minus": 0.07689844993012904,
+   "ci95": [
+    0.07199210646876886,
+    0.08188783208367614
+   ],
+   "wilcoxon_p": 1.2414693323569002e-173,
+   "final_better": 1627,
+   "final_worse": 524,
+   "tied": 703
+  },
+  "question_rate": {
+   "hp": "baseline",
+   "acc_student": 0.6187149416016237,
+   "acc_pooled": 0.6146087833549251,
+   "auc": 0.6559431786651817,
+   "final_minus": 0.0822708594142498,
+   "ci95": [
+    0.07641473510153123,
+    0.08817980783298877
+   ],
+   "wilcoxon_p": 1.952546964423618e-155,
+   "final_better": 1791,
+   "final_worse": 672,
+   "tied": 391
+  },
+  "always_correct": {
+   "hp": "baseline",
+   "acc_student": 0.48740170743851385,
+   "acc_pooled": 0.48045003608287756,
+   "auc": 0.5,
+   "final_minus": 0.21358409357735958,
+   "ci95": [
+    0.20570635497655873,
+    0.22130160170093335
+   ],
+   "wilcoxon_p": 0.0,
+   "final_better": 2299,
+   "final_worse": 324,
+   "tied": 231
+  },
+  "LightGCN signed, plain (no QQ, no temporal)": {
+   "hp": "K3_lr0.001_l20.0001 x 1841 epochs",
+   "acc_student": 0.6980595174782727,
+   "acc_pooled": 0.6976863484997348,
+   "auc": 0.7508198442529176,
+   "final_minus": 0.002926283537600949,
+   "ci95": [
+    0.0015517032935456001,
+    0.00435916052725953
+   ],
+   "wilcoxon_p": 0.0007953346530681755,
+   "final_better": 825,
+   "final_worse": 695,
+   "tied": 1334
+  },
+  "LightGCN unsigned, plain": {
+   "hp": "K2_lr0.001_l20.0001 x 1281 epochs",
+   "acc_student": 0.6962313550448072,
+   "acc_pooled": 0.6958778572856982,
+   "auc": 0.7477270176225608,
+   "final_minus": 0.004754445971066249,
+   "ci95": [
+    0.003182837750219368,
+    0.006293269590654368
+   ],
+   "wilcoxon_p": 2.9139582050548584e-08,
+   "final_better": 923,
+   "final_worse": 715,
+   "tied": 1216
+  },
+  "LightGCN unsigned, no QQ, loss-month": {
+   "hp": "K2_lr0.001_l20.0001 x 961 epochs",
+   "acc_student": 0.6991713350955804,
+   "acc_pooled": 0.6987731821620164,
+   "auc": 0.7506235380969571,
+   "final_minus": 0.0018144659202931383,
+   "ci95": [
+    0.0008105660076141875,
+    0.0028177986990432827
+   ],
+   "wilcoxon_p": 0.0018736009086296492,
+   "final_better": 637,
+   "final_worse": 528,
+   "tied": 1689
+  },
+  "LightGCN signed, no QQ, loss-week": {
+   "hp": "K3_lr0.001_l20.0001 x 1291 epochs",
+   "acc_student": 0.701225123821117,
+   "acc_pooled": 0.7010424908488606,
+   "auc": 0.7542495729459846,
+   "final_minus": -0.0002393228052434735,
+   "ci95": [
+    -0.0015065951091359495,
+    0.0010595216176699192
+   ],
+   "wilcoxon_p": 0.7998118380635074,
+   "final_better": 704,
+   "final_worse": 694,
+   "tied": 1456
+  },
+  "LightGCN signed, leaf QQ, loss-week (best on val of all S1)": {
+   "hp": "K1_lr0.001_l20.0001 x 401 epochs",
+   "acc_student": 0.7018234676966053,
+   "acc_pooled": 0.7015554763374575,
+   "auc": 0.7542998716824745,
+   "final_minus": -0.0008376666807317823,
+   "ci95": [
+    -0.0021937280585207883,
+    0.0005096549575461201
+   ],
+   "wilcoxon_p": 0.5505278317557157,
+   "final_better": 733,
+   "final_worse": 736,
+   "tied": 1385
+  },
+  "JGCF signed, no QQ, loss-month": {
+   "hp": "K1_lr0.001_l21e-05 x 441 epochs",
+   "acc_student": 0.7001380345683731,
+   "acc_pooled": 0.700129550572544,
+   "auc": 0.7533485434338926,
+   "final_minus": 0.0008477664475003967,
+   "ci95": [
+    -0.00013960791716516178,
+    0.0018049612732054159
+   ],
+   "wilcoxon_p": 0.12591103039579954,
+   "final_better": 618,
+   "final_worse": 566,
+   "tied": 1670
+  },
+  "S2: LightGCN signed, no QQ, loss-month": {
+   "hp": "K1_lr0.001_l20.0001 x 431 epochs",
+   "acc_student": 0.7020059304509592,
+   "acc_pooled": 0.7018510950935981,
+   "auc": 0.7540213952408894,
+   "final_minus": -0.0010201294350856511,
+   "ci95": [
+    -0.00223801594591327,
+    0.0001945920179915805
+   ],
+   "wilcoxon_p": 0.19273954381862957,
+   "final_better": 723,
+   "final_worse": 760,
+   "tied": 1371
+  }
+ }
+}

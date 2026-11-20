@@ -1,0 +1,4 @@
+== Wed Nov 18 22:58:15 CET 2026 job 3974598 restart 0 partition debug nodes nid[007032,007109,007617,007666] (4) PER_GPU=4 THREADS=8 OUT=outputs TASKS=/users/onitsure/EEDI/jobs/tasks_all.txt (120) CLAIM=/users/onitsure/EEDI/logs/claims EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=0 logs /users/onitsure/EEDI/logs/run_3974598_r0
+[2026-11-18T23:20:22.005] error: *** STEP 3974598.0 ON nid007032 CANCELLED AT 2026-11-18T23:20:22 DUE TO TIME LIMIT ***
+[2026-11-18T23:20:22.005] error: *** JOB 3974598 ON nid007032 CANCELLED AT 2026-11-18T23:20:22 DUE TO TIME LIMIT ***
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.

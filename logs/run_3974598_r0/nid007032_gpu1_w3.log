@@ -1,0 +1,5 @@
+[S2 jgcf signed qq-jaccard t-loss-month] K1_lr0.001_l20.0001: best_epoch 370 val 0.7068 test 0.6964 auc 0.7467 (205s)
+[S2 jgcf signed qq-jaccard t-loss-month] K1_lr0.001_l21e-05: best_epoch 370 val 0.7068 test 0.6963 auc 0.7467 (204s)
+[S2 jgcf signed qq-jaccard t-loss-month] K1_lr0.01_l20.0001: best_epoch 50 val 0.7055 test 0.6939 auc 0.7430 (204s)
+[S2 jgcf signed qq-jaccard t-loss-month] K1_lr0.01_l21e-05: best_epoch 50 val 0.7054 test 0.6938 auc 0.7429 (204s)
+[S2 jgcf signed qq-jaccard t-loss-month] K2_lr0.001_l20.0001: best_epoch 1380 val 0.7021 test 0.6933 auc 0.7440 (275s)

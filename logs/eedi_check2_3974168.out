@@ -1,0 +1,23 @@
+node nid007647 start Wed Nov 18 20:57:17 CET 2026
+smoke: 120 refits, 0 failures
+120 variants, 360 records checked
+CHECK_OK
+GPU reproducibility (GPU0 vs GPU1, 400 epochs): IDENTICAL | elapsed 11.5 s | best_epoch 399 val 0.6653 test 0.6573
+16
+throughput: 16 variants (12 points + refit each) in 451 s with 4 processes per GPU; failures: 0
+16
+/var/spool/slurmd/job3974168/slurm_script: line 60: wait: pid 128745 is not a child of this shell
+ok loss formula (BCE, temporal loss weights, ego L2) and hold-out fraction
+ok temporal weights and signs per stage
+ok determinism and label independence (trainonly)
+ok determinism and label independence (refit)
+ok refit uses the last of `epochs` epochs
+--- S2
+ok loss formula (BCE, temporal loss weights, ego L2) and hold-out fraction
+ok temporal weights and signs per stage
+ok determinism and label independence (trainonly)
+ok determinism and label independence (refit)
+ok refit uses the last of `epochs` epochs
+ALL TRAINING TESTS PASSED
+/var/spool/slurmd/job3974168/slurm_script: line 61: kill: (128744) - No such process
+end Wed Nov 18 21:37:07 CET 2026

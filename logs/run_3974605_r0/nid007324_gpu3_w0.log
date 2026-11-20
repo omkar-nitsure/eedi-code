@@ -1,0 +1,6 @@
+[S2 lightgcn unsigned qq-leaf t-none] K2_lr0.01_l21e-05: best_epoch 130 val 0.7035 test 0.6887 auc 0.7356 (188s)
+[S2 lightgcn unsigned qq-leaf t-none] K3_lr0.001_l20.0001: best_epoch 2720 val 0.6428 test 0.5875 auc 0.6511 (226s)
+[S2 lightgcn unsigned qq-leaf t-none] K3_lr0.001_l21e-05: best_epoch 2580 val 0.6398 test 0.5861 auc 0.6474 (226s)
+[S2 lightgcn unsigned qq-leaf t-none] K3_lr0.01_l20.0001: best_epoch 260 val 0.6393 test 0.5903 auc 0.6628 (226s)
+[S2 lightgcn unsigned qq-leaf t-none] K3_lr0.01_l21e-05: best_epoch 250 val 0.6362 test 0.5897 auc 0.6599 (239s)
+[S2 lightgcn unsigned qq-leaf t-none] REFIT K2_lr0.001_l20.0001 x 1131 epochs: test 0.6989 auc 0.7491 (75s)

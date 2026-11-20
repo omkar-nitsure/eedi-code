@@ -1,0 +1,3 @@
+[S2 jgcf signed qq-none t-edge-week] K3_lr0.001_l20.0001: best_epoch 2830 val 0.7044 test 0.6990 auc 0.7488 (403s)
+[S2 jgcf signed qq-none t-edge-week] K3_lr0.001_l21e-05: best_epoch 2500 val 0.7034 test 0.6982 auc 0.7474 (431s)
+[S2 jgcf signed qq-none t-edge-week] K3_lr0.01_l20.0001: best_epoch 1680 val 0.7070 test 0.7005 auc 0.7510 (437s)

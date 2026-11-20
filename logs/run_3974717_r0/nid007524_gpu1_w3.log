@@ -1,0 +1,5 @@
+[S2 lightgcn signed qq-jaccard t-loss-week] K2_lr0.01_l20.0001: best_epoch 60 val 0.7080 test 0.6973 auc 0.7461 (255s)
+[S2 lightgcn signed qq-jaccard t-loss-week] K2_lr0.01_l21e-05: best_epoch 60 val 0.7077 test 0.6973 auc 0.7460 (203s)
+[S2 lightgcn signed qq-jaccard t-loss-week] K3_lr0.001_l20.0001: best_epoch 820 val 0.7082 test 0.6990 auc 0.7482 (214s)
+[S2 lightgcn signed qq-jaccard t-loss-week] K3_lr0.001_l21e-05: best_epoch 930 val 0.7082 test 0.6987 auc 0.7478 (231s)
+[S2 lightgcn signed qq-jaccard t-loss-week] K3_lr0.01_l20.0001: best_epoch 140 val 0.7085 test 0.6961 auc 0.7454 (231s)

@@ -1,0 +1,5 @@
+[S2 jgcf signed qq-leaf t-edge-week] K3_lr0.001_l20.0001: best_epoch 2970 val 0.6724 test 0.6610 auc 0.7119 (368s)
+[S2 jgcf signed qq-leaf t-edge-week] K3_lr0.001_l21e-05: best_epoch 2980 val 0.6738 test 0.6614 auc 0.7115 (367s)
+[S2 jgcf signed qq-leaf t-edge-week] K3_lr0.01_l20.0001: best_epoch 2500 val 0.6913 test 0.6767 auc 0.7232 (332s)
+[S2 jgcf signed qq-leaf t-edge-week] K3_lr0.01_l21e-05: best_epoch 1990 val 0.6881 test 0.6762 auc 0.7225 (85s)
+[S2 jgcf signed qq-leaf t-edge-week] REFIT K1_lr0.001_l20.0001 x 421 epochs: test 0.6989 auc 0.7521 (6s)

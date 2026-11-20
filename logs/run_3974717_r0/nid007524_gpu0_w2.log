@@ -1,0 +1,5 @@
+[S2 lightgcn unsigned qq-none t-loss-week] K2_lr0.01_l21e-05: best_epoch 130 val 0.7025 test 0.6838 auc 0.7303 (217s)
+[S2 lightgcn unsigned qq-none t-loss-week] K3_lr0.001_l20.0001: best_epoch 1640 val 0.6608 test 0.6188 auc 0.6943 (256s)
+[S2 lightgcn unsigned qq-none t-loss-week] K3_lr0.001_l21e-05: best_epoch 1520 val 0.6572 test 0.6169 auc 0.6924 (270s)
+[S2 lightgcn unsigned qq-none t-loss-week] K3_lr0.01_l20.0001: best_epoch 180 val 0.6571 test 0.6216 auc 0.6936 (272s)
+[S2 lightgcn unsigned qq-none t-loss-week] K3_lr0.01_l21e-05: best_epoch 180 val 0.6542 test 0.6154 auc 0.6860 (272s)

@@ -1,0 +1,3 @@
+[S2 jgcf unsigned qq-leaf t-edge-week] K3_lr0.001_l21e-05: best_epoch 2980 val 0.5729 test 0.5353 auc 0.5620 (361s)
+[S2 jgcf unsigned qq-leaf t-edge-week] K3_lr0.01_l20.0001: best_epoch 2950 val 0.6545 test 0.5134 auc 0.5395 (369s)
+[S2 jgcf unsigned qq-leaf t-edge-week] K3_lr0.01_l21e-05: best_epoch 2940 val 0.6568 test 0.5115 auc 0.5249 (373s)

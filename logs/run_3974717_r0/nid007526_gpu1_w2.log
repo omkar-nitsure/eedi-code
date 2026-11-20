@@ -1,0 +1,7 @@
+[S2 lightgcn unsigned qq-none t-edge-week] K2_lr0.01_l20.0001: best_epoch 140 val 0.7050 test 0.6880 auc 0.7390 (164s)
+[S2 lightgcn unsigned qq-none t-edge-week] K2_lr0.01_l21e-05: best_epoch 130 val 0.7045 test 0.6886 auc 0.7392 (163s)
+[S2 lightgcn unsigned qq-none t-edge-week] K3_lr0.001_l20.0001: best_epoch 2100 val 0.6562 test 0.5910 auc 0.6851 (203s)
+[S2 lightgcn unsigned qq-none t-edge-week] K3_lr0.001_l21e-05: best_epoch 1980 val 0.6533 test 0.5909 auc 0.6843 (205s)
+[S2 lightgcn unsigned qq-none t-edge-week] K3_lr0.01_l20.0001: best_epoch 250 val 0.6598 test 0.5991 auc 0.6887 (210s)
+[S2 lightgcn unsigned qq-none t-edge-week] K3_lr0.01_l21e-05: best_epoch 240 val 0.6567 test 0.5976 auc 0.6861 (210s)
+[S2 lightgcn unsigned qq-none t-edge-week] REFIT K2_lr0.001_l20.0001 x 1141 epochs: test 0.6990 auc 0.7507 (43s)

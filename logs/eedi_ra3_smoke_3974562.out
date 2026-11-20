@@ -1,0 +1,7 @@
+== Wed Nov 18 22:45:50 CET 2026 job 3974562 restart 0 partition debug nodes nid[007400,007652] (2) PER_GPU=4 THREADS=8 OUT=outputs_smoke_ra3 TASKS=/users/onitsure/EEDI/jobs/tasks_smoke_ra3.txt (17) CLAIM=/users/onitsure/EEDI/logs/claims_smoke_ra3 EXTRA='--epochs 3' CHECK_EPOCHS=3 STOP_CLAIMING_AFTER=0 logs /users/onitsure/EEDI/logs/run_3974562_r0
+nid007400: workers done Wed Nov 18 22:46:55 CET 2026
+nid007652: workers done Wed Nov 18 22:47:09 CET 2026
+srun exit 0 Wed Nov 18 22:47:09 CET 2026
+Wed Nov 18 22:52:10 CET 2026: 16 of 17 tasks done; failures in this job: 3
+final check not run by this job (unfinished tasks or baselines, or already done by another job)
+== end Wed Nov 18 22:52:10 CET 2026

@@ -1,0 +1,4 @@
+[S2 jgcf unsigned qq-none t-edge-week] K3_lr0.001_l21e-05: best_epoch 2900 val 0.6664 test 0.5844 auc 0.6210 (339s)
+[S2 jgcf unsigned qq-none t-edge-week] K3_lr0.01_l20.0001: best_epoch 2990 val 0.6969 test 0.6022 auc 0.6552 (338s)
+[S2 jgcf unsigned qq-none t-edge-week] K3_lr0.01_l21e-05: best_epoch 2950 val 0.6991 test 0.6202 auc 0.6676 (338s)
+[S2 jgcf unsigned qq-none t-edge-week] REFIT K1_lr0.001_l20.0001 x 751 epochs: test 0.6960 auc 0.7469 (47s)

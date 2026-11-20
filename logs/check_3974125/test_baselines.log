@@ -1,0 +1,5 @@
+  S1 trainonly: always 0.4874 student 0.6185 question 0.6176 (test questions without training answers: 0)
+  S1 refit: always 0.4874 student 0.6241 question 0.6187 (test questions without training answers: 0)
+  S2 trainonly: always 0.4874 student 0.6185 question 0.6211 (test questions without training answers: 0)
+  S2 refit: always 0.4874 student 0.6241 question 0.6217 (test questions without training answers: 0)
+ALL BASELINE TESTS PASSED

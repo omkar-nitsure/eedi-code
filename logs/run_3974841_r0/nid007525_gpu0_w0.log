@@ -1,0 +1,2 @@
+[S2 lightgcn signed qq-none t-edge-week] K3_lr0.01_l21e-05: best_epoch 160 val 0.7060 test 0.6967 auc 0.7478 (181s)
+[S2 lightgcn signed qq-none t-edge-week] REFIT K3_lr0.001_l20.0001 x 1701 epochs: test 0.7000 auc 0.7532 (44s)

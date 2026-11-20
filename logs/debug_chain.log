@@ -1,0 +1,6 @@
+22:54:15 submitted eedi_dbg3 = 3974598 (tasks done 0, running elsewhere 0 nodes)
+22:55:27 submitted eedi_dbg4 = 3974605 (tasks done 0, running elsewhere 0 nodes)
+23:21:13 submitted eedi_dbg5 = 3974717 (tasks done 0, held by preemptable/normal 56, left for debug 64)
+23:43:26 submitted eedi_dbg6 = 3974841 (tasks done 7, held by preemptable/normal 56, left for debug 57)
+00:05:40 submitted eedi_dbg7 = 3974976 (tasks done 84, held by preemptable/normal 15, left for debug 21)
+00:14:43 all tasks done: chain stops

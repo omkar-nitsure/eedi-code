@@ -1,0 +1,5 @@
+[S1 jgcf unsigned qq-jaccard t-loss-week] K1_lr0.001_l20.0001: best_epoch 230 val 0.6419 test 0.6124 auc 0.6897 (198s)
+[S1 jgcf unsigned qq-jaccard t-loss-week] K1_lr0.001_l21e-05: best_epoch 230 val 0.6417 test 0.6125 auc 0.6891 (197s)
+[S1 jgcf unsigned qq-jaccard t-loss-week] K1_lr0.01_l20.0001: best_epoch 40 val 0.6401 test 0.6101 auc 0.6761 (199s)
+[S1 jgcf unsigned qq-jaccard t-loss-week] K1_lr0.01_l21e-05: best_epoch 40 val 0.6400 test 0.6103 auc 0.6757 (216s)
+[S1 jgcf unsigned qq-jaccard t-loss-week] K2_lr0.001_l20.0001: best_epoch 1980 val 0.6258 test 0.5846 auc 0.6120 (266s)

@@ -1,0 +1,11 @@
+ok split_cuts
+  split shares (train, val, test): median [0.8 0.1 0.1] min [0.6192 0.012  0.0078] max [0.8571 0.3038 0.2539]
+ok students and split
+ok stages
+/users/onitsure/EEDI/tests/test_data.py:111: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`).Please use a specific unit instead.
+  ref2[[1, 4]] = np.datetime64("NaT")
+ok temporal weights
+  question-question: leaf {'n_pairs': 13124, 'density': 0.03111272316930641}, jaccard {'jaccard_threshold': 1.0, 'n_pairs': 11317, 'density': 0.026828915582676065} (= WWW's rule, 11317 pairs)
+  question-question: leaf {'n_pairs': 13477, 'density': 0.030023748100820268}, jaccard {'jaccard_threshold': 1.0, 'n_pairs': 11670, 'density': 0.025998155400799326} (= WWW's rule, 11670 pairs)
+ok question-question rules
+ALL DATA TESTS PASSED

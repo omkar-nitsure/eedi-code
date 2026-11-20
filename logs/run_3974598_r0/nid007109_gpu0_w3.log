@@ -1,0 +1,5 @@
+[S2 jgcf unsigned qq-none t-edge-week] K1_lr0.001_l20.0001: best_epoch 750 val 0.7018 test 0.6778 auc 0.7328 (200s)
+[S2 jgcf unsigned qq-none t-edge-week] K1_lr0.001_l21e-05: best_epoch 750 val 0.7017 test 0.6775 auc 0.7326 (199s)
+[S2 jgcf unsigned qq-none t-edge-week] K1_lr0.01_l20.0001: best_epoch 90 val 0.7015 test 0.6777 auc 0.7326 (199s)
+[S2 jgcf unsigned qq-none t-edge-week] K1_lr0.01_l21e-05: best_epoch 100 val 0.7013 test 0.6794 auc 0.7310 (199s)
+[S2 jgcf unsigned qq-none t-edge-week] K2_lr0.001_l20.0001: best_epoch 2600 val 0.6933 test 0.6334 auc 0.6930 (263s)

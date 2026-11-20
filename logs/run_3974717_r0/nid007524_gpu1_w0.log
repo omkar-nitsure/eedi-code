@@ -1,0 +1,2 @@
+[S2 lightgcn unsigned qq-jaccard t-loss-month] K3_lr0.01_l21e-05: best_epoch 180 val 0.6458 test 0.6105 auc 0.6890 (260s)
+[S2 lightgcn unsigned qq-jaccard t-loss-month] REFIT K2_lr0.001_l20.0001 x 1131 epochs: test 0.6996 auc 0.7513 (78s)

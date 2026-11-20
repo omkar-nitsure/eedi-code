@@ -1,0 +1,1 @@
+[S1 jgcf unsigned qq-jaccard t-loss-month] REFIT K3_lr0.01_l21e-05 x 2961 epochs: test 0.6463 auc 0.6907 (64s)

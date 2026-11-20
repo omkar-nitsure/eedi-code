@@ -1,0 +1,6 @@
+== Wed Nov 18 23:18:54 CET 2026 job 3974584 restart 0 partition preemptable nodes nid006078 (1) PER_GPU=4 THREADS=8 OUT=outputs TASKS=/users/onitsure/EEDI/jobs/tasks_all.txt (120) CLAIM=/users/onitsure/EEDI/logs/claims EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=0 logs /users/onitsure/EEDI/logs/run_3974584_r0
+nid006078: workers done Thu Nov 19 00:09:36 CET 2026
+srun exit 0 Thu Nov 19 00:09:36 CET 2026
+Thu Nov 19 00:09:36 CET 2026: 113 of 120 tasks done; failures in this job: 0
+final check not run by this job (unfinished tasks or baselines, or already done by another job)
+== end Thu Nov 19 00:09:36 CET 2026

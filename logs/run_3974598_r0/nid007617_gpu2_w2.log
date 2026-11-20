@@ -1,0 +1,6 @@
+[S2 lightgcn unsigned qq-none t-edge-month] K1_lr0.001_l20.0001: best_epoch 1080 val 0.6423 test 0.6073 auc 0.6785 (161s)
+[S2 lightgcn unsigned qq-none t-edge-month] K1_lr0.001_l21e-05: best_epoch 1050 val 0.6415 test 0.6070 auc 0.6786 (161s)
+[S2 lightgcn unsigned qq-none t-edge-month] K1_lr0.01_l20.0001: best_epoch 120 val 0.6446 test 0.6101 auc 0.6815 (161s)
+[S2 lightgcn unsigned qq-none t-edge-month] K1_lr0.01_l21e-05: best_epoch 120 val 0.6428 test 0.6088 auc 0.6799 (163s)
+[S2 lightgcn unsigned qq-none t-edge-month] K2_lr0.001_l20.0001: best_epoch 1210 val 0.7048 test 0.6917 auc 0.7410 (214s)
+[S2 lightgcn unsigned qq-none t-edge-month] K2_lr0.001_l21e-05: best_epoch 1080 val 0.7046 test 0.6916 auc 0.7414 (222s)

@@ -1,0 +1,6 @@
+[S2 jgcf unsigned qq-jaccard t-none] K1_lr0.001_l20.0001: best_epoch 1360 val 0.6335 test 0.5929 auc 0.6442 (188s)
+[S2 jgcf unsigned qq-jaccard t-none] K1_lr0.001_l21e-05: best_epoch 1550 val 0.6334 test 0.5929 auc 0.6408 (187s)
+[S2 jgcf unsigned qq-jaccard t-none] K1_lr0.01_l20.0001: best_epoch 160 val 0.6429 test 0.6089 auc 0.6617 (187s)
+[S2 jgcf unsigned qq-jaccard t-none] K1_lr0.01_l21e-05: best_epoch 160 val 0.6429 test 0.6086 auc 0.6611 (187s)
+[S2 jgcf unsigned qq-jaccard t-none] K2_lr0.001_l20.0001: best_epoch 2690 val 0.6394 test 0.6065 auc 0.6426 (238s)
+[S2 jgcf unsigned qq-jaccard t-none] K2_lr0.001_l21e-05: best_epoch 2460 val 0.6400 test 0.6079 auc 0.6425 (254s)

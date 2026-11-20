@@ -1,0 +1,170 @@
+{
+ "S1 lightgcn chosen on validation": {
+  "variant": "signed qq-leaf t-loss-week",
+  "acc": 0.7018234676966053,
+  "irt": 0.691037146416345,
+  "diff": 0.010786321280260375,
+  "ci95": [
+   0.00847032737730708,
+   0.013101929217727222
+  ],
+  "wilcoxon_p": 5.061500696357316e-19,
+  "better": 1175,
+  "worse": 839,
+  "tied": 840
+ },
+ "S1 lightgcn signed plain": {
+  "variant": "signed qq-none t-none",
+  "acc": 0.6980595174782727,
+  "irt": 0.691037146416345,
+  "diff": 0.007022371061927644,
+  "ci95": [
+   0.004902735308385775,
+   0.009222533156724048
+  ],
+  "wilcoxon_p": 3.0562382545944957e-10,
+  "better": 1126,
+  "worse": 885,
+  "tied": 843
+ },
+ "S1 lightgcn unsigned plain": {
+  "variant": "unsigned qq-none t-none",
+  "acc": 0.6962313550448072,
+  "irt": 0.691037146416345,
+  "diff": 0.0051942086284623434,
+  "ci95": [
+   0.003005990655460455,
+   0.007360921596112186
+  ],
+  "wilcoxon_p": 4.40941659763437e-07,
+  "better": 1123,
+  "worse": 938,
+  "tied": 793
+ },
+ "S1 jgcf chosen on validation": {
+  "variant": "signed qq-none t-loss-week",
+  "acc": 0.7009432540804404,
+  "irt": 0.691037146416345,
+  "diff": 0.009906107664095531,
+  "ci95": [
+   0.007735117962222944,
+   0.012065180438928414
+  ],
+  "wilcoxon_p": 1.781110722646058e-18,
+  "better": 1149,
+  "worse": 814,
+  "tied": 891
+ },
+ "S1 jgcf signed plain": {
+  "variant": "signed qq-none t-none",
+  "acc": 0.6985071807117377,
+  "irt": 0.691037146416345,
+  "diff": 0.007470034295392706,
+  "ci95": [
+   0.005621035295622596,
+   0.009331646423704779
+  ],
+  "wilcoxon_p": 7.224900976816564e-16,
+  "better": 1098,
+  "worse": 811,
+  "tied": 945
+ },
+ "S1 jgcf unsigned plain": {
+  "variant": "unsigned qq-none t-none",
+  "acc": 0.6877270244691509,
+  "irt": 0.691037146416345,
+  "diff": -0.003310121947194068,
+  "ci95": [
+   -0.006096235505717573,
+   -0.0005938812999211547
+  ],
+  "wilcoxon_p": 0.23565065146277353,
+  "better": 1075,
+  "worse": 1098,
+  "tied": 681
+ },
+ "S2 lightgcn chosen on validation": {
+  "variant": "signed qq-none t-loss-week",
+  "acc": 0.701398342294289,
+  "irt": 0.6919621008104571,
+  "diff": 0.009436241483831861,
+  "ci95": [
+   0.007091745374616783,
+   0.011771559347360764
+  ],
+  "wilcoxon_p": 5.590698377700486e-14,
+  "better": 1173,
+  "worse": 873,
+  "tied": 808
+ },
+ "S2 lightgcn signed plain": {
+  "variant": "signed qq-none t-none",
+  "acc": 0.7000156323688264,
+  "irt": 0.6919621008104571,
+  "diff": 0.008053531558369334,
+  "ci95": [
+   0.006029145685062264,
+   0.0100752989102165
+  ],
+  "wilcoxon_p": 9.278597204778662e-15,
+  "better": 1143,
+  "worse": 836,
+  "tied": 875
+ },
+ "S2 lightgcn unsigned plain": {
+  "variant": "unsigned qq-none t-none",
+  "acc": 0.6994623563443574,
+  "irt": 0.6919621008104571,
+  "diff": 0.0075002555339003,
+  "ci95": [
+   0.005495344420393132,
+   0.00950338012266195
+  ],
+  "wilcoxon_p": 9.035581696293631e-13,
+  "better": 1157,
+  "worse": 855,
+  "tied": 842
+ },
+ "S2 jgcf chosen on validation": {
+  "variant": "signed qq-none t-loss-week",
+  "acc": 0.7008789832987492,
+  "irt": 0.6919621008104571,
+  "diff": 0.008916882488292121,
+  "ci95": [
+   0.006543171907711395,
+   0.011392161596322043
+  ],
+  "wilcoxon_p": 2.6341304257100987e-13,
+  "better": 1188,
+  "worse": 883,
+  "tied": 783
+ },
+ "S2 jgcf signed plain": {
+  "variant": "signed qq-none t-none",
+  "acc": 0.7003714805839588,
+  "irt": 0.6919621008104571,
+  "diff": 0.008409379773501775,
+  "ci95": [
+   0.006286197401269328,
+   0.010581903600727263
+  ],
+  "wilcoxon_p": 1.8567059859177037e-13,
+  "better": 1190,
+  "worse": 893,
+  "tied": 771
+ },
+ "S2 jgcf unsigned plain": {
+  "variant": "unsigned qq-none t-none",
+  "acc": 0.6954013502883338,
+  "irt": 0.6919621008104571,
+  "diff": 0.0034392494778767465,
+  "ci95": [
+   0.0012063149552596197,
+   0.005622088874042412
+  ],
+  "wilcoxon_p": 6.744891167890966e-05,
+  "better": 1058,
+  "worse": 887,
+  "tied": 909
+ }
+}

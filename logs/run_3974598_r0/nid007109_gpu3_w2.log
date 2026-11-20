@@ -1,0 +1,5 @@
+[S2 jgcf unsigned qq-none t-loss-month] K1_lr0.001_l20.0001: best_epoch 730 val 0.6968 test 0.6806 auc 0.7311 (205s)
+[S2 jgcf unsigned qq-none t-loss-month] K1_lr0.001_l21e-05: best_epoch 710 val 0.6962 test 0.6804 auc 0.7308 (204s)
+[S2 jgcf unsigned qq-none t-loss-month] K1_lr0.01_l20.0001: best_epoch 90 val 0.6993 test 0.6827 auc 0.7313 (210s)
+[S2 jgcf unsigned qq-none t-loss-month] K1_lr0.01_l21e-05: best_epoch 90 val 0.6989 test 0.6824 auc 0.7310 (217s)
+[S2 jgcf unsigned qq-none t-loss-month] K2_lr0.001_l20.0001: best_epoch 2900 val 0.6988 test 0.6779 auc 0.7317 (261s)

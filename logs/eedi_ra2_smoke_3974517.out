@@ -1,0 +1,9 @@
+== Wed Nov 18 22:38:01 CET 2026 job 3974517 restart 0 partition debug nodes nid[007406,007652] (2) PER_GPU=4 THREADS=8 OUT=outputs_smoke_ra2 TASKS=/users/onitsure/EEDI/jobs/tasks_smoke_ra.txt (8) CLAIM=/users/onitsure/EEDI/logs/claims_smoke_ra2 EXTRA='--epochs 5' CHECK_EPOCHS=5 STOP_CLAIMING_AFTER=0 logs /users/onitsure/EEDI/logs/run_3974517_r0
+nid007406: workers done Wed Nov 18 22:38:31 CET 2026
+nid007652: workers done Wed Nov 18 22:39:12 CET 2026
+srun exit 0 Wed Nov 18 22:39:12 CET 2026
+Wed Nov 18 22:44:12 CET 2026: 8 of 8 tasks done; failures in this job: 0
+8 variants, 104 records checked
+CHECK_OK
+tables: exit 0
+== end Wed Nov 18 22:44:22 CET 2026

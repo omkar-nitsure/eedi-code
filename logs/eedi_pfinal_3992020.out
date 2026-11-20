@@ -1,0 +1,13 @@
+FINAL ('S1', 'lightgcn', 'signed', 'none', 'loss-month') (K3_lr0.001_l20.0001 x 1441 epochs): acc/student 0.7010 pooled 0.7009 auc 0.7541
+irt (C=100)                                                    acc/st 0.6910 pooled 0.6900 auc 0.7418 | final - this +0.0099 [95% +0.0078, +0.0120] p 3.4e-19 | students final better/worse/tied 1154/812/888
+student_rate                                                   acc/st 0.6241 pooled 0.6255 auc 0.6781 | final - this +0.0769 [95% +0.0720, +0.0819] p 1.2e-173 | students final better/worse/tied 1627/524/703
+question_rate                                                  acc/st 0.6187 pooled 0.6146 auc 0.6559 | final - this +0.0823 [95% +0.0764, +0.0882] p 2.0e-155 | students final better/worse/tied 1791/672/391
+always_correct                                                 acc/st 0.4874 pooled 0.4805 auc 0.5000 | final - this +0.2136 [95% +0.2057, +0.2213] p 0.0e+00 | students final better/worse/tied 2299/324/231
+LightGCN signed, plain (no QQ, no temporal)                    acc/st 0.6981 pooled 0.6977 auc 0.7508 | final - this +0.0029 [95% +0.0016, +0.0044] p 8.0e-04 | students final better/worse/tied 825/695/1334
+LightGCN unsigned, plain                                       acc/st 0.6962 pooled 0.6959 auc 0.7477 | final - this +0.0048 [95% +0.0032, +0.0063] p 2.9e-08 | students final better/worse/tied 923/715/1216
+LightGCN unsigned, no QQ, loss-month                           acc/st 0.6992 pooled 0.6988 auc 0.7506 | final - this +0.0018 [95% +0.0008, +0.0028] p 1.9e-03 | students final better/worse/tied 637/528/1689
+LightGCN signed, no QQ, loss-week                              acc/st 0.7012 pooled 0.7010 auc 0.7542 | final - this -0.0002 [95% -0.0015, +0.0011] p 8.0e-01 | students final better/worse/tied 704/694/1456
+LightGCN signed, leaf QQ, loss-week (best on val of all S1)    acc/st 0.7018 pooled 0.7016 auc 0.7543 | final - this -0.0008 [95% -0.0022, +0.0005] p 5.5e-01 | students final better/worse/tied 733/736/1385
+JGCF signed, no QQ, loss-month                                 acc/st 0.7001 pooled 0.7001 auc 0.7533 | final - this +0.0008 [95% -0.0001, +0.0018] p 1.3e-01 | students final better/worse/tied 618/566/1670
+S2: LightGCN signed, no QQ, loss-month                         acc/st 0.7020 pooled 0.7019 auc 0.7540 | final - this -0.0010 [95% -0.0022, +0.0002] p 1.9e-01 | students final better/worse/tied 723/760/1371
+written diag/paired_final.json

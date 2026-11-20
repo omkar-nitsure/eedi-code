@@ -1,0 +1,109 @@
+node nid007647 start Wed Nov 18 20:49:10 CET 2026
+index, name, memory.total [MiB]
+0, NVIDIA GH200 120GB, 97871 MiB
+1, NVIDIA GH200 120GB, 97871 MiB
+2, NVIDIA GH200 120GB, 97871 MiB
+3, NVIDIA GH200 120GB, 97871 MiB
+3.13.5 2.13.0+cu130 2.8.0.post1 3.0.5 2.5.2 1.9.1 4
+{"setting": "S1", "n_users": 2854, "n_questions": 919, "n_evaluated": 2854, "answers_by_part": {"train": 919001, "val": 114946, "test": 115013, "other": 0}}
+{"setting": "S2", "n_users": 4918, "n_questions": 948, "n_evaluated": 2854, "answers_by_part": {"train": 919001, "val": 114946, "test": 115013, "other": 233767}}
+36
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq none --temporal loss-week
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq none --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq leaf --temporal edge-week
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq none --temporal loss-month
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq none --temporal edge-month
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq leaf --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq none --temporal edge-week
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq jaccard --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq leaf --temporal loss-week
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq jaccard --temporal loss-week
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq jaccard --temporal edge-month
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq leaf --temporal loss-month
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq jaccard --temporal loss-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq none --temporal loss-week
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq none --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design unsigned --qq leaf --temporal edge-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq none --temporal loss-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq none --temporal edge-week
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq leaf --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq jaccard --temporal none
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq none --temporal edge-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq leaf --temporal loss-week
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq jaccard --temporal edge-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq jaccard --temporal loss-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq leaf --temporal loss-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq jaccard --temporal loss-week
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq leaf --temporal edge-month
+SMOKE_FAIL --setting S1 --model lightgcn --design signed --qq leaf --temporal edge-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq none --temporal none
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq none --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq none --temporal edge-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq none --temporal loss-month
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq none --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq jaccard --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq jaccard --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq jaccard --temporal loss-month
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq leaf --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq leaf --temporal none
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq jaccard --temporal none
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq leaf --temporal loss-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq none --temporal none
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq none --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq leaf --temporal edge-week
+SMOKE_FAIL --setting S1 --model jgcf --design unsigned --qq leaf --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq none --temporal edge-week
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq none --temporal loss-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq none --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq leaf --temporal none
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq jaccard --temporal loss-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq jaccard --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq jaccard --temporal none
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq jaccard --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq leaf --temporal edge-week
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq none --temporal loss-month
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq jaccard --temporal none
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq none --temporal edge-week
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq none --temporal edge-month
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq none --temporal loss-week
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq leaf --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq leaf --temporal loss-month
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq none --temporal none
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq jaccard --temporal edge-month
+SMOKE_FAIL --setting S1 --model jgcf --design signed --qq leaf --temporal loss-week
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq jaccard --temporal loss-week
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq jaccard --temporal loss-month
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq leaf --temporal none
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq leaf --temporal loss-week
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq leaf --temporal loss-month
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq leaf --temporal edge-week
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq none --temporal none
+SMOKE_FAIL --setting S2 --model lightgcn --design unsigned --qq leaf --temporal edge-month
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq none --temporal loss-month
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq jaccard --temporal none
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq none --temporal edge-week
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq jaccard --temporal edge-week
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq jaccard --temporal loss-week
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq jaccard --temporal loss-month
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq none --temporal loss-week
+SMOKE_FAIL --setting S2 --model lightgcn --design signed --qq none --temporal edge-month
+36 variants, 108 records checked
+CHECK_OK
+== /users/onitsure/EEDI/logs/check_3974125/test_baselines.log
+  S2 refit: always 0.4874 student 0.6241 question 0.6217 (test questions without training answers: 0)
+ALL BASELINE TESTS PASSED
+== /users/onitsure/EEDI/logs/check_3974125/test_data.log
+ok question-question rules
+ALL DATA TESTS PASSED
+== /users/onitsure/EEDI/logs/check_3974125/test_metrics_models.log
+ok scores and initialisation
+ALL MODEL TESTS PASSED
+== /users/onitsure/EEDI/logs/check_3974125/test_train.log
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not deterministic
+[2026-11-18T20:57:01.023] error: *** JOB 3974125 ON nid007647 CANCELLED AT 2026-11-18T20:57:01 DUE to SIGNAL Terminated ***

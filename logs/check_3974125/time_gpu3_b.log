@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/run_eedi.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 197, in main
+    cmd_variant(a)
+    ~~~~~~~~~~~^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 139, in cmd_variant
+    write_npz(path[:-5] + ".npz", test_logits=logits)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/EEDI/run_eedi.py", line 55, in write_npz
+    np.savez_compressed(tmp, **arrays)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/miniconda3/lib/python3.13/zipfile/__init__.py", line 1367, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_timing_shared/S2/jgcf/unsigned/qq-none__t-none/trainonly/K3_lr0.001_l20.0001.npz.tmp116547.npz'
+Command exited with non-zero status 1
+elapsed 47.78 s, max RSS 2081472 KB

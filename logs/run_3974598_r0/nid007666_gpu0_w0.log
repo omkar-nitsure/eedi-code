@@ -1,0 +1,6 @@
+[S2 lightgcn unsigned qq-jaccard t-edge-week] K1_lr0.001_l20.0001: best_epoch 930 val 0.6504 test 0.6104 auc 0.6930 (174s)
+[S2 lightgcn unsigned qq-jaccard t-edge-week] K1_lr0.001_l21e-05: best_epoch 910 val 0.6496 test 0.6097 auc 0.6929 (173s)
+[S2 lightgcn unsigned qq-jaccard t-edge-week] K1_lr0.01_l20.0001: best_epoch 120 val 0.6484 test 0.6087 auc 0.6832 (173s)
+[S2 lightgcn unsigned qq-jaccard t-edge-week] K1_lr0.01_l21e-05: best_epoch 110 val 0.6478 test 0.6083 auc 0.6876 (176s)
+[S2 lightgcn unsigned qq-jaccard t-edge-week] K2_lr0.001_l20.0001: best_epoch 1230 val 0.7052 test 0.6885 auc 0.7393 (241s)
+[S2 lightgcn unsigned qq-jaccard t-edge-week] K2_lr0.001_l21e-05: best_epoch 1190 val 0.7048 test 0.6883 auc 0.7391 (243s)

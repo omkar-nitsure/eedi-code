@@ -1,0 +1,7 @@
+[S1 jgcf unsigned qq-jaccard t-loss-month] K2_lr0.001_l21e-05: best_epoch 1840 val 0.6342 test 0.5822 auc 0.6140 (212s)
+[S1 jgcf unsigned qq-jaccard t-loss-month] K2_lr0.01_l20.0001: best_epoch 350 val 0.6307 test 0.5824 auc 0.6151 (224s)
+[S1 jgcf unsigned qq-jaccard t-loss-month] K2_lr0.01_l21e-05: best_epoch 350 val 0.6321 test 0.5820 auc 0.6159 (229s)
+[S1 jgcf unsigned qq-jaccard t-loss-month] K3_lr0.001_l20.0001: best_epoch 2950 val 0.5970 test 0.5620 auc 0.5721 (262s)
+[S1 jgcf unsigned qq-jaccard t-loss-month] K3_lr0.001_l21e-05: best_epoch 2950 val 0.6023 test 0.5602 auc 0.5694 (184s)
+[S1 jgcf unsigned qq-jaccard t-loss-month] K3_lr0.01_l20.0001: best_epoch 2910 val 0.6395 test 0.5637 auc 0.6219 (99s)
+[S1 jgcf unsigned qq-jaccard t-loss-month] K3_lr0.01_l21e-05: best_epoch 2960 val 0.6527 test 0.5489 auc 0.6179 (71s)

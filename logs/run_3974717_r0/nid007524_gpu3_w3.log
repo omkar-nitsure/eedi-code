@@ -1,0 +1,6 @@
+[S2 lightgcn unsigned qq-none t-none] K2_lr0.01_l21e-05: best_epoch 130 val 0.7035 test 0.6904 auc 0.7387 (219s)
+[S2 lightgcn unsigned qq-none t-none] K3_lr0.001_l20.0001: best_epoch 2650 val 0.6411 test 0.5851 auc 0.6487 (235s)
+[S2 lightgcn unsigned qq-none t-none] K3_lr0.001_l21e-05: best_epoch 2640 val 0.6370 test 0.5841 auc 0.6419 (202s)
+[S2 lightgcn unsigned qq-none t-none] K3_lr0.01_l20.0001: best_epoch 280 val 0.6375 test 0.5891 auc 0.6580 (207s)
+[S2 lightgcn unsigned qq-none t-none] K3_lr0.01_l21e-05: best_epoch 180 val 0.6334 test 0.6062 auc 0.6963 (207s)
+[S2 lightgcn unsigned qq-none t-none] REFIT K2_lr0.001_l20.0001 x 1111 epochs: test 0.6995 auc 0.7494 (63s)

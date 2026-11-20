@@ -1,0 +1,2 @@
+{"setting": "S1", "n_users": 2854, "n_questions": 919, "n_evaluated": 2854, "answers_by_part": {"train": 919001, "val": 114946, "test": 115013, "other": 0}}
+{"setting": "S2", "n_users": 4918, "n_questions": 948, "n_evaluated": 2854, "answers_by_part": {"train": 919001, "val": 114946, "test": 115013, "other": 233767}}

@@ -1,0 +1,1 @@
+[S2 lightgcn unsigned qq-none t-loss-week] REFIT K2_lr0.001_l20.0001 x 1071 epochs: test 0.6986 auc 0.7497 (61s)
