@@ -1,0 +1,3 @@
+!! non-finite loss at epoch 200: training stopped
+[S1 hiter signed qq-none t-none] K3_lr0.01_l21e-05: best_epoch 190 val 0.7032 test 0.6930 auc 0.7429 (66s)
+[S1 hiter signed qq-jaccard t-edge-month] K2_lr0.001_l21e-05: best_epoch 1340 val 0.7054 test 0.6946 auc 0.7456 (705s)

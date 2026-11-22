@@ -1,0 +1,5 @@
+!! non-finite loss at epoch 81: training stopped
+[S1 hiter signed qq-leaf t-loss-month] K3_lr0.01_l21e-05: best_epoch 70 val 0.7039 test 0.6946 auc 0.7443 (29s)
+!! non-finite loss at epoch 136: training stopped
+[S1 hiter signed qq-leaf t-edge-month] K2_lr0.01_l20.0001: best_epoch 100 val 0.7032 test 0.6942 auc 0.7441 (33s)
+[S1 hiter signed qq-none t-none] K1_lr0.001_l20.0001: best_epoch 770 val 0.7040 test 0.6934 auc 0.7434 (423s)

@@ -1,0 +1,1 @@
+3999265.0 2026-11-21T23:39:17 nid007656 gpu3 w1 --setting S1 --model hiter --design signed --qq leaf --temporal loss-month --layers 2 --lrs 0.01 --l2s 1e-05 --no-refit

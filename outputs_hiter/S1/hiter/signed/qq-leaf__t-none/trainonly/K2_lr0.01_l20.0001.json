@@ -1,0 +1,190 @@
+{
+ "setting": "S1",
+ "model": "hiter",
+ "design": "signed",
+ "qq": "leaf",
+ "temporal": "none",
+ "temporal_mode": "none",
+ "unit": null,
+ "hidden": 64,
+ "eval_every": 10,
+ "holdout": 0.5,
+ "seed": 0,
+ "device": "cuda",
+ "threads": 8,
+ "stage": "trainonly",
+ "layers": 2,
+ "lr": 0.01,
+ "l2": 0.0001,
+ "epochs": 3000,
+ "best_epoch": 140,
+ "val": {
+  "acc_student": 0.7036137930705402,
+  "acc_pooled": 0.7024689854366398,
+  "auc": 0.7606177586293329,
+  "n_pairs": 114946,
+  "n_students": 2854
+ },
+ "test": {
+  "acc_student": 0.693186504835695,
+  "acc_pooled": 0.6918696147392034,
+  "auc": 0.7431531377783617,
+  "n_pairs": 115013,
+  "n_students": 2854
+ },
+ "curve": [
+  {
+   "epoch": 0,
+   "loss": 0.6931808360226237,
+   "val_acc_student": 0.5148540940298479,
+   "val_acc_pooled": 0.5133453969690115,
+   "val_auc": 0.5197052299149149
+  },
+  {
+   "epoch": 10,
+   "loss": 0.6749510058022383,
+   "val_acc_student": 0.6546367936798861,
+   "val_acc_pooled": 0.6545508325648566,
+   "val_auc": 0.7237599236011739
+  },
+  {
+   "epoch": 20,
+   "loss": 0.6192341181128042,
+   "val_acc_student": 0.6489883486424791,
+   "val_acc_pooled": 0.6490786978233257,
+   "val_auc": 0.7223564710597703
+  },
+  {
+   "epoch": 30,
+   "loss": 0.5884907218871614,
+   "val_acc_student": 0.6623986843617663,
+   "val_acc_pooled": 0.6627981834948584,
+   "val_auc": 0.7281352204816622
+  },
+  {
+   "epoch": 40,
+   "loss": 0.5672968845266116,
+   "val_acc_student": 0.689518872549519,
+   "val_acc_pooled": 0.6891670871539679,
+   "val_auc": 0.7449440432180798
+  },
+  {
+   "epoch": 50,
+   "loss": 0.5536909551076267,
+   "val_acc_student": 0.7002793921775787,
+   "val_acc_pooled": 0.6991717850120927,
+   "val_auc": 0.7554999921269062
+  },
+  {
+   "epoch": 60,
+   "loss": 0.5475754911770435,
+   "val_acc_student": 0.7009598948127315,
+   "val_acc_pooled": 0.6998677639935273,
+   "val_auc": 0.7578470732900694
+  },
+  {
+   "epoch": 70,
+   "loss": 0.5434811662708202,
+   "val_acc_student": 0.7011120732619881,
+   "val_acc_pooled": 0.6996937692481687,
+   "val_auc": 0.7585522858965307
+  },
+  {
+   "epoch": 80,
+   "loss": 0.5408422433937841,
+   "val_acc_student": 0.7016592743235792,
+   "val_acc_pooled": 0.7003375498059958,
+   "val_auc": 0.7588166960796942
+  },
+  {
+   "epoch": 90,
+   "loss": 0.5407921559606237,
+   "val_acc_student": 0.7022068224303225,
+   "val_acc_pooled": 0.7009378316774834,
+   "val_auc": 0.758975011752176
+  },
+  {
+   "epoch": 100,
+   "loss": 0.5393461575841431,
+   "val_acc_student": 0.703092887649401,
+   "val_acc_pooled": 0.701790405929741,
+   "val_auc": 0.7591663248432785
+  },
+  {
+   "epoch": 110,
+   "loss": 0.5365796892647968,
+   "val_acc_student": 0.7019622575008926,
+   "val_acc_pooled": 0.7006159413985698,
+   "val_auc": 0.7592918701706801
+  },
+  {
+   "epoch": 120,
+   "loss": 0.5348571691828915,
+   "val_acc_student": 0.7024329922931671,
+   "val_acc_pooled": 0.7010161293128947,
+   "val_auc": 0.7597013803462646
+  },
+  {
+   "epoch": 130,
+   "loss": 0.5322062949956438,
+   "val_acc_student": 0.7025509617847597,
+   "val_acc_pooled": 0.7014859151253632,
+   "val_auc": 0.7601930054611175
+  },
+  {
+   "epoch": 140,
+   "loss": 0.5304227448244893,
+   "val_acc_student": 0.7036137930705402,
+   "val_acc_pooled": 0.7024689854366398,
+   "val_auc": 0.7606177586293329
+  }
+ ],
+ "epochs_run": 143,
+ "diverged_at_epoch": 143,
+ "elapsed_s": 32.4164297580719,
+ "curvature_c": 0.0006186308142392363,
+ "data_path": "/users/onitsure/EEDI/data/Eedi_model_df_T34.ft",
+ "data_md5": "1170c61cf16ce98af6f519ed72cb7bd9",
+ "split_fingerprint": "08f5c1892dec883ad3701574db001890a54c8126",
+ "n_users": 2854,
+ "n_questions": 919,
+ "n_evaluated": 2854,
+ "qq_info": {
+  "n_pairs": 13124,
+  "density": 0.03111272316930641
+ },
+ "torch": "2.13.0+cu130",
+ "python": "3.13.5",
+ "host": "nid007648",
+ "slurm_job": "3999265",
+ "written": "2026-11-21T23:40:05",
+ "argv": [
+  "run_eedi.py",
+  "variant",
+  "--setting",
+  "S1",
+  "--model",
+  "hiter",
+  "--design",
+  "signed",
+  "--qq",
+  "leaf",
+  "--temporal",
+  "none",
+  "--layers",
+  "2",
+  "--lrs",
+  "0.01",
+  "--l2s",
+  "0.0001",
+  "--no-refit",
+  "--device",
+  "cuda",
+  "--threads",
+  "8",
+  "--out-root",
+  "outputs_hiter"
+ ],
+ "test_pairs_hash": "3944475d4de05c2064c4f16495e45e2eb8b13cee",
+ "ok": true
+}

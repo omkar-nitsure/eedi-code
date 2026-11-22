@@ -1,0 +1,1 @@
+3999310.0 2026-11-21T23:55:32 nid007651 gpu3 w1 --setting S1 --model hiter --design signed --qq jaccard --temporal none --layers 1 --lrs 0.01 --l2s 1e-05 --no-refit

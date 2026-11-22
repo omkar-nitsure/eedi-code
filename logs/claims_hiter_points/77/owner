@@ -1,0 +1,1 @@
+3999265.0 2026-11-21T23:40:07 nid007648 gpu3 w2 --setting S1 --model hiter --design signed --qq none --temporal none --layers 1 --lrs 0.001 --l2s 0.0001 --no-refit

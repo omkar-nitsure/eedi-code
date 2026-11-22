@@ -1,0 +1,6 @@
+!! non-finite loss at epoch 81: training stopped
+[W1121 23:39:12.102312914 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1088421888 bytes (free: 735313920, total: 102005473280).
+[S1 hiter signed qq-jaccard t-loss-month] K3_lr0.01_l21e-05: best_epoch 70 val 0.7042 test 0.6947 auc 0.7446 (29s)
+!! non-finite loss at epoch 132: training stopped
+[S1 hiter signed qq-leaf t-loss-month] K2_lr0.01_l20.0001: best_epoch 100 val 0.7071 test 0.6954 auc 0.7447 (31s)
+[S1 hiter signed qq-none t-loss-month] K1_lr0.001_l20.0001: best_epoch 490 val 0.7068 test 0.6958 auc 0.7453 (434s)

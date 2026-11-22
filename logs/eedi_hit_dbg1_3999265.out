@@ -1,0 +1,9 @@
+== Sat Nov 21 23:37:56 CET 2026 job 3999265 restart 0 partition debug nodes nid[007648-007649,007655-007656] (4) PER_GPU=3 THREADS=8 OUT=outputs_hiter TASKS=/users/onitsure/EEDI/jobs/tasks_hiter_points.txt (108) CLAIM=/users/onitsure/EEDI/logs/claims_hiter_points EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=360 logs /users/onitsure/EEDI/logs/run_3999265_r0
+nid007649: workers done Sat Nov 21 23:51:08 CET 2026
+nid007655: workers done Sat Nov 21 23:53:29 CET 2026
+nid007656: workers done Sat Nov 21 23:55:11 CET 2026
+nid007648: workers done Sat Nov 21 23:55:17 CET 2026
+srun exit 0 Sat Nov 21 23:55:17 CET 2026
+Sat Nov 21 23:55:17 CET 2026: 94 of 108 tasks done; failures in this job: 0
+final check not run by this job (unfinished tasks or baselines, or already done by another job)
+== end Sat Nov 21 23:55:17 CET 2026

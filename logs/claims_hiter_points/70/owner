@@ -1,0 +1,1 @@
+3999265.0 2026-11-21T23:39:51 nid007655 gpu2 w2 --setting S1 --model hiter --design signed --qq jaccard --temporal edge-month --layers 2 --lrs 0.001 --l2s 1e-05 --no-refit

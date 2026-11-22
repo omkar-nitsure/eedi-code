@@ -1,0 +1,14 @@
+== Sat Nov 21 23:55:31 CET 2026 job 3999310 restart 0 partition debug nodes nid[007651,007653,007659-007660] (4) PER_GPU=3 THREADS=8 OUT=outputs_hiter TASKS=/users/onitsure/EEDI/jobs/tasks_hiter_points.txt (108) CLAIM=/users/onitsure/EEDI/logs/claims_hiter_points EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=360 logs /users/onitsure/EEDI/logs/run_3999310_r0
+nid007659: workers done Sat Nov 21 23:57:33 CET 2026
+nid007660: workers done Sat Nov 21 23:57:33 CET 2026
+nid007653: workers done Sat Nov 21 23:58:31 CET 2026
+nid007651: workers done Sun Nov 22 00:01:47 CET 2026
+srun exit 0 Sun Nov 22 00:01:47 CET 2026
+Sun Nov 22 00:01:47 CET 2026: 108 of 108 tasks done; failures in this job: 0
+outputs_hiter/S1/hiter/signed/qq-none__t-none/K3_lr0.01_l20.0001: diverged at 198
+outputs_hiter/S1/hiter/signed/qq-none__t-none/K3_lr0.01_l20.0001: not 3000 epochs
+outputs_hiter/S1/hiter/signed/qq-none__t-none/K3_lr0.01_l21e-05: diverged at 200
+outputs_hiter/S1/hiter/signed/qq-none__t-none/K3_lr0.01_l21e-05: not 3000 epochs
+outputs_hiter/S1/hiter/signed/qq-none__t-none: missing refit.json
+tables: exit 1
+== end Sun Nov 22 00:02:00 CET 2026

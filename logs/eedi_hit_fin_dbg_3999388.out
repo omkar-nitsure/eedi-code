@@ -1,0 +1,88 @@
+== Sun Nov 22 00:02:10 CET 2026 hiter_finish job 3999388 partition debug nodes nid[007650,007656,007666]
+-- step 1: grid points  00:02:10
+== Sun Nov 22 00:02:10 CET 2026 job 3999388 restart 0 partition debug nodes nid[007650,007656,007666] (3) PER_GPU=3 THREADS=8 OUT=outputs_hiter TASKS=/users/onitsure/EEDI/jobs/tasks_hiter_points.txt (108) CLAIM=/users/onitsure/EEDI/logs/claims_hiter_points EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=0 logs /users/onitsure/EEDI/logs/run_3999388_r0
+nid007650: workers done Sun Nov 22 00:02:11 CET 2026
+nid007656: workers done Sun Nov 22 00:02:11 CET 2026
+nid007666: workers done Sun Nov 22 00:02:12 CET 2026
+srun exit 0 Sun Nov 22 00:02:12 CET 2026
+Sun Nov 22 00:02:12 CET 2026: 108 of 108 tasks done; failures in this job: 0
+final check not run by this job (unfinished tasks or baselines, or already done by another job)
+== end Sun Nov 22 00:02:12 CET 2026
+-- step 2: refits  00:02:12
+== Sun Nov 22 00:02:12 CET 2026 job 3999388 restart 0 partition debug nodes nid[007650,007656,007666] (3) PER_GPU=1 THREADS=8 OUT=outputs_hiter TASKS=/users/onitsure/EEDI/jobs/tasks_hiter_refit.txt (9) CLAIM=/users/onitsure/EEDI/logs/claims_hiter_refit EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=0 logs /users/onitsure/EEDI/logs/run_3999388_r0
+nid007666: workers done Sun Nov 22 00:06:48 CET 2026
+nid007650: workers done Sun Nov 22 00:08:00 CET 2026
+nid007656: workers done Sun Nov 22 00:08:17 CET 2026
+srun exit 0 Sun Nov 22 00:08:17 CET 2026
+Sun Nov 22 00:08:17 CET 2026: 9 of 9 tasks done; failures in this job: 0
+outputs_hiter/S1/hiter/signed/qq-none__t-none/K2_lr0.01_l21e-05: not 3000 epochs
+outputs_hiter/S1/hiter/signed/qq-none__t-none/K3_lr0.01_l20.0001: diverged at 198
+outputs_hiter/S1/hiter/signed/qq-none__t-none/K3_lr0.01_l20.0001: not 3000 epochs
+outputs_hiter/S1/hiter/signed/qq-none__t-none/K3_lr0.01_l21e-05: diverged at 200
+outputs_hiter/S1/hiter/signed/qq-none__t-none/K3_lr0.01_l21e-05: not 3000 epochs
+tables: exit 0
+== end Sun Nov 22 00:08:30 CET 2026
+-- step 3: 9 of 9 refits done  00:08:30
+hiter_results.py exit 0 (log /users/onitsure/EEDI/logs/claims_hiter_refit/_finish/hiter_results.log)
+export_test_scores.py exit 0 (log /users/onitsure/EEDI/logs/claims_hiter_refit/_finish/export_test_scores.log)
+variant                  chosen                  best  c_sel  div max best    val to-test  refit pooled    auc c_refit | LightGCN same: val / refit
+qq-none t-none           K3_lr0.001_l20.0001     1840  0.008    6     1890 0.7046 0.6938  0.6985 0.6981 0.7512   0.008 | 0.7052 / 0.6981
+qq-none t-loss-month     K3_lr0.001_l20.0001     1860  0.008    6     1860 0.7072 0.6953  0.7018 0.7017 0.7544   0.008 | 0.7075 / 0.7010
+qq-none t-edge-month     K2_lr0.001_l20.0001     1350  0.009    6     2040 0.7049 0.6947  0.6987 0.6982 0.7519   0.009 | 0.7050 / 0.6990
+qq-leaf t-none           K3_lr0.001_l20.0001     1870  0.008    6     1870 0.7050 0.6941  0.6994 0.6989 0.7517   0.008 | 0.7053 / 0.6998
+qq-leaf t-loss-month     K3_lr0.001_l21e-05      1690  0.008    6     2150 0.7074 0.6951  0.7021 0.7020 0.7546   0.008 | 0.7078 / 0.7011
+qq-leaf t-edge-month     K2_lr0.001_l20.0001     1180  0.009    6     1970 0.7054 0.6952  0.7000 0.6994 0.7516   0.009 | 0.7056 / 0.6994
+qq-jaccard t-none        K3_lr0.001_l20.0001     1860  0.008    6     1860 0.7053 0.6942  0.6993 0.6989 0.7516   0.008 | 0.7054 / 0.6988
+qq-jaccard t-loss-month  K1_lr0.001_l21e-05       530  0.236    6     2160 0.7073 0.6968  0.7006 0.7007 0.7541   0.247 | 0.7080 / 0.7010
+qq-jaccard t-edge-month  K3_lr0.001_l20.0001     2140  0.008    6     2140 0.7055 0.6935  0.6992 0.6990 0.7523   0.008 | 0.7057 / 0.6986
+
+qq-none t-none           HiTER - lightgcn_same          +0.0004 [-0.0008, +0.0016] p 0.73 better/worse/tied 699/661/1494
+qq-none t-none           HiTER - lightgcn_recommended   -0.0025 [-0.0039, -0.0012] p 0.0016 better/worse/tied 686/789/1379
+qq-none t-none           HiTER - irt                    +0.0074 [+0.0054, +0.0094] p 1.7e-13 better/worse/tied 1116/830/908
+                         diverged points: {'K1_lr0.01_l20.0001': 157, 'K1_lr0.01_l21e-05': 155, 'K2_lr0.01_l20.0001': 169, 'K2_lr0.01_l21e-05': 179, 'K3_lr0.01_l20.0001': 198, 'K3_lr0.01_l21e-05': 200}
+qq-none t-loss-month     HiTER - lightgcn_same          +0.0009 [-0.0002, +0.0019] p 0.13 better/worse/tied 658/599/1597
+qq-none t-loss-month     HiTER - lightgcn_recommended   +0.0009 [-0.0002, +0.0019] p 0.13 better/worse/tied 658/599/1597
+qq-none t-loss-month     HiTER - irt                    +0.0108 [+0.0086, +0.0129] p 2.8e-20 better/worse/tied 1189/814/851
+                         diverged points: {'K1_lr0.01_l20.0001': 151, 'K1_lr0.01_l21e-05': 147, 'K2_lr0.01_l20.0001': 168, 'K2_lr0.01_l21e-05': 175, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 204}
+qq-none t-edge-month     HiTER - lightgcn_same          -0.0002 [-0.0014, +0.0009] p 0.41 better/worse/tied 687/692/1475
+qq-none t-edge-month     HiTER - lightgcn_recommended   -0.0023 [-0.0036, -0.0010] p 0.0029 better/worse/tied 717/792/1345
+qq-none t-edge-month     HiTER - irt                    +0.0077 [+0.0056, +0.0097] p 5.5e-13 better/worse/tied 1149/856/849
+                         diverged points: {'K1_lr0.01_l20.0001': 160, 'K1_lr0.01_l21e-05': 160, 'K2_lr0.01_l20.0001': 172, 'K2_lr0.01_l21e-05': 179, 'K3_lr0.01_l20.0001': 194, 'K3_lr0.01_l21e-05': 198}
+qq-leaf t-none           HiTER - lightgcn_same          -0.0004 [-0.0014, +0.0006] p 0.31 better/worse/tied 580/623/1651
+qq-leaf t-none           HiTER - lightgcn_recommended   -0.0016 [-0.0031, -0.0002] p 0.12 better/worse/tied 750/804/1300
+qq-leaf t-none           HiTER - irt                    +0.0083 [+0.0062, +0.0105] p 4.9e-15 better/worse/tied 1140/839/875
+                         diverged points: {'K1_lr0.01_l20.0001': 136, 'K1_lr0.01_l21e-05': 137, 'K2_lr0.01_l20.0001': 143, 'K2_lr0.01_l21e-05': 149, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 183}
+qq-leaf t-loss-month     HiTER - lightgcn_same          +0.0009 [-0.0001, +0.0019] p 0.086 better/worse/tied 630/565/1659
+qq-leaf t-loss-month     HiTER - lightgcn_recommended   +0.0011 [-0.0000, +0.0022] p 0.094 better/worse/tied 671/592/1591
+qq-leaf t-loss-month     HiTER - irt                    +0.0110 [+0.0088, +0.0132] p 7.3e-21 better/worse/tied 1207/804/843
+                         diverged points: {'K1_lr0.01_l20.0001': 123, 'K1_lr0.01_l21e-05': 125, 'K2_lr0.01_l20.0001': 132, 'K2_lr0.01_l21e-05': 140, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 81}
+qq-leaf t-edge-month     HiTER - lightgcn_same          +0.0006 [-0.0008, +0.0019] p 0.52 better/worse/tied 794/750/1310
+qq-leaf t-edge-month     HiTER - lightgcn_recommended   -0.0010 [-0.0023, +0.0004] p 0.27 better/worse/tied 724/734/1396
+qq-leaf t-edge-month     HiTER - irt                    +0.0090 [+0.0070, +0.0109] p 2.8e-19 better/worse/tied 1139/783/932
+                         diverged points: {'K1_lr0.01_l20.0001': 114, 'K1_lr0.01_l21e-05': 119, 'K2_lr0.01_l20.0001': 136, 'K2_lr0.01_l21e-05': 139, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 80}
+qq-jaccard t-none        HiTER - lightgcn_same          +0.0005 [-0.0006, +0.0016] p 0.26 better/worse/tied 669/622/1563
+qq-jaccard t-none        HiTER - lightgcn_recommended   -0.0017 [-0.0031, -0.0002] p 0.067 better/worse/tied 731/786/1337
+qq-jaccard t-none        HiTER - irt                    +0.0083 [+0.0063, +0.0104] p 1.3e-15 better/worse/tied 1146/833/875
+                         diverged points: {'K1_lr0.01_l20.0001': 140, 'K1_lr0.01_l21e-05': 140, 'K2_lr0.01_l20.0001': 148, 'K2_lr0.01_l21e-05': 151, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 190}
+qq-jaccard t-loss-month  HiTER - lightgcn_same          -0.0003 [-0.0014, +0.0007] p 0.36 better/worse/tied 610/616/1628
+qq-jaccard t-loss-month  HiTER - lightgcn_recommended   -0.0003 [-0.0013, +0.0006] p 0.39 better/worse/tied 554/560/1740
+qq-jaccard t-loss-month  HiTER - irt                    +0.0096 [+0.0077, +0.0116] p 1.1e-20 better/worse/tied 1128/786/940
+                         diverged points: {'K1_lr0.01_l20.0001': 129, 'K1_lr0.01_l21e-05': 129, 'K2_lr0.01_l20.0001': 137, 'K2_lr0.01_l21e-05': 145, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 81}
+qq-jaccard t-edge-month  HiTER - lightgcn_same          +0.0006 [-0.0006, +0.0017] p 0.38 better/worse/tied 737/703/1414
+qq-jaccard t-edge-month  HiTER - lightgcn_recommended   -0.0018 [-0.0034, -0.0002] p 0.044 better/worse/tied 814/843/1197
+qq-jaccard t-edge-month  HiTER - irt                    +0.0082 [+0.0058, +0.0105] p 1.6e-11 better/worse/tied 1169/889/796
+                         diverged points: {'K1_lr0.01_l20.0001': 129, 'K1_lr0.01_l21e-05': 131, 'K2_lr0.01_l20.0001': 138, 'K2_lr0.01_l21e-05': 141, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 80}
+written diag/hiter_results.json
+jaccard-qq_recency-month.csv         rows 115013  per-student 0.7006  pooled 0.7007  auc 0.7541  (= refit.json, logits bit-identical)
+leaf-qq_no-recency.csv               rows 115013  per-student 0.6994  pooled 0.6989  auc 0.7517  (= refit.json, logits bit-identical)
+jaccard-qq_no-recency.csv            rows 115013  per-student 0.6993  pooled 0.6989  auc 0.7516  (= refit.json, logits bit-identical)
+  test_scores_S1_hiter_signed/recommended_noqq_recency-month.csv           5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/noqq_no-recency.csv                          5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/leaf-qq_recency-month.csv                    5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/jaccard-qq_recency-month.csv                 5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/leaf-qq_no-recency.csv                       5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/jaccard-qq_no-recency.csv                    5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/README.txt                                   0.00 MB ->  0.00 MB
+  test_scores_S1_hiter_signed/manifest.json                                0.00 MB ->  0.00 MB
+wrote /users/onitsure/EEDI/outputs_hiter/test_scores/test_scores_S1_hiter_signed.zip (12.9 MB)
+== ALL DONE Sun Nov 22 00:09:44 CET 2026

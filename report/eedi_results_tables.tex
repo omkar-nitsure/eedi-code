@@ -1,0 +1,62 @@
+\documentclass[10pt]{article}
+\usepackage[landscape,margin=1.6cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[position=top,skip=8pt]{caption}
+\pagestyle{empty}
+\begin{document}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Eedi T34, LightGCN. 2{,}854 students with more than 200 answers; 115{,}013 test answers, signed answer edges (correct $+1$, wrong $-1$). Each row is one setting: 12 grid points ($K \in \{1,2,3\}$ layers $\times$ lr $\in \{10^{-3}, 10^{-2}\}$ $\times$ L2 $\in \{10^{-4}, 10^{-5}\}$), 3{,}000 epochs each, validation every 10 epochs; the chosen point and epoch have the highest validation accuracy. Refit: retrained on train $+$ validation answers for best epoch $+\,1$ epochs and tested once. Accuracies are per student (mean over students of the share of their test answers predicted correctly, prediction $=$ logit $\ge 0$) except Pooled (over all test answers). Recency: weight $1/(1+\Delta\text{ months})$ on each training answer's loss (loss) or on the graph edges (edge). One seed (0).}
+\begin{tabular}{llcccrcc rccc}
+\toprule
+ & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-12}
+Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC \\
+\midrule
+none & none & 3 & $10^{-3}$ & $10^{-4}$ & 1840 & 0.7052 & 0.6925 & 1841 & 0.6981 & 0.6977 & 0.7508 \\
+none & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1440 & 0.7075 & 0.6953 & 1441 & 0.7010 & 0.7009 & 0.7541 \\
+none & edge (month) & 2 & $10^{-3}$ & $10^{-4}$ & 1130 & 0.7050 & 0.6943 & 1131 & 0.6990 & 0.6983 & 0.7507 \\
+\addlinespace
+leaf & none & 3 & $10^{-3}$ & $10^{-4}$ & 1680 & 0.7053 & 0.6941 & 1681 & 0.6998 & 0.6993 & 0.7512 \\
+leaf & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1400 & 0.7078 & 0.6955 & 1401 & 0.7011 & 0.7011 & 0.7546 \\
+leaf & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1880 & 0.7056 & 0.6936 & 1881 & 0.6994 & 0.6991 & 0.7518 \\
+\addlinespace
+jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1820 & 0.7054 & 0.6931 & 1821 & 0.6988 & 0.6986 & 0.7511 \\
+jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1400 & \textbf{0.7080} & 0.6954 & 1401 & 0.7010 & 0.7011 & 0.7542 \\
+jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1860 & 0.7057 & 0.6938 & 1861 & 0.6986 & 0.6985 & 0.7517 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Eedi T34, HiTER (LightGCN propagation in Lorentz (LKGR) hyperbolic geometry with a trainable
+curvature; encoder identical to the WSDM, trained with the same Eedi protocol as Table~1). 2{,}854 students with more than 200 answers; 115{,}013 test answers, signed answer edges (correct $+1$, wrong $-1$). Each row is one setting: 12 grid points ($K \in \{1,2,3\}$ layers $\times$ lr $\in \{10^{-3}, 10^{-2}\}$ $\times$ L2 $\in \{10^{-4}, 10^{-5}\}$), 3{,}000 epochs each, validation every 10 epochs; the chosen point and epoch have the highest validation accuracy. Refit: retrained on train $+$ validation answers for best epoch $+\,1$ epochs and tested once. Accuracies are per student (mean over students of the share of their test answers predicted correctly, prediction $=$ logit $\ge 0$) except Pooled (over all test answers). Recency: weight $1/(1+\Delta\text{ months})$ on each training answer's loss (loss) or on the graph edges (edge). One seed (0). $c$: learned curvature of
+the refit model. $\Delta$ LightGCN: refit test accuracy minus
+LightGCN with the same setting (Table~1), Wilcoxon signed-rank $p$ over the 2{,}854 students in parentheses.}
+\begin{tabular}{llcccrcc rccc c}
+\toprule
+ & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} &  \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-12}
+Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC & $\Delta$ LightGCN \\
+\midrule
+none & none & 3 & $10^{-3}$ & $10^{-4}$ & 1840 & 0.7046 & 0.6938 & 1841 & 0.6985 & 0.6981 & 0.7512 & $+$0.0004 \\
+none & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1860 & 0.7072 & 0.6953 & 1861 & 0.7018 & 0.7017 & 0.7544 & $+$0.0009 \\
+none & edge (month) & 2 & $10^{-3}$ & $10^{-4}$ & 1350 & 0.7049 & 0.6947 & 1351 & 0.6987 & 0.6982 & 0.7519 & $-$0.0002 \\
+\addlinespace
+leaf & none & 3 & $10^{-3}$ & $10^{-4}$ & 1870 & 0.7050 & 0.6941 & 1871 & 0.6994 & 0.6989 & 0.7517 & $-$0.0004 \\
+leaf & loss (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1690 & \textbf{0.7074} & 0.6951 & 1691 & 0.7021 & 0.7020 & 0.7546 & $+$0.0009 \\
+leaf & edge (month) & 2 & $10^{-3}$ & $10^{-4}$ & 1180 & 0.7054 & 0.6952 & 1181 & 0.7000 & 0.6994 & 0.7516 & $+$0.0006 \\
+\addlinespace
+jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1860 & 0.7053 & 0.6942 & 1861 & 0.6993 & 0.6989 & 0.7516 & $+$0.0005 \\
+jaccard & loss (month) & 1 & $10^{-3}$ & $10^{-5}$ & 530 & 0.7073 & 0.6968 & 531 & 0.7006 & 0.7007 & 0.7541 & $-$0.0003 \\
+jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2140 & 0.7055 & 0.6935 & 2141 & 0.6992 & 0.6990 & 0.7523 & $+$0.0006 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

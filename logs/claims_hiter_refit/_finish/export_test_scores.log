@@ -1,0 +1,15 @@
+recommended_noqq_recency-month.csv   rows 115013  per-student 0.7018  pooled 0.7017  auc 0.7544  (= refit.json, logits bit-identical)
+noqq_no-recency.csv                  rows 115013  per-student 0.6985  pooled 0.6981  auc 0.7512  (= refit.json, logits bit-identical)
+leaf-qq_recency-month.csv            rows 115013  per-student 0.7021  pooled 0.7020  auc 0.7546  (= refit.json, logits bit-identical)
+jaccard-qq_recency-month.csv         rows 115013  per-student 0.7006  pooled 0.7007  auc 0.7541  (= refit.json, logits bit-identical)
+leaf-qq_no-recency.csv               rows 115013  per-student 0.6994  pooled 0.6989  auc 0.7517  (= refit.json, logits bit-identical)
+jaccard-qq_no-recency.csv            rows 115013  per-student 0.6993  pooled 0.6989  auc 0.7516  (= refit.json, logits bit-identical)
+  test_scores_S1_hiter_signed/recommended_noqq_recency-month.csv           5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/noqq_no-recency.csv                          5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/leaf-qq_recency-month.csv                    5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/jaccard-qq_recency-month.csv                 5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/leaf-qq_no-recency.csv                       5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/jaccard-qq_no-recency.csv                    5.42 MB ->  2.14 MB
+  test_scores_S1_hiter_signed/README.txt                                   0.00 MB ->  0.00 MB
+  test_scores_S1_hiter_signed/manifest.json                                0.00 MB ->  0.00 MB
+wrote /users/onitsure/EEDI/outputs_hiter/test_scores/test_scores_S1_hiter_signed.zip (12.9 MB)

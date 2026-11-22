@@ -1,0 +1,11 @@
+!! non-finite loss at epoch 172: training stopped
+[S1 hiter signed qq-none t-edge-month] K2_lr0.01_l20.0001: best_epoch 150 val 0.7040 test 0.6944 auc 0.7449 (40s)
+!! non-finite loss at epoch 139: training stopped
+[S1 hiter signed qq-leaf t-edge-month] K2_lr0.01_l21e-05: best_epoch 100 val 0.7031 test 0.6942 auc 0.7442 (32s)
+!! non-finite loss at epoch 157: training stopped
+[S1 hiter signed qq-none t-none] K1_lr0.01_l20.0001: best_epoch 90 val 0.7028 test 0.6924 auc 0.7421 (21s)
+!! non-finite loss at epoch 123: training stopped
+[S1 hiter signed qq-leaf t-loss-month] K1_lr0.01_l20.0001: best_epoch 50 val 0.7061 test 0.6953 auc 0.7448 (17s)
+!! non-finite loss at epoch 136: training stopped
+[S1 hiter signed qq-leaf t-none] K1_lr0.01_l20.0001: best_epoch 90 val 0.7039 test 0.6942 auc 0.7432 (19s)
+[S1 hiter signed qq-leaf t-edge-month] K1_lr0.001_l20.0001: best_epoch 790 val 0.7052 test 0.6953 auc 0.7455 (351s)

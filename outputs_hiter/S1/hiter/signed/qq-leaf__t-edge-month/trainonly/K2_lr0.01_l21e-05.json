@@ -1,0 +1,183 @@
+{
+ "setting": "S1",
+ "model": "hiter",
+ "design": "signed",
+ "qq": "leaf",
+ "temporal": "edge-month",
+ "temporal_mode": "edge",
+ "unit": "month",
+ "hidden": 64,
+ "eval_every": 10,
+ "holdout": 0.5,
+ "seed": 0,
+ "device": "cuda",
+ "threads": 8,
+ "stage": "trainonly",
+ "layers": 2,
+ "lr": 0.01,
+ "l2": 1e-05,
+ "epochs": 3000,
+ "best_epoch": 100,
+ "val": {
+  "acc_student": 0.7030960200626286,
+  "acc_pooled": 0.701651210133454,
+  "auc": 0.7594017204777227,
+  "n_pairs": 114946,
+  "n_students": 2854
+ },
+ "test": {
+  "acc_student": 0.6942065184624376,
+  "acc_pooled": 0.6934868232286785,
+  "auc": 0.7441822202746948,
+  "n_pairs": 115013,
+  "n_students": 2854
+ },
+ "curve": [
+  {
+   "epoch": 0,
+   "loss": 0.693149144556931,
+   "val_acc_student": 0.5171739942939574,
+   "val_acc_pooled": 0.5157900231413012,
+   "val_auc": 0.5224159599675864
+  },
+  {
+   "epoch": 10,
+   "loss": 0.6748401373920049,
+   "val_acc_student": 0.6533598217164499,
+   "val_acc_pooled": 0.6546117307257321,
+   "val_auc": 0.7221592803971438
+  },
+  {
+   "epoch": 20,
+   "loss": 0.619742315893244,
+   "val_acc_student": 0.6478605045923309,
+   "val_acc_pooled": 0.649043898874254,
+   "val_auc": 0.7199137982940884
+  },
+  {
+   "epoch": 30,
+   "loss": 0.5918891110813311,
+   "val_acc_student": 0.6593245767841746,
+   "val_acc_pooled": 0.6601708628399422,
+   "val_auc": 0.7254772456677584
+  },
+  {
+   "epoch": 40,
+   "loss": 0.57032120544537,
+   "val_acc_student": 0.6864043670826271,
+   "val_acc_pooled": 0.686626763871731,
+   "val_auc": 0.742863359585707
+  },
+  {
+   "epoch": 50,
+   "loss": 0.5548037754872992,
+   "val_acc_student": 0.7003142332694856,
+   "val_acc_pooled": 0.6991369860630209,
+   "val_auc": 0.7552589145069476
+  },
+  {
+   "epoch": 60,
+   "loss": 0.5471095494227384,
+   "val_acc_student": 0.7016223938609184,
+   "val_acc_pooled": 0.7003288500687279,
+   "val_auc": 0.7582255449347763
+  },
+  {
+   "epoch": 70,
+   "loss": 0.542717966446377,
+   "val_acc_student": 0.7017258101689988,
+   "val_acc_pooled": 0.7003549492805318,
+   "val_auc": 0.7588862332641684
+  },
+  {
+   "epoch": 80,
+   "loss": 0.5396594177371756,
+   "val_acc_student": 0.7022866702689669,
+   "val_acc_pooled": 0.7008769335166078,
+   "val_auc": 0.7589056559237695
+  },
+  {
+   "epoch": 90,
+   "loss": 0.5394173177861226,
+   "val_acc_student": 0.7024382844949763,
+   "val_acc_pooled": 0.7009987298383589,
+   "val_auc": 0.759107853406583
+  },
+  {
+   "epoch": 100,
+   "loss": 0.5377024009612036,
+   "val_acc_student": 0.7030960200626286,
+   "val_acc_pooled": 0.701651210133454,
+   "val_auc": 0.7594017204777227
+  },
+  {
+   "epoch": 110,
+   "loss": 0.5346211827103401,
+   "val_acc_student": 0.702693272851218,
+   "val_acc_pooled": 0.70112052616011,
+   "val_auc": 0.7595370753820768
+  },
+  {
+   "epoch": 120,
+   "loss": 0.5324729807727357,
+   "val_acc_student": 0.7027817062301956,
+   "val_acc_pooled": 0.7014076174899518,
+   "val_auc": 0.7600297574485698
+  },
+  {
+   "epoch": 130,
+   "loss": 0.5291582849065593,
+   "val_acc_student": 0.7025577780524546,
+   "val_acc_pooled": 0.7015903119725784,
+   "val_auc": 0.7605698797191577
+  }
+ ],
+ "epochs_run": 139,
+ "diverged_at_epoch": 139,
+ "elapsed_s": 32.012062311172485,
+ "curvature_c": 0.025697243628570794,
+ "data_path": "/users/onitsure/EEDI/data/Eedi_model_df_T34.ft",
+ "data_md5": "1170c61cf16ce98af6f519ed72cb7bd9",
+ "split_fingerprint": "08f5c1892dec883ad3701574db001890a54c8126",
+ "n_users": 2854,
+ "n_questions": 919,
+ "n_evaluated": 2854,
+ "qq_info": {
+  "n_pairs": 13124,
+  "density": 0.03111272316930641
+ },
+ "torch": "2.13.0+cu130",
+ "python": "3.13.5",
+ "host": "nid007649",
+ "slurm_job": "3999265",
+ "written": "2026-11-21T23:40:16",
+ "argv": [
+  "run_eedi.py",
+  "variant",
+  "--setting",
+  "S1",
+  "--model",
+  "hiter",
+  "--design",
+  "signed",
+  "--qq",
+  "leaf",
+  "--temporal",
+  "edge-month",
+  "--layers",
+  "2",
+  "--lrs",
+  "0.01",
+  "--l2s",
+  "1e-05",
+  "--no-refit",
+  "--device",
+  "cuda",
+  "--threads",
+  "8",
+  "--out-root",
+  "outputs_hiter"
+ ],
+ "test_pairs_hash": "3944475d4de05c2064c4f16495e45e2eb8b13cee",
+ "ok": true
+}

@@ -1,0 +1,183 @@
+{
+ "setting": "S1",
+ "model": "hiter",
+ "design": "signed",
+ "qq": "leaf",
+ "temporal": "none",
+ "temporal_mode": "none",
+ "unit": null,
+ "hidden": 64,
+ "eval_every": 10,
+ "holdout": 0.5,
+ "seed": 0,
+ "device": "cuda",
+ "threads": 8,
+ "stage": "trainonly",
+ "layers": 1,
+ "lr": 0.01,
+ "l2": 1e-05,
+ "epochs": 3000,
+ "best_epoch": 90,
+ "val": {
+  "acc_student": 0.7038921011653925,
+  "acc_pooled": 0.7026951786056062,
+  "auc": 0.760894640902403,
+  "n_pairs": 114946,
+  "n_students": 2854
+ },
+ "test": {
+  "acc_student": 0.6941684358761387,
+  "acc_pooled": 0.6930781737716606,
+  "auc": 0.7430584438013367,
+  "n_pairs": 115013,
+  "n_students": 2854
+ },
+ "curve": [
+  {
+   "epoch": 0,
+   "loss": 0.6931513289018935,
+   "val_acc_student": 0.5096161553324101,
+   "val_acc_pooled": 0.5084300454126285,
+   "val_auc": 0.5117793557482102
+  },
+  {
+   "epoch": 10,
+   "loss": 0.6634003250526145,
+   "val_acc_student": 0.6658568624755088,
+   "val_acc_pooled": 0.6653646059888991,
+   "val_auc": 0.7267991427790974
+  },
+  {
+   "epoch": 20,
+   "loss": 0.5922844287071996,
+   "val_acc_student": 0.6659375219098358,
+   "val_acc_pooled": 0.6658691907504394,
+   "val_auc": 0.7300721665628576
+  },
+  {
+   "epoch": 30,
+   "loss": 0.5603823001002914,
+   "val_acc_student": 0.6929515662731032,
+   "val_acc_pooled": 0.6924033894176396,
+   "val_auc": 0.748558994944752
+  },
+  {
+   "epoch": 40,
+   "loss": 0.5465772407425254,
+   "val_acc_student": 0.7008740735290546,
+   "val_acc_pooled": 0.6997633671463122,
+   "val_auc": 0.7569916760604669
+  },
+  {
+   "epoch": 50,
+   "loss": 0.5407438758781059,
+   "val_acc_student": 0.7012429042174936,
+   "val_acc_pooled": 0.6998590642562594,
+   "val_auc": 0.7584541656030643
+  },
+  {
+   "epoch": 60,
+   "loss": 0.536540483374489,
+   "val_acc_student": 0.7016594652576128,
+   "val_acc_pooled": 0.7003723487550676,
+   "val_auc": 0.7590542552708328
+  },
+  {
+   "epoch": 70,
+   "loss": 0.5323644044996942,
+   "val_acc_student": 0.7028651652977622,
+   "val_acc_pooled": 0.7013380195918083,
+   "val_auc": 0.759460405666311
+  },
+  {
+   "epoch": 80,
+   "loss": 0.5277130990567201,
+   "val_acc_student": 0.7032530091275532,
+   "val_acc_pooled": 0.701912202251492,
+   "val_auc": 0.7601925164960934
+  },
+  {
+   "epoch": 90,
+   "loss": 0.5230904259473539,
+   "val_acc_student": 0.7038921011653925,
+   "val_acc_pooled": 0.7026951786056062,
+   "val_auc": 0.760894640902403
+  },
+  {
+   "epoch": 100,
+   "loss": 0.5148361641971562,
+   "val_acc_student": 0.7034549478819164,
+   "val_acc_pooled": 0.7025646825465871,
+   "val_auc": 0.7610536281070355
+  },
+  {
+   "epoch": 110,
+   "loss": 0.5037118726510792,
+   "val_acc_student": 0.7014923609005165,
+   "val_acc_pooled": 0.7004941450768187,
+   "val_auc": 0.7602209491310193
+  },
+  {
+   "epoch": 120,
+   "loss": 0.492726761673684,
+   "val_acc_student": 0.7003438519769822,
+   "val_acc_pooled": 0.6995023750282742,
+   "val_auc": 0.758834746306816
+  },
+  {
+   "epoch": 130,
+   "loss": 0.47960501056433774,
+   "val_acc_student": 0.6972365442271735,
+   "val_acc_pooled": 0.6962486732900667,
+   "val_auc": 0.7565538964401411
+  }
+ ],
+ "epochs_run": 137,
+ "diverged_at_epoch": 137,
+ "elapsed_s": 19.54245138168335,
+ "curvature_c": 0.1058288433777184,
+ "data_path": "/users/onitsure/EEDI/data/Eedi_model_df_T34.ft",
+ "data_md5": "1170c61cf16ce98af6f519ed72cb7bd9",
+ "split_fingerprint": "08f5c1892dec883ad3701574db001890a54c8126",
+ "n_users": 2854,
+ "n_questions": 919,
+ "n_evaluated": 2854,
+ "qq_info": {
+  "n_pairs": 13124,
+  "density": 0.03111272316930641
+ },
+ "torch": "2.13.0+cu130",
+ "python": "3.13.5",
+ "host": "nid007649",
+ "slurm_job": "3999265",
+ "written": "2026-11-21T23:41:48",
+ "argv": [
+  "run_eedi.py",
+  "variant",
+  "--setting",
+  "S1",
+  "--model",
+  "hiter",
+  "--design",
+  "signed",
+  "--qq",
+  "leaf",
+  "--temporal",
+  "none",
+  "--layers",
+  "1",
+  "--lrs",
+  "0.01",
+  "--l2s",
+  "1e-05",
+  "--no-refit",
+  "--device",
+  "cuda",
+  "--threads",
+  "8",
+  "--out-root",
+  "outputs_hiter"
+ ],
+ "test_pairs_hash": "3944475d4de05c2064c4f16495e45e2eb8b13cee",
+ "ok": true
+}

@@ -1,0 +1,25 @@
+hiter alone exit 0
+hiter packed done
+regression runs done
+S1/lightgcn/signed/qq-none__t-loss-month/trainonly/K1_lr0.01_l20.0001 BIT-IDENTICAL 70 70 0.6912593308091985 0.6912593308091985
+S1/jgcf/signed/qq-leaf__t-edge-week/trainonly/K1_lr0.001_l21e-05 BIT-IDENTICAL 400 400 0.6960621704253437 0.6960621704253437
+REGRESSION_OK
+test_metrics exit 0
+test_models exit 0
+test_data exit 0
+test_baselines exit 0
+test_hiter exit 0
+test_train exit 0
+== /users/onitsure/EEDI/logs/hcheck_3999234/hiter_alone.log
+[S1 hiter signed qq-leaf t-edge-month] K3_lr0.001_l20.0001: best_epoch 299 val 0.6592 test 0.6480 auc 0.7170 (32s)
+== /users/onitsure/EEDI/logs/hcheck_3999234/hiter_packed_0.log
+!! non-finite loss at epoch 204: training stopped
+[S1 hiter signed qq-none t-loss-month] K3_lr0.01_l21e-05: best_epoch 140 val 0.7065 test 0.6958 auc 0.7451 (88s)
+== /users/onitsure/EEDI/logs/hcheck_3999234/hiter_packed_1.log
+[S1 hiter signed qq-none t-loss-month] K3_lr0.001_l21e-05: best_epoch 299 val 0.6708 test 0.6608 auc 0.7190 (108s)
+== /users/onitsure/EEDI/logs/hcheck_3999234/hiter_packed_2.log
+!! non-finite loss at epoch 200: training stopped
+[S1 hiter signed qq-none t-none] K3_lr0.01_l21e-05: best_epoch 190 val 0.7032 test 0.6930 auc 0.7429 (85s)
+== /users/onitsure/EEDI/logs/hcheck_3999234/hiter_packed_3.log
+[S1 hiter signed qq-none t-none] K3_lr0.001_l21e-05: best_epoch 299 val 0.6684 test 0.6605 auc 0.7185 (107s)
+== end Sat Nov 21 23:36:03 CET 2026
