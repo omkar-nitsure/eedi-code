@@ -1,0 +1,9 @@
+--setting S1 --model hiter --design signed --qq none --temporal loss-month
+--setting S1 --model hiter --design signed --qq none --temporal none
+--setting S1 --model hiter --design signed --qq none --temporal edge-month
+--setting S1 --model hiter --design signed --qq leaf --temporal loss-month
+--setting S1 --model hiter --design signed --qq leaf --temporal none
+--setting S1 --model hiter --design signed --qq leaf --temporal edge-month
+--setting S1 --model hiter --design signed --qq jaccard --temporal loss-month
+--setting S1 --model hiter --design signed --qq jaccard --temporal none
+--setting S1 --model hiter --design signed --qq jaccard --temporal edge-month

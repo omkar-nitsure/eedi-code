@@ -106,7 +106,7 @@ def run(st, model_name, layers, lr, l2, epochs=3000, eval_every=10, holdout=0.5,
         z = model(g)
         u, q, y = st.tr_u[sup], st.tr_q[sup], st.tr_y[sup]
         logits = pair_logits(z, st.nu, u, q)
-        bce = F.binary_cross_entropy_with_logits(logits, y.float(), reduction="none")
+        bce = F.binary_cross_entropy_with_logits(logits, y.to(logits.dtype), reduction="none")   # float32, or float64 for HiTER
         loss = (bce * st.loss_w[sup]).mean() if st.loss_w is not None else bce.mean()
         if l2 > 0:
             e0 = model.ego()
@@ -116,6 +116,8 @@ def run(st, model_name, layers, lr, l2, epochs=3000, eval_every=10, holdout=0.5,
             print(f"!! non-finite loss at epoch {epoch}: training stopped", flush=True)
             break
         loss.backward()
+        if hasattr(model, "clamp_curvature_"):                          # HiTER: WSDM's before_step (curvature clamp)
+            model.clamp_curvature_()
         opt.step()
         if use_last_epoch:
             if epoch == epochs - 1:
@@ -136,8 +138,11 @@ def run(st, model_name, layers, lr, l2, epochs=3000, eval_every=10, holdout=0.5,
     if best["state"] is None:
         raise FloatingPointError(f"no valid model (diverged at epoch {diverged})")
     model.load_state_dict(best["state"])
-    test_logits = score(model, st.test_graph, st.nu, st.test_u, st.test_q)
+    test_logits = score(model, st.test_graph, st.nu, st.test_u, st.test_q).float()   # the saved precision (no-op for float32 models),
+                                                                                       # so the recorded metrics equal those of the file
     test = _metrics(st, st.test_u, st.test_y, test_logits)
     out = dict(best_epoch=best["epoch"], val=best["metrics"], test=test, curve=curve, epochs_run=epochs if diverged is None else diverged,
                diverged_at_epoch=diverged, elapsed_s=time.time() - t0, test_logits=test_logits.cpu().numpy().astype(np.float32))
+    if hasattr(model, "clamp_curvature_"):
+        out["curvature_c"] = float(model.c.item())                    # of the selected (train-only) / last (refit) model
     return out

@@ -8,3 +8,11 @@ backups/
 __pycache__/
 *.pyc
 *.bak_*
+# Exported test scores with student/question ids and labels (data; regenerate with diag/export_test_scores.py)
+outputs/test_scores/
+# HiTER run (outputs_hiter/): same rules as outputs/ (its pairs files are symlinks to outputs/S1), and the scratch test folders
+outputs_hiter/*/pairs_*.npz
+outputs_hiter/**/trainonly/*.npz
+outputs_hiter/test_scores/
+outputs_smoke_hiter/
+outputs_regress_hiter/

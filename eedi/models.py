@@ -7,9 +7,21 @@ JGCF (copied from WWW teaqr/model.py, JGCFEncoder; Guo et al., KDD 2023): Jacobi
   weights, relations summed, the TEAQR propagation) by the three-term recurrence; E_low = mean of the bases, z = [E_low || tanh(alpha E0 -
   E_low)], a = b = 1, alpha = 0.1. E0 = one-hot inputs through a bias-free Linear (WWW InputProjection), i.e. a free table initialised
   like torch.nn.Linear (U(-1/sqrt(n), 1/sqrt(n)) per node type). Output dimension = 2 x hidden.
+HiTER (the WSDM paper's model; copied from WSDM wsdm/models.py: LKGRLightGCNEncoder with the origin anchor and no attention, a trainable
+  Curvature, InputEmbedding with user_init = xavier, decoder log0_dot; Lorentz maps in eedi/lorentz.py = WSDM wsdm/lorentz.py unchanged):
+  LightGCN in LKGR geometry. x^0 = exp_o(E0); x_v^(k+1) = exp_{x_v}( sum_j w_vj log_{x_v}(x_j) + (1 - sum_j w_vj) log_{x_v}(o) ) with
+  LightGCN's sym_joint weights w (signed in the signed design, temporal edge weights in edge-*: graph.py); z = exp_o(mean_k log_o(x^(k)));
+  trainable curvature c = 1/K (init 1), clamped at >= 0.01 after backward and before the optimiser step (LKGR / WSDM before_step).
+  Free tables for students and questions (no question text), each initialised like WSDM's xavier user table. Output: log_o(z), so that
+  z_u . z_q = log_o(z_u) . log_o(z_q) = WSDM's log0_dot score. Float64, WSDM's default dtype. Flat limit (c -> 0): LightGCN with the same
+  weights. Output dimension = hidden + 1 (time coordinate 0).
 Score of a (student, question) pair: z_u . z_q, the logit of P(correct).
 """
 import torch
+
+from . import lorentz as L
+
+CURVATURE_MIN = 0.01                                     # WSDM models.CURVATURE_MIN = LKGR's CURVATURE_THRESHOLD
 
 
 class LightGCN(torch.nn.Module):
@@ -64,7 +76,48 @@ class JGCF(torch.nn.Module):
         return torch.cat([e_low, e_mid], dim=-1)
 
 
-MODELS = {"lightgcn": LightGCN, "jgcf": JGCF}
+def general_point_aggregate(x, src, dst, w, c, n):
+    """WSDM models.general_point_aggregate with anchor = True: exp_{x_v}( sum_j w_vj log_{x_v}(x_j) + (1 - sum_j w_vj) log_{x_v}(o) )."""
+    v = L.logmap(x[dst], x[src], c)
+    agg = torch.zeros_like(x).index_add_(0, dst, w.unsqueeze(-1) * v)
+    mass = torch.zeros(n, dtype=x.dtype, device=x.device).index_add_(0, dst, w)
+    agg = agg + (1.0 - mass).unsqueeze(-1) * L.logmap(x, L.origin(x, c), c)
+    return L.expmap(agg, x, c)
+
+
+class HiTER(torch.nn.Module):
+    def __init__(self, n_users, n_questions, hidden=64, layers=3, c_init=1.0):
+        super().__init__()
+        self.n_users, self.layers = n_users, layers
+        self.emb = torch.nn.Parameter(torch.empty(n_users + n_questions, hidden, dtype=torch.float64))
+        self.c = torch.nn.Parameter(torch.tensor([float(c_init)], dtype=torch.float64))
+        with torch.no_grad():
+            for lo, hi in ((0, n_users), (n_users, n_users + n_questions)):     # WSDM InputEmbedding, user_init = "xavier", per table
+                full = torch.empty(hi - lo, hidden + 1)
+                torch.nn.init.xavier_uniform_(full, gain=torch.nn.init.calculate_gain("relu"))
+                self.emb[lo:hi] = full[:, 1:]                   # the time column is zeroed by proj_tan0 in the official code
+
+    def ego(self):
+        return self.emb
+
+    def clamp_curvature_(self):
+        """WSDM Curvature.clamp_ (LKGR clamp_curvature): called after backward, before the optimiser step."""
+        if self.c.item() < CURVATURE_MIN:
+            self.c.data.clamp_(min=CURVATURE_MIN)
+
+    def forward(self, g):
+        c = self.c
+        w = g.weights("sym_joint", self.emb.dtype)
+        x = L.expmap0(L.tangent0(self.emb), c)
+        tangents = [L.logmap0(x, c)]
+        for _ in range(self.layers):
+            x = general_point_aggregate(x, g.src, g.dst, w, c, g.n)
+            tangents.append(L.logmap0(x, c))
+        z = L.expmap0(torch.stack(tangents).mean(dim=0), c)
+        return L.logmap0(z, c)
+
+
+MODELS = {"lightgcn": LightGCN, "jgcf": JGCF, "hiter": HiTER}
 
 
 def make_model(name, n_users, n_questions, hidden=64, layers=3):
@@ -72,6 +125,8 @@ def make_model(name, n_users, n_questions, hidden=64, layers=3):
         return LightGCN(n_users, n_questions, hidden, layers)
     if name == "jgcf":
         return JGCF(n_users, n_questions, hidden, K=layers)
+    if name == "hiter":
+        return HiTER(n_users, n_questions, hidden, layers)
     raise ValueError(name)
 
 

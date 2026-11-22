@@ -174,7 +174,7 @@ def main():
     ap.add_argument("command", choices=["prepare", "baselines", "variant", "list-variants"])
     ap.add_argument("--out-root", default="outputs")
     ap.add_argument("--setting", choices=D.SETTINGS)
-    ap.add_argument("--model", choices=["lightgcn", "jgcf"])
+    ap.add_argument("--model", choices=["lightgcn", "jgcf", "hiter"])
     ap.add_argument("--design", choices=T.DESIGNS)
     ap.add_argument("--qq", choices=D.QQ_RULES, default="none")
     ap.add_argument("--temporal", choices=TEMPORAL_VARIANTS, default="none")
