@@ -1,0 +1,5 @@
+[S1 hiter signed qq-leaf t-none] K3_lr0.001_l21e-05: best_epoch 1910 val 0.7017 test 0.6875 auc 0.7432 (777s)
+[S1 hiter signed qq-jaccard t-none] K3_lr0.001_l21e-05: best_epoch 1950 val 0.7013 test 0.6870 auc 0.7432 (782s)
+[S1 hiter signed qq-text t-none] K3_lr0.001_l21e-05: best_epoch 1860 val 0.7007 test 0.6875 auc 0.7440 (774s)
+[S1 hiter signed qq-text-jaccard t-none] K3_lr0.001_l21e-05: best_epoch 1940 val 0.7010 test 0.6875 auc 0.7435 (769s)
+[S1 hiter-tproj signed qq-none t-loss-month] K3_lr0.001_l21e-05: best_epoch 1760 val 0.6973 test 0.6852 auc 0.7383 (769s)

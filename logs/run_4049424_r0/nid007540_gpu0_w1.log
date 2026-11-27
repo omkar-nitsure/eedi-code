@@ -1,0 +1,5 @@
+!! non-finite loss at epoch 207: training stopped
+[S1 hiter signed qq-text-jaccard t-none] K3_lr0.01_l21e-05: best_epoch 190 val 0.7010 test 0.6859 auc 0.7431 (55s)
+!! non-finite loss at epoch 148: training stopped
+[S1 hiter signed qq-text-jaccard t-none] K1_lr0.01_l21e-05: best_epoch 70 val 0.7003 test 0.6863 auc 0.7421 (15s)
+[S1 lightgcn-tpca signed qq-text t-loss-month] REFIT K1_lr0.001_l21e-05 x 441 epochs: test 0.6960 auc 0.7537 (15s)

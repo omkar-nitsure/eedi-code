@@ -1,0 +1,1 @@
+4048731.0 2026-11-26T22:36:50 nid007658 gpu0 w1 --setting S1 --min-answers 50 --model hiter --design signed --qq none --temporal loss-month --layers 3 --lrs 0.001 --l2s 1e-05 --no-refit

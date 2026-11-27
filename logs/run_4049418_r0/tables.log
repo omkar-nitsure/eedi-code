@@ -1,0 +1,129 @@
+# Eedi T34: right/wrong prediction, per-student accuracy
+
+Refit = main result; train-only = robustness check. Every choice (grid point, epoch, variant) is by train-only validation per-student accuracy.
+
+
+## S1
+
+### Baselines
+
+```
+      baseline  val_acc_student  trainonly_test_acc_student  trainonly_test_auc  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc
+always_correct           0.5155                      0.4954              0.5000                  0.4954                 0.4847          0.5000
+  student_rate           0.6250                      0.6146              0.6718                  0.6200                 0.6240          0.6765
+ question_rate           0.6284                      0.6167              0.6567                  0.6179                 0.6176          0.6586
+   irt (C=100)           0.6933                      0.6819              0.7376                  0.6872                 0.6890          0.7426
+```
+
+
+### Plain models (no question graph, no temporal weighting)
+
+```
+         model design   qq temporal               point  refit_epochs  val_acc_student  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc  trainonly_test_acc_student
+    hiter-tpca signed none     none  K2_lr0.01_l20.0001           NaN           0.7021                     NaN                    NaN             NaN                      0.6886
+   hiter-tproj signed none     none K3_lr0.001_l20.0001           NaN           0.6985                     NaN                    NaN             NaN                      0.6866
+         hiter signed none     none  K3_lr0.01_l20.0001      211.0000           0.7014                  0.6915                 0.6957          0.7502                      0.6861
+ lightgcn-tpca signed none     none K3_lr0.001_l20.0001           NaN           0.7017                     NaN                    NaN             NaN                      0.6884
+lightgcn-tproj signed none     none  K3_lr0.01_l20.0001           NaN           0.6973                     NaN                    NaN             NaN                      0.6857
+      lightgcn signed none     none K3_lr0.001_l20.0001           NaN           0.7017                     NaN                    NaN             NaN                      0.6880
+```
+
+
+### Variant chosen on validation, per model
+
+```
+         model design           qq   temporal               point  refit_epochs  val_acc_student  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc  trainonly_test_acc_student
+         hiter signed         leaf loss-month  K3_lr0.001_l21e-05     1721.0000           0.7032                  0.6947                 0.6986          0.7534                      0.6884
+    hiter-tpca signed         text loss-month   K2_lr0.01_l21e-05           NaN           0.7029                     NaN                    NaN             NaN                      0.6904
+   hiter-tproj signed text-jaccard loss-month K3_lr0.001_l20.0001           NaN           0.7005                     NaN                    NaN             NaN                      0.6868
+      lightgcn signed         none loss-month K2_lr0.001_l20.0001           NaN           0.7030                     NaN                    NaN             NaN                      0.6891
+ lightgcn-tpca signed         text loss-month  K1_lr0.001_l21e-05           NaN           0.7037                     NaN                    NaN             NaN                      0.6893
+lightgcn-tproj signed         none loss-month K3_lr0.001_l20.0001           NaN           0.7000                     NaN                    NaN             NaN                      0.6861
+```
+
+
+### Variant chosen on validation, per model and edge design
+
+```
+         model design           qq   temporal               point  refit_epochs  val_acc_student  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc  trainonly_test_acc_student
+         hiter signed         leaf loss-month  K3_lr0.001_l21e-05     1721.0000           0.7032                  0.6947                 0.6986          0.7534                      0.6884
+    hiter-tpca signed         text loss-month   K2_lr0.01_l21e-05           NaN           0.7029                     NaN                    NaN             NaN                      0.6904
+   hiter-tproj signed text-jaccard loss-month K3_lr0.001_l20.0001           NaN           0.7005                     NaN                    NaN             NaN                      0.6868
+      lightgcn signed         none loss-month K2_lr0.001_l20.0001           NaN           0.7030                     NaN                    NaN             NaN                      0.6891
+ lightgcn-tpca signed         text loss-month  K1_lr0.001_l21e-05           NaN           0.7037                     NaN                    NaN             NaN                      0.6893
+lightgcn-tproj signed         none loss-month K3_lr0.001_l20.0001           NaN           0.7000                     NaN                    NaN             NaN                      0.6861
+```
+
+
+### All variants
+
+```
+         model design           qq   temporal               point  refit_epochs  val_acc_student  refit_test_acc_student  refit_test_acc_pooled  refit_test_auc  trainonly_test_acc_student
+         hiter signed      jaccard edge-month K3_lr0.001_l20.0001     1901.0000           0.7020                  0.6935                 0.6969          0.7517                      0.6892
+         hiter signed      jaccard loss-month K3_lr0.001_l20.0001     1961.0000           0.7029                  0.6945                 0.6984          0.7533                      0.6881
+         hiter signed      jaccard       none K3_lr0.001_l20.0001     1941.0000           0.7015                  0.6935                 0.6967          0.7513                      0.6878
+         hiter signed         leaf edge-month K3_lr0.001_l20.0001     2091.0000           0.7026                  0.6943                 0.6973          0.7516                      0.6873
+         hiter signed         leaf loss-month  K3_lr0.001_l21e-05     1721.0000           0.7032                  0.6947                 0.6986          0.7534                      0.6884
+         hiter signed         leaf       none K3_lr0.001_l20.0001     1941.0000           0.7018                  0.6938                 0.6971          0.7513                      0.6878
+         hiter signed         none edge-month K3_lr0.001_l20.0001     1931.0000           0.7020                  0.6943                 0.6972          0.7514                      0.6881
+         hiter signed         none loss-month  K3_lr0.001_l21e-05     1181.0000           0.7025                  0.6947                 0.6987          0.7530                      0.6897
+         hiter signed         none       none  K3_lr0.01_l20.0001      211.0000           0.7014                  0.6915                 0.6957          0.7502                      0.6861
+         hiter signed         text edge-month K3_lr0.001_l20.0001           NaN           0.7020                     NaN                    NaN             NaN                      0.6888
+         hiter signed         text loss-month  K2_lr0.001_l21e-05           NaN           0.7026                     NaN                    NaN             NaN                      0.6893
+         hiter signed         text       none   K3_lr0.01_l21e-05           NaN           0.7014                     NaN                    NaN             NaN                      0.6861
+         hiter signed text-jaccard edge-month K3_lr0.001_l20.0001           NaN           0.7019                     NaN                    NaN             NaN                      0.6884
+         hiter signed text-jaccard loss-month K2_lr0.001_l20.0001           NaN           0.7027                     NaN                    NaN             NaN                      0.6894
+         hiter signed text-jaccard       none K3_lr0.001_l20.0001           NaN           0.7014                     NaN                    NaN             NaN                      0.6880
+    hiter-tpca signed         none edge-month  K3_lr0.001_l21e-05           NaN           0.7021                     NaN                    NaN             NaN                      0.6896
+    hiter-tpca signed         none loss-month  K2_lr0.001_l21e-05           NaN           0.7027                     NaN                    NaN             NaN                      0.6899
+    hiter-tpca signed         none       none  K2_lr0.01_l20.0001           NaN           0.7021                     NaN                    NaN             NaN                      0.6886
+    hiter-tpca signed         text edge-month K3_lr0.001_l20.0001           NaN           0.7019                     NaN                    NaN             NaN                      0.6896
+    hiter-tpca signed         text loss-month   K2_lr0.01_l21e-05           NaN           0.7029                     NaN                    NaN             NaN                      0.6904
+    hiter-tpca signed         text       none  K3_lr0.001_l21e-05           NaN           0.7018                     NaN                    NaN             NaN                      0.6882
+    hiter-tpca signed text-jaccard edge-month K3_lr0.001_l20.0001           NaN           0.7018                     NaN                    NaN             NaN                      0.6894
+    hiter-tpca signed text-jaccard loss-month K2_lr0.001_l20.0001           NaN           0.7028                     NaN                    NaN             NaN                      0.6897
+    hiter-tpca signed text-jaccard       none  K2_lr0.01_l20.0001           NaN           0.7021                     NaN                    NaN             NaN                      0.6883
+   hiter-tproj signed         none edge-month K3_lr0.001_l20.0001           NaN           0.6990                     NaN                    NaN             NaN                      0.6878
+   hiter-tproj signed         none loss-month K2_lr0.001_l20.0001           NaN           0.6984                     NaN                    NaN             NaN                      0.6861
+   hiter-tproj signed         none       none K3_lr0.001_l20.0001           NaN           0.6985                     NaN                    NaN             NaN                      0.6866
+   hiter-tproj signed         text edge-month K3_lr0.001_l20.0001           NaN           0.6992                     NaN                    NaN             NaN                      0.6873
+   hiter-tproj signed         text loss-month K3_lr0.001_l20.0001           NaN           0.7003                     NaN                    NaN             NaN                      0.6864
+   hiter-tproj signed         text       none K3_lr0.001_l20.0001           NaN           0.6988                     NaN                    NaN             NaN                      0.6871
+   hiter-tproj signed text-jaccard edge-month K3_lr0.001_l20.0001           NaN           0.6987                     NaN                    NaN             NaN                      0.6874
+   hiter-tproj signed text-jaccard loss-month K3_lr0.001_l20.0001           NaN           0.7005                     NaN                    NaN             NaN                      0.6868
+   hiter-tproj signed text-jaccard       none K3_lr0.001_l20.0001           NaN           0.6983                     NaN                    NaN             NaN                      0.6870
+      lightgcn signed      jaccard edge-month K3_lr0.001_l20.0001           NaN           0.7018                     NaN                    NaN             NaN                      0.6884
+      lightgcn signed      jaccard loss-month   K3_lr0.01_l21e-05           NaN           0.7028                     NaN                    NaN             NaN                      0.6896
+      lightgcn signed      jaccard       none K3_lr0.001_l20.0001           NaN           0.7018                     NaN                    NaN             NaN                      0.6875
+      lightgcn signed         leaf edge-month  K3_lr0.001_l21e-05           NaN           0.7021                     NaN                    NaN             NaN                      0.6876
+      lightgcn signed         leaf loss-month  K2_lr0.001_l21e-05           NaN           0.7028                     NaN                    NaN             NaN                      0.6890
+      lightgcn signed         leaf       none K3_lr0.001_l20.0001           NaN           0.7023                     NaN                    NaN             NaN                      0.6872
+      lightgcn signed         none edge-month  K3_lr0.01_l20.0001           NaN           0.7012                     NaN                    NaN             NaN                      0.6879
+      lightgcn signed         none loss-month K2_lr0.001_l20.0001           NaN           0.7030                     NaN                    NaN             NaN                      0.6891
+      lightgcn signed         none       none K3_lr0.001_l20.0001           NaN           0.7017                     NaN                    NaN             NaN                      0.6880
+      lightgcn signed         text edge-month  K2_lr0.01_l20.0001           NaN           0.7016                     NaN                    NaN             NaN                      0.6876
+      lightgcn signed         text loss-month K2_lr0.001_l20.0001           NaN           0.7029                     NaN                    NaN             NaN                      0.6894
+      lightgcn signed         text       none  K3_lr0.001_l21e-05           NaN           0.7017                     NaN                    NaN             NaN                      0.6878
+      lightgcn signed text-jaccard edge-month  K2_lr0.01_l20.0001           NaN           0.7012                     NaN                    NaN             NaN                      0.6873
+      lightgcn signed text-jaccard loss-month   K3_lr0.01_l21e-05           NaN           0.7028                     NaN                    NaN             NaN                      0.6888
+      lightgcn signed text-jaccard       none K3_lr0.001_l20.0001           NaN           0.7017                     NaN                    NaN             NaN                      0.6875
+ lightgcn-tpca signed         none edge-month  K3_lr0.01_l20.0001           NaN           0.7017                     NaN                    NaN             NaN                      0.6890
+ lightgcn-tpca signed         none loss-month  K1_lr0.001_l21e-05           NaN           0.7037                     NaN                    NaN             NaN                      0.6891
+ lightgcn-tpca signed         none       none K3_lr0.001_l20.0001           NaN           0.7017                     NaN                    NaN             NaN                      0.6884
+ lightgcn-tpca signed         text edge-month K3_lr0.001_l20.0001           NaN           0.7017                     NaN                    NaN             NaN                      0.6896
+ lightgcn-tpca signed         text loss-month  K1_lr0.001_l21e-05           NaN           0.7037                     NaN                    NaN             NaN                      0.6893
+ lightgcn-tpca signed         text       none K3_lr0.001_l20.0001           NaN           0.7016                     NaN                    NaN             NaN                      0.6886
+ lightgcn-tpca signed text-jaccard edge-month K3_lr0.001_l20.0001           NaN           0.7017                     NaN                    NaN             NaN                      0.6897
+ lightgcn-tpca signed text-jaccard loss-month  K1_lr0.001_l21e-05           NaN           0.7036                     NaN                    NaN             NaN                      0.6894
+ lightgcn-tpca signed text-jaccard       none K3_lr0.001_l20.0001           NaN           0.7014                     NaN                    NaN             NaN                      0.6882
+lightgcn-tproj signed         none edge-month K3_lr0.001_l20.0001           NaN           0.6982                     NaN                    NaN             NaN                      0.6867
+lightgcn-tproj signed         none loss-month K3_lr0.001_l20.0001           NaN           0.7000                     NaN                    NaN             NaN                      0.6861
+lightgcn-tproj signed         none       none  K3_lr0.01_l20.0001           NaN           0.6973                     NaN                    NaN             NaN                      0.6857
+lightgcn-tproj signed         text edge-month K3_lr0.001_l20.0001           NaN           0.6981                     NaN                    NaN             NaN                      0.6874
+lightgcn-tproj signed         text loss-month K3_lr0.001_l20.0001           NaN           0.6996                     NaN                    NaN             NaN                      0.6870
+lightgcn-tproj signed         text       none K3_lr0.001_l20.0001           NaN           0.6970                     NaN                    NaN             NaN                      0.6856
+lightgcn-tproj signed text-jaccard edge-month K3_lr0.001_l20.0001           NaN           0.6983                     NaN                    NaN             NaN                      0.6865
+lightgcn-tproj signed text-jaccard loss-month K3_lr0.001_l20.0001           NaN           0.6997                     NaN                    NaN             NaN                      0.6866
+lightgcn-tproj signed text-jaccard       none K3_lr0.001_l20.0001           NaN           0.6972                     NaN                    NaN             NaN                      0.6857
+```
+

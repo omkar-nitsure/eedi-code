@@ -1,0 +1,170 @@
+{
+ "setting": "S1",
+ "model": "hiter-tproj",
+ "design": "signed",
+ "qq": "text-jaccard",
+ "temporal": "none",
+ "temporal_mode": "none",
+ "unit": null,
+ "hidden": 64,
+ "eval_every": 10,
+ "holdout": 0.5,
+ "seed": 0,
+ "device": "cuda",
+ "threads": 8,
+ "text_features": {
+  "text_path": "/users/onitsure/EEDI/data/Eddi_text_extracted_questions.csv",
+  "text_md5": "694e33254e88f8c220d9391d192944a0",
+  "text_column": "complete_question",
+  "sbert_model": "all-MiniLM-L6-v2",
+  "emb_md5": "a1ab47510fc3da49e527af839ff2baea"
+ },
+ "stage": "trainonly",
+ "layers": 2,
+ "lr": 0.01,
+ "l2": 1e-05,
+ "epochs": 3000,
+ "best_epoch": 80,
+ "val": {
+  "acc_student": 0.6740248882155508,
+  "acc_pooled": 0.677051534636674,
+  "auc": 0.7316763092036812,
+  "n_pairs": 138567,
+  "n_students": 4886
+ },
+ "test": {
+  "acc_student": 0.6646556244562053,
+  "acc_pooled": 0.6681634388761956,
+  "auc": 0.7178031032216003,
+  "n_pairs": 138743,
+  "n_students": 4886
+ },
+ "curve": [
+  {
+   "epoch": 0,
+   "loss": 0.6930718980533604,
+   "val_acc_student": 0.6220080868783656,
+   "val_acc_pooled": 0.6261303196287716,
+   "val_auc": 0.6776105269354431
+  },
+  {
+   "epoch": 10,
+   "loss": 0.6283117833078266,
+   "val_acc_student": 0.622622789116148,
+   "val_acc_pooled": 0.6245282065715502,
+   "val_auc": 0.6840019487075202
+  },
+  {
+   "epoch": 20,
+   "loss": 0.6121593586376028,
+   "val_acc_student": 0.6162413463873723,
+   "val_acc_pooled": 0.616207322089675,
+   "val_auc": 0.6888897489126732
+  },
+  {
+   "epoch": 30,
+   "loss": 0.6064911914047109,
+   "val_acc_student": 0.6193358070386944,
+   "val_acc_pooled": 0.6203064221640073,
+   "val_auc": 0.6918465602227358
+  },
+  {
+   "epoch": 40,
+   "loss": 0.6021380413737097,
+   "val_acc_student": 0.6236363015411488,
+   "val_acc_pooled": 0.6260725858249078,
+   "val_auc": 0.6970021553433575
+  },
+  {
+   "epoch": 50,
+   "loss": 0.5964331937161468,
+   "val_acc_student": 0.6301991737012287,
+   "val_acc_pooled": 0.6331088931708126,
+   "val_auc": 0.7007869089020862
+  },
+  {
+   "epoch": 60,
+   "loss": 0.588562882753944,
+   "val_acc_student": 0.6454054125069885,
+   "val_acc_pooled": 0.6490289895862651,
+   "val_auc": 0.7100067611679974
+  },
+  {
+   "epoch": 70,
+   "loss": 0.5794572871070565,
+   "val_acc_student": 0.6605810439133517,
+   "val_acc_pooled": 0.6639315277086175,
+   "val_auc": 0.7203337024092398
+  },
+  {
+   "epoch": 80,
+   "loss": 0.5679016887926578,
+   "val_acc_student": 0.6740248882155508,
+   "val_acc_pooled": 0.677051534636674,
+   "val_auc": 0.7316763092036812
+  }
+ ],
+ "epochs_run": 86,
+ "diverged_at_epoch": 86,
+ "elapsed_s": 15.32426905632019,
+ "curvature_c": 0.08804313446654768,
+ "data_path": "/users/onitsure/EEDI/data/Eedi_model_df_T34.ft",
+ "data_md5": "1170c61cf16ce98af6f519ed72cb7bd9",
+ "min_answers": 50,
+ "split_fingerprint": "e95efa9dc9e2609c4b84405ab9502fb9d501aa00",
+ "n_users": 4886,
+ "n_questions": 948,
+ "n_evaluated": 4886,
+ "qq_info": {
+  "text_path": "/users/onitsure/EEDI/data/Eddi_text_extracted_questions.csv",
+  "text_md5": "694e33254e88f8c220d9391d192944a0",
+  "text_column": "complete_question",
+  "sbert_model": "all-MiniLM-L6-v2",
+  "emb_md5": "a1ab47510fc3da49e527af839ff2baea",
+  "text_threshold": 0.6887632909537165,
+  "text_pairs": 4489,
+  "jaccard_threshold": 1.0,
+  "jaccard_pairs": 11670,
+  "questions_without_qq_edge": 80,
+  "qq_degree_median": 3.0,
+  "qq_degree_max": 16,
+  "n_pairs": 1642,
+  "density": 0.00365800952597365
+ },
+ "torch": "2.13.0+cu130",
+ "python": "3.13.5",
+ "host": "nid007540",
+ "slurm_job": "4049424",
+ "written": "2026-11-27T01:07:46",
+ "argv": [
+  "run_eedi.py",
+  "variant",
+  "--setting",
+  "S1",
+  "--min-answers",
+  "50",
+  "--model",
+  "hiter-tproj",
+  "--design",
+  "signed",
+  "--qq",
+  "text-jaccard",
+  "--temporal",
+  "none",
+  "--layers",
+  "2",
+  "--lrs",
+  "0.01",
+  "--l2s",
+  "1e-05",
+  "--no-refit",
+  "--device",
+  "cuda",
+  "--threads",
+  "8",
+  "--out-root",
+  "outputs_t50"
+ ],
+ "test_pairs_hash": "4b86f4d254bedec8488b2c91cd64e2228b3f5a09",
+ "ok": true
+}

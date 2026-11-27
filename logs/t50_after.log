@@ -1,0 +1,9 @@
+== Thu Nov 26 23:34:42 CET 2026 t50_after on clariden-ln004: waiting for /users/onitsure/EEDI/logs/claims_t50_refit/_finish/done
+01:24:43 step 3 done:
+lr 1e-3 points that diverged: none
+chosen best epochs >= 2700: [('hiter-tproj qq-text t-loss-month', 2800)]
+chosen points from runs that diverged later (best checkpoint before the divergence): [('hiter qq-none t-none', 'K3_lr0.01_l20.0001', 210, 214), ('hiter qq-text t-none', 'K3_lr0.01_l21e-05', 200, 205), ('hiter-tpca qq-none t-none', 'K2_lr0.01_l20.0001', 130, 170), ('hiter-tpca qq-text t-loss-month', 'K2_lr0.01_l21e-05', 100, 152), ('hiter-tpca qq-text-jaccard t-none', 'K2_lr0.01_l20.0001', 130, 169)]
+written diag/t50_results.json
+01:24:58 tables written twice, identical
+01:25:00 written /users/onitsure/EEDI/report/eedi_results_tables_t50.tex and /users/onitsure/EEDI/report/eedi_results_tables_t50.pdf; LaTeX warnings:
+== T50_AFTER_OK Fri Nov 27 01:25:00 CET 2026

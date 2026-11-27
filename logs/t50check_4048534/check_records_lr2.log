@@ -1,0 +1,7 @@
+3 variants, 3 records checked
+PROBLEMS:
+outputs_smoke_t50_lr2/S1/hiter-tproj/signed/qq-none__t-edge-month/K3_lr0.01_l20.0001: diverged at 139
+outputs_smoke_t50_lr2/S1/hiter-tproj/signed/qq-none__t-edge-month: missing refit.json
+outputs_smoke_t50_lr2/S1/hiter/signed/qq-text-jaccard__t-loss-month/K3_lr0.01_l21e-05: diverged at 193
+outputs_smoke_t50_lr2/S1/hiter/signed/qq-text-jaccard__t-loss-month: missing refit.json
+outputs_smoke_t50_lr2/S1/lightgcn-tpca/signed/qq-text__t-none: missing refit.json

@@ -1,0 +1,4 @@
+[S1 hiter signed qq-text t-none] K2_lr0.001_l20.0001: best_epoch 1130 val 0.7007 test 0.6874 auc 0.7444 (541s)
+[S1 hiter-tproj signed qq-text-jaccard t-loss-month] K2_lr0.001_l21e-05: best_epoch 1260 val 0.6957 test 0.6819 auc 0.7355 (537s)
+[S1 lightgcn signed qq-leaf t-none] K3_lr0.01_l21e-05: best_epoch 130 val 0.7017 test 0.6867 auc 0.7440 (153s)
+[S1 lightgcn-tproj signed qq-text t-loss-month] K3_lr0.001_l20.0001: best_epoch 1480 val 0.6996 test 0.6870 auc 0.7401 (152s)

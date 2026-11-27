@@ -1,0 +1,2 @@
+--setting S1 --min-answers 50 --model hiter --design signed --qq text --temporal loss-month --epochs 20
+--setting S1 --min-answers 50 --model lightgcn-tpca --design signed --qq text-jaccard --temporal edge-month --epochs 20

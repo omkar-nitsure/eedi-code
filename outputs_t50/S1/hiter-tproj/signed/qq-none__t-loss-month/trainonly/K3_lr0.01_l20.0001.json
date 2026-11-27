@@ -1,0 +1,211 @@
+{
+ "setting": "S1",
+ "model": "hiter-tproj",
+ "design": "signed",
+ "qq": "none",
+ "temporal": "loss-month",
+ "temporal_mode": "loss",
+ "unit": "month",
+ "hidden": 64,
+ "eval_every": 10,
+ "holdout": 0.5,
+ "seed": 0,
+ "device": "cuda",
+ "threads": 8,
+ "text_features": {
+  "text_path": "/users/onitsure/EEDI/data/Eddi_text_extracted_questions.csv",
+  "text_md5": "694e33254e88f8c220d9391d192944a0",
+  "text_column": "complete_question",
+  "sbert_model": "all-MiniLM-L6-v2",
+  "emb_md5": "a1ab47510fc3da49e527af839ff2baea"
+ },
+ "stage": "trainonly",
+ "layers": 3,
+ "lr": 0.01,
+ "l2": 0.0001,
+ "epochs": 3000,
+ "best_epoch": 160,
+ "val": {
+  "acc_student": 0.6929421228349183,
+  "acc_pooled": 0.6970129973225948,
+  "auc": 0.7535990617307127,
+  "n_pairs": 138567,
+  "n_students": 4886
+ },
+ "test": {
+  "acc_student": 0.6816722545473293,
+  "acc_pooled": 0.686996821461263,
+  "auc": 0.7368911395253765,
+  "n_pairs": 138743,
+  "n_students": 4886
+ },
+ "curve": [
+  {
+   "epoch": 0,
+   "loss": 0.33133064439913246,
+   "val_acc_student": 0.6233899587592461,
+   "val_acc_pooled": 0.628122135862074,
+   "val_auc": 0.6782764833318945
+  },
+  {
+   "epoch": 10,
+   "loss": 0.2996148595756461,
+   "val_acc_student": 0.6265305162789215,
+   "val_acc_pooled": 0.6289304091161676,
+   "val_auc": 0.6848279416636908
+  },
+  {
+   "epoch": 20,
+   "loss": 0.2954816776921878,
+   "val_acc_student": 0.6276537823890537,
+   "val_acc_pooled": 0.6297386823702613,
+   "val_auc": 0.692689843280429
+  },
+  {
+   "epoch": 30,
+   "loss": 0.29322665825798266,
+   "val_acc_student": 0.6262537321699433,
+   "val_acc_pooled": 0.6282087365678697,
+   "val_auc": 0.6959061950636664
+  },
+  {
+   "epoch": 40,
+   "loss": 0.29147594722483294,
+   "val_acc_student": 0.625005482943059,
+   "val_acc_pooled": 0.6269530263338313,
+   "val_auc": 0.6990321352569452
+  },
+  {
+   "epoch": 50,
+   "loss": 0.290014094687195,
+   "val_acc_student": 0.6236947238972746,
+   "val_acc_pooled": 0.6266571405890291,
+   "val_auc": 0.7022665071108088
+  },
+  {
+   "epoch": 60,
+   "loss": 0.28883318489865223,
+   "val_acc_student": 0.6242555001561763,
+   "val_acc_pooled": 0.6275303643724697,
+   "val_auc": 0.7053285491752692
+  },
+  {
+   "epoch": 70,
+   "loss": 0.2882725061168377,
+   "val_acc_student": 0.6261454836356332,
+   "val_acc_pooled": 0.6299551841347507,
+   "val_auc": 0.707993073064852
+  },
+  {
+   "epoch": 80,
+   "loss": 0.28679923498055954,
+   "val_acc_student": 0.6301802638985115,
+   "val_acc_pooled": 0.6345883218948234,
+   "val_auc": 0.7106094144104478
+  },
+  {
+   "epoch": 90,
+   "loss": 0.28582043409779495,
+   "val_acc_student": 0.6348902323442644,
+   "val_acc_pooled": 0.6400441663599559,
+   "val_auc": 0.7134155270988924
+  },
+  {
+   "epoch": 100,
+   "loss": 0.284446604278403,
+   "val_acc_student": 0.6445463063604313,
+   "val_acc_pooled": 0.6495846774484545,
+   "val_auc": 0.717089867414241
+  },
+  {
+   "epoch": 110,
+   "loss": 0.28249130341754614,
+   "val_acc_student": 0.6543131756137418,
+   "val_acc_pooled": 0.660582967084515,
+   "val_auc": 0.7228634524198498
+  },
+  {
+   "epoch": 120,
+   "loss": 0.27935614234809647,
+   "val_acc_student": 0.6667829658304582,
+   "val_acc_pooled": 0.6730679021700694,
+   "val_auc": 0.7299973129762294
+  },
+  {
+   "epoch": 130,
+   "loss": 0.2763399361019592,
+   "val_acc_student": 0.6749048412934674,
+   "val_acc_pooled": 0.6818145734554403,
+   "val_auc": 0.7376844784470812
+  },
+  {
+   "epoch": 140,
+   "loss": 0.27263446437033284,
+   "val_acc_student": 0.6818752141712802,
+   "val_acc_pooled": 0.6880281740962856,
+   "val_auc": 0.7443023993824868
+  },
+  {
+   "epoch": 150,
+   "loss": 0.269375366102567,
+   "val_acc_student": 0.6873328849790135,
+   "val_acc_pooled": 0.6923293424841412,
+   "val_auc": 0.7493982755724038
+  },
+  {
+   "epoch": 160,
+   "loss": 0.26707453089919786,
+   "val_acc_student": 0.6929421228349183,
+   "val_acc_pooled": 0.6970129973225948,
+   "val_auc": 0.7535990617307127
+  }
+ ],
+ "epochs_run": 170,
+ "diverged_at_epoch": 170,
+ "elapsed_s": 40.48110771179199,
+ "curvature_c": 0.21394259605448127,
+ "data_path": "/users/onitsure/EEDI/data/Eedi_model_df_T34.ft",
+ "data_md5": "1170c61cf16ce98af6f519ed72cb7bd9",
+ "min_answers": 50,
+ "split_fingerprint": "e95efa9dc9e2609c4b84405ab9502fb9d501aa00",
+ "n_users": 4886,
+ "n_questions": 948,
+ "n_evaluated": 4886,
+ "qq_info": {},
+ "torch": "2.13.0+cu130",
+ "python": "3.13.5",
+ "host": "nid006257",
+ "slurm_job": "4049421",
+ "written": "2026-11-27T01:07:16",
+ "argv": [
+  "run_eedi.py",
+  "variant",
+  "--setting",
+  "S1",
+  "--min-answers",
+  "50",
+  "--model",
+  "hiter-tproj",
+  "--design",
+  "signed",
+  "--qq",
+  "none",
+  "--temporal",
+  "loss-month",
+  "--layers",
+  "3",
+  "--lrs",
+  "0.01",
+  "--l2s",
+  "0.0001",
+  "--no-refit",
+  "--device",
+  "cuda",
+  "--threads",
+  "8",
+  "--out-root",
+  "outputs_t50"
+ ],
+ "test_pairs_hash": "4b86f4d254bedec8488b2c91cd64e2228b3f5a09",
+ "ok": true
+}

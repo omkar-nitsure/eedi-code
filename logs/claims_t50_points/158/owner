@@ -1,0 +1,1 @@
+4048756.0 2026-11-26T23:59:37 nid006667 gpu0 w0 --setting S1 --min-answers 50 --model hiter --design signed --qq text-jaccard --temporal none --layers 1 --lrs 0.001 --l2s 1e-05 --no-refit

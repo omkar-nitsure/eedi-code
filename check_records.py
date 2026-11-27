@@ -1,11 +1,12 @@
 """Independent consistency check of the run records under an output root
-(python -I check_records.py OUT_ROOT [--expect-full [--expect-epochs N]], N default 3000).
+(python -I check_records.py OUT_ROOT [--expect-full [--expect-epochs N]] [--all-problems], N default 3000).
 
 For every record: ok flag, data md5, the test-pair hash equals the setting's pairs file, the test metrics recomputed from the saved
 logits and the pairs file equal the record, best_epoch = the first epoch with the highest validation per-student accuracy in the
 curve (train-only). For every variant: all grid points present (--expect-full: the 12 standard points and N epochs), the refit uses the
 point with the best validation per-student accuracy (first in grid order) for best_epoch + 1 epochs. Baselines: metrics present.
-Prints CHECK_OK or the list of problems.
+Student threshold (run_eedi.py --min-answers): every record's equals the root's data.json (absent = 200, records made before the
+option existed). Prints CHECK_OK or the list of problems (the first 200; --all-problems: all of them).
 """
 import glob
 import hashlib
@@ -55,6 +56,8 @@ def main():
                 problems.append(f"{tag}: not ok")
             if r.get("data_md5") != D.DATA_MD5:
                 problems.append(f"{tag}: data md5")
+            if r.get("min_answers", D.MIN_ANSWERS) != data_json[setting].get("min_answers", D.MIN_ANSWERS):
+                problems.append(f"{tag}: min_answers {r.get('min_answers', D.MIN_ANSWERS)} != data.json")
             if r.get("diverged_at_epoch") is not None:
                 problems.append(f"{tag}: diverged at {r['diverged_at_epoch']}")
             pr = pairs[setting]
@@ -91,7 +94,7 @@ def main():
     print(f"{n_var} variants, {n_rec} records checked")
     if problems:
         print("PROBLEMS:")
-        print("\n".join(problems[:200]))
+        print("\n".join(problems if "--all-problems" in sys.argv else problems[:200]))
         sys.exit(1)
     print("CHECK_OK")
 

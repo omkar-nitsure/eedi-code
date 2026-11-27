@@ -1,0 +1,13 @@
+ok split: 4886 students, all with train / val / test, strict time order between parts; optimal cuts for 636 students (86 with train share off 80% by > 5 points, the 300 smallest (51-64 answers), 300 random); test answers per student min 1 median 24
+ok data at threshold 50: 4886 students (the 32 others have exactly 50 answers), 1381127 answers (S2: 1382727), 948 questions, 138743 test / 138567 validation answers; the 2,854 threshold-200 students keep their parts; default threshold = outputs/S1/data.json; both stages leak-free in S1 and S2
+ok graphs on 948 questions: text 4489 pairs (cosine >= 0.6888), jaccard 11670 (>= 1.0000), leaf 13477, text-jaccard 1642; PCA question rows RMS hiter-tpca 0.062838 = 2/sqrt(1013), lightgcn-tpca 0.100000
+  question-question: leaf {'n_pairs': 13477, 'density': 0.030023748100820268}, jaccard {'jaccard_threshold': 1.0, 'n_pairs': 11670, 'density': 0.025998155400799326} (= WWW's rule, 11670 pairs)
+  question-question: leaf {'n_pairs': 13477, 'density': 0.030023748100820268}, jaccard {'jaccard_threshold': 1.0, 'n_pairs': 11670, 'density': 0.025998155400799326} (= WWW's rule, 11670 pairs)
+ok tests/test_data.py stages and question rules at threshold 50 (S1, S2)
+  S1 trainonly: always 0.4954 student 0.6146 question 0.6167 (test questions without training answers: 0)
+  S1 refit: always 0.4954 student 0.6200 question 0.6179 (test questions without training answers: 0)
+  S2 trainonly: always 0.4954 student 0.6146 question 0.6165 (test questions without training answers: 0)
+  S2 refit: always 0.4954 student 0.6200 question 0.6176 (test questions without training answers: 0)
+ALL BASELINE TESTS PASSED
+ok tests/test_baselines.py at threshold 50 (S1, S2)
+ALL THRESHOLD-50 TESTS PASSED (data graphs reuse_data reuse_baselines)

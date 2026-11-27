@@ -1,0 +1,4 @@
+S2 always_correct  train-only test acc/student 0.4954  refit test acc/student 0.4954
+S2 student_rate    train-only test acc/student 0.6146  refit test acc/student 0.6200
+S2 question_rate   train-only test acc/student 0.6165  refit test acc/student 0.6176
+S2 irt             train-only test acc/student 0.6820  refit test acc/student 0.6871

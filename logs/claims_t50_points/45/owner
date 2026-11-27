@@ -1,0 +1,1 @@
+4048732.0 2026-11-26T23:43:08 nid007658 gpu2 w1 --setting S1 --min-answers 50 --model hiter-tproj --design signed --qq text-jaccard --temporal loss-month --layers 3 --lrs 0.001 --l2s 0.0001 --no-refit

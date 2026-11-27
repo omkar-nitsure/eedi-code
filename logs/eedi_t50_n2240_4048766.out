@@ -1,0 +1,18 @@
+== Thu Nov 26 23:45:40 CET 2026 t50_finish job 4048766 restart 0 partition normal nodes nid007523 OUT=outputs_t50 points 792 refits 66 claims /users/onitsure/EEDI/logs/claims_t50_points /users/onitsure/EEDI/logs/claims_t50_refit epochs 3000 smoke 0
+gate: check job 4048625 passed everything; packed HiTER K3 x3 peak 91389 of 97871 MiB -> 2 workers per GPU
+-- step 1: prepare, baselines, grid points  23:45:40 (stop claiming after 1500 s; 0 = no limit)
+== Thu Nov 26 23:45:40 CET 2026 job 4048766 restart 0 partition normal nodes nid007523 (1) PER_GPU=2 THREADS=8 OUT=outputs_t50 TASKS=/users/onitsure/EEDI/jobs/tasks_t50_points.txt (792) CLAIM=/users/onitsure/EEDI/logs/claims_t50_points EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=1500 MIN_ANSWERS=50 logs /users/onitsure/EEDI/logs/run_4048766_r0
+nid007523: workers done Fri Nov 27 00:12:16 CET 2026
+srun exit 0 Fri Nov 27 00:12:16 CET 2026
+Fri Nov 27 00:12:17 CET 2026: 288 of 792 tasks done; failures in this job: 0
+final check not run by this job (unfinished tasks or baselines, or already done by another job)
+== end Fri Nov 27 00:12:17 CET 2026
+-- step 2: refits  00:12:17 (stop claiming after 1 s; 0 = no limit)
+== Fri Nov 27 00:12:17 CET 2026 job 4048766 restart 0 partition normal nodes nid007523 (1) PER_GPU=2 THREADS=8 OUT=outputs_t50 TASKS=/users/onitsure/EEDI/jobs/tasks_t50_refit.txt (66) CLAIM=/users/onitsure/EEDI/logs/claims_t50_refit EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=1 MIN_ANSWERS=50 logs /users/onitsure/EEDI/logs/run_4048766_r0
+nid007523: workers done Fri Nov 27 00:24:34 CET 2026
+srun exit 0 Fri Nov 27 00:24:34 CET 2026
+Fri Nov 27 00:24:34 CET 2026: 9 of 66 tasks done; failures in this job: 0
+final check not run by this job (unfinished tasks or baselines, or already done by another job)
+== end Fri Nov 27 00:24:34 CET 2026
+-- step 3: 9 of 66 refits done  00:24:34
+refits unfinished: results not made by this job

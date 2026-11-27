@@ -1,0 +1,1 @@
+4049500.0 2026-11-27T01:10:07 nid007649 gpu0 w1 --setting S1 --min-answers 50 --model lightgcn-tpca --design signed --qq text-jaccard --temporal edge-month

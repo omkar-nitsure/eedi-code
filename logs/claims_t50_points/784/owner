@@ -1,0 +1,1 @@
+4049418.0 2026-11-27T01:08:09 nid007119 gpu0 w0 --setting S1 --min-answers 50 --model hiter-tpca --design signed --qq text --temporal loss-month --layers 1 --lrs 0.01 --l2s 1e-05 --no-refit

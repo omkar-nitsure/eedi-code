@@ -1,0 +1,79 @@
+{
+ "data_path": "/users/onitsure/EEDI/data/Eedi_model_df_T34.ft",
+ "data_md5": "1170c61cf16ce98af6f519ed72cb7bd9",
+ "min_answers": 50,
+ "split_fingerprint": "93f55864e0d4dd97bc9a956a945fca754496ec5e",
+ "n_users": 4918,
+ "n_questions": 948,
+ "n_evaluated": 4886,
+ "qq_info": {},
+ "torch": "2.13.0+cu130",
+ "python": "3.13.5",
+ "host": "nid007658",
+ "slurm_job": "4048731",
+ "written": "2026-11-26T22:36:44",
+ "argv": [
+  "run_eedi.py",
+  "prepare",
+  "--min-answers",
+  "50",
+  "--out-root",
+  "outputs_t50"
+ ],
+ "setting": "S2",
+ "n_answers": 1382727,
+ "answers_by_part": {
+  "train": 1103817,
+  "val": 138567,
+  "test": 138743,
+  "other": 1600
+ },
+ "correct_share_by_part": {
+  "train": 0.5484441714523332,
+  "val": 0.5001046425195032,
+  "test": 0.4846586854832316,
+  "other": 0.6625
+ },
+ "split_share_quantiles": {
+  "train": [
+   0.2647,
+   0.7818,
+   0.8,
+   0.8125,
+   0.9135
+  ],
+  "val": [
+   0.0075,
+   0.0784,
+   0.1,
+   0.122,
+   0.3478
+  ],
+  "test": [
+   0.0078,
+   0.0866,
+   0.1002,
+   0.117,
+   0.4423
+  ]
+ },
+ "answers_per_evaluated_student_quantiles": [
+  51.0,
+  126.0,
+  241.0,
+  412.0,
+  827.0
+ ],
+ "test_questions_without_trainonly_training_answers": 0,
+ "test_pairs_hash": "4b86f4d254bedec8488b2c91cd64e2228b3f5a09",
+ "val_pairs_hash": "1f7383c64cadb9dfc5bf8b3e98ff1c4320ee7c1d",
+ "qq_jaccard": {
+  "jaccard_threshold": 1.0,
+  "n_pairs": 11670,
+  "density": 0.025998155400799326
+ },
+ "qq_leaf": {
+  "n_pairs": 13477,
+  "density": 0.030023748100820268
+ }
+}

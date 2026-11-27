@@ -1,0 +1,3 @@
+[W1126 22:22:31.508393839 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 1293942784 bytes (free: 1003683840, total: 102005473280).
+[S1 hiter-tpca signed qq-text-jaccard t-edge-month] K3_lr0.001_l21e-05: best_epoch 299 val 0.6697 test 0.6619 auc 0.7252 (118s)
+[S1 hiter-tpca signed qq-text-jaccard t-edge-month] REFIT K3_lr0.001_l21e-05 x 300 epochs: test 0.6678 auc 0.7298 (101s)

@@ -1,0 +1,1 @@
+4049418.0 2026-11-27T01:05:02 nid007119 gpu1 w0 --setting S1 --min-answers 50 --model lightgcn-tpca --design signed --qq text-jaccard --temporal loss-month --layers 1 --lrs 0.001 --l2s 0.0001 --no-refit

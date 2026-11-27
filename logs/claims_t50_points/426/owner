@@ -1,0 +1,1 @@
+4049500.0 2026-11-27T00:50:45 nid007649 gpu2 w0 --setting S1 --min-answers 50 --model lightgcn-tproj --design signed --qq text-jaccard --temporal edge-month --layers 2 --lrs 0.01 --l2s 1e-05 --no-refit

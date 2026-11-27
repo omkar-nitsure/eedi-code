@@ -1,0 +1,3 @@
+== Thu Nov 26 22:17:52 CET 2026 t50_finish job 4048536 restart 0 partition debug nodes nid[007646,007652] OUT=outputs_t50 points 792 refits 66 claims /users/onitsure/EEDI/logs/claims_t50_points /users/onitsure/EEDI/logs/claims_t50_refit epochs 3000 smoke 0
+gate: check_records outputs_smoke_t50 not ok
+GATE FAILED: check job 4048534 did not pass everything (/users/onitsure/EEDI/logs/t50check_4048534): nothing run

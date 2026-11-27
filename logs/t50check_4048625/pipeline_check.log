@@ -1,0 +1,7 @@
+_prepare refit claim = link to the points claim | done, one owner
+_baselines_S1 refit claim = link to the points claim | done, one owner
+_baselines_S2 refit claim = link to the points claim | done, one owner
+S1 prepared files = outputs_smoke_t50's, threshold 50, baselines at 50
+S2 prepared files = outputs_smoke_t50's, threshold 50, baselines at 50
+S1 baselines = outputs_smoke_t50's
+PIPELINE_OK

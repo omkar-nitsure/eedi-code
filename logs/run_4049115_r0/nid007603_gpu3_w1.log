@@ -1,0 +1,4 @@
+[S1 lightgcn-tpca signed qq-text t-loss-month] K1_lr0.01_l21e-05: best_epoch 50 val 0.7029 test 0.6885 auc 0.7431 (85s)
+!! non-finite loss at epoch 165: training stopped
+[S1 hiter-tpca signed qq-text t-none] K2_lr0.01_l20.0001: best_epoch 130 val 0.7017 test 0.6885 auc 0.7447 (31s)
+[S1 hiter signed qq-text t-edge-month] REFIT K3_lr0.001_l20.0001 x 1891 epochs: test 0.6939 auc 0.7516 (370s)

@@ -1,0 +1,1 @@
+4048757.0 2026-11-26T23:55:36 nid007014 gpu2 w0 --setting S1 --min-answers 50 --model hiter-tpca --design signed --qq none --temporal none --layers 2 --lrs 0.001 --l2s 1e-05 --no-refit

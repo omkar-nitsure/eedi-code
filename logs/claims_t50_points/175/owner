@@ -1,0 +1,1 @@
+4048770.0 2026-11-27T00:02:23 nid006208 gpu3 w1 --setting S1 --min-answers 50 --model hiter-tproj --design signed --qq text-jaccard --temporal none --layers 1 --lrs 0.001 --l2s 0.0001 --no-refit

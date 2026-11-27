@@ -1,0 +1,2 @@
+!! non-finite loss at epoch 139: training stopped
+[S1 hiter-tproj signed qq-none t-edge-month] K3_lr0.01_l20.0001: best_epoch 130 val 0.6812 test 0.6709 auc 0.7278 (44s)

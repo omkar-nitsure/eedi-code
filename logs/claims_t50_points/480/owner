@@ -1,0 +1,1 @@
+4049500.0 2026-11-27T00:57:57 nid007649 gpu0 w0 --setting S1 --min-answers 50 --model lightgcn --design signed --qq leaf --temporal loss-month --layers 1 --lrs 0.001 --l2s 1e-05 --no-refit

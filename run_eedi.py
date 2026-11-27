@@ -9,6 +9,10 @@
   python run_eedi.py text-embed                   the SBERT embeddings of the question texts -> data/question_text_minilm.npz (once,
         before any run with a text model, lightgcn-tproj / lightgcn-tpca / hiter-tproj / hiter-tpca, or a text question graph,
         --qq text / text-jaccard)
+  --min-answers N (prepare, baselines, variant; default 200): evaluated students = those with more than N answers. An output root holds
+        one threshold: prepare records it in <setting>/data.json (absent = 200, the roots made before this option) and baselines /
+        variant refuse to run on a root prepared with another one (e.g. outputs_t50/: python run_eedi.py prepare --min-answers 50
+        --out-root outputs_t50, then the same --min-answers 50 on every baselines / variant command for that root).
 
 Outputs (under --out-root, default outputs/): <setting>/<model>/<design>/qq-<rule>__t-<temporal>/trainonly/<point>.json (+ .npz with the
 test logits in the order of <setting>/pairs_test.npz) and .../refit.json (+ refit.npz); <setting>/baselines.json; <setting>/data.json.
@@ -67,15 +71,22 @@ def pairs_hash(d, idx):
 
 
 def provenance(d):
-    return dict(data_path=D.DATA_PATH, data_md5=D.DATA_MD5, split_fingerprint=d["split_fingerprint"], n_users=d["n_users"],
-                n_questions=d["n_questions"], n_evaluated=d["n_evaluated"], qq_info=d["qq_info"], torch=torch.__version__,
+    return dict(data_path=D.DATA_PATH, data_md5=D.DATA_MD5, min_answers=d["min_answers"], split_fingerprint=d["split_fingerprint"],
+                n_users=d["n_users"], n_questions=d["n_questions"], n_evaluated=d["n_evaluated"], qq_info=d["qq_info"], torch=torch.__version__,
                 python=platform.python_version(), host=platform.node(), slurm_job=os.environ.get("SLURM_JOB_ID"),
                 written=datetime.datetime.now().isoformat(timespec="seconds"), argv=sys.argv)
 
 
+def check_threshold(a):
+    """The output root was prepared with this run's --min-answers (data.json without the key: 200, made before the option existed)."""
+    p = os.path.join(a.out_root, a.setting, "data.json")
+    got = json.load(open(p)).get("min_answers", D.MIN_ANSWERS)
+    assert got == a.min_answers, f"{p} was prepared with --min-answers {got}, this run uses --min-answers {a.min_answers}"
+
+
 def cmd_prepare(a):
     for setting in D.SETTINGS:
-        d = D.build(setting)
+        d = D.build(setting, min_answers=a.min_answers)
         s_tr, s_rf = D.stage(d, "trainonly"), D.stage(d, "refit")
         out = os.path.join(a.out_root, setting)
         os.makedirs(out, exist_ok=True)
@@ -102,7 +113,8 @@ def cmd_prepare(a):
 
 
 def cmd_baselines(a):
-    d = D.build(a.setting)
+    check_threshold(a)
+    d = D.build(a.setting, min_answers=a.min_answers)
     out = B.run_all(d, D.stage(d, "trainonly"), D.stage(d, "refit"))
     write_json(os.path.join(a.out_root, a.setting, "baselines.json"), dict(provenance(d), setting=a.setting, baselines=out))
     for k, v in out.items():
@@ -122,7 +134,8 @@ def cmd_variant(a):
     torch.use_deterministic_algorithms(True)       # multi-threaded CPU backward is otherwise not bit-reproducible (diag/det_diag*.py)
     dev = torch.device(a.device)
     mode, unit = parse_temporal(a.temporal)
-    d = D.build(a.setting, a.qq)
+    check_threshold(a)
+    d = D.build(a.setting, a.qq, min_answers=a.min_answers)
     vdir = variant_dir(a.out_root, a.setting, a.model, a.design, a.qq, a.temporal)
     pairs = np.load(os.path.join(a.out_root, a.setting, "pairs_test.npz"))
     cfg_base = dict(setting=a.setting, model=a.model, design=a.design, qq=a.qq, temporal=a.temporal, temporal_mode=mode, unit=unit,
@@ -184,6 +197,7 @@ def main():
     ap.add_argument("command", choices=["prepare", "baselines", "variant", "list-variants", "text-embed"])
     ap.add_argument("--out-root", default="outputs")
     ap.add_argument("--setting", choices=D.SETTINGS)
+    ap.add_argument("--min-answers", type=int, default=D.MIN_ANSWERS, help="evaluated students: more than this many answers")
     ap.add_argument("--model", choices=["lightgcn", "jgcf", "hiter", *TEXT_MODELS])
     ap.add_argument("--design", choices=T.DESIGNS)
     ap.add_argument("--qq", choices=D.ALL_QQ_RULES, default="none")

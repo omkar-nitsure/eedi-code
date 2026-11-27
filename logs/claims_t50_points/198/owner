@@ -1,0 +1,1 @@
+4048765.0 2026-11-27T00:05:14 nid007505 gpu2 w0 --setting S1 --min-answers 50 --model hiter-tpca --design signed --qq text-jaccard --temporal edge-month --layers 1 --lrs 0.001 --l2s 1e-05 --no-refit

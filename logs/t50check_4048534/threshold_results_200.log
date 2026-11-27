@@ -1,0 +1,430 @@
+root /users/onitsure/EEDI/logs/t50check_4048534/view200: threshold > 200 answers, 2854 students, 919 questions, 1148960 answers, 115013 test answers; IRT refit test 0.6910 (recomputed)
+checks passed: 66 variants / 858 records; check_records' 396 problem lines are exactly the diverged points' two lines each; IRT = baselines.json
+
+model           graph        temporal   chosen                best div maxbest     val to-test  refit pooled    auc | vs ID/no graph  | vs ID/same graph | vs LightGCN same
+lightgcn        none         none       K3_lr0.001_l20.0001   1840   0    1840 0.7052  0.6925  0.6981 0.6977 0.7508 |        -         |        -         |        -        
+lightgcn        none         loss-month K3_lr0.001_l20.0001   1440   0    1450 0.7075  0.6953  0.7010 0.7009 0.7541 |        -         |        -         |        -        
+lightgcn        none         edge-month K2_lr0.001_l20.0001   1130   0    1870 0.7050  0.6943  0.6990 0.6983 0.7507 |        -         |        -         |        -        
+
+lightgcn        leaf         none       K3_lr0.001_l20.0001   1680   0    1680 0.7053  0.6941  0.6998 0.6993 0.7512 | +0.0017 p 0.001   |        -         |        -        
+lightgcn        leaf         loss-month K3_lr0.001_l20.0001   1400   0    1400 0.7078  0.6955  0.7011 0.7011 0.7546 | +0.0001 p 0.93    |        -         |        -        
+lightgcn        leaf         edge-month K3_lr0.001_l20.0001   1880   0    1880 0.7056  0.6936  0.6994 0.6991 0.7518 | +0.0005 p 0.47    |        -         |        -        
+
+lightgcn        jaccard      none       K3_lr0.001_l20.0001   1820   0    1820 0.7054  0.6931  0.6988 0.6986 0.7511 | +0.0007 p 0.26    |        -         |        -        
+lightgcn        jaccard      loss-month K3_lr0.001_l21e-05    1400   0    1520 0.7080* 0.6954  0.7010 0.7011 0.7542 | -0.0000 p 0.75    |        -         |        -        
+lightgcn        jaccard      edge-month K3_lr0.001_l20.0001   1860   0    1860 0.7057  0.6938  0.6986 0.6985 0.7517 | -0.0003 p 0.75    |        -         |        -        
+
+lightgcn        text         none       K3_lr0.001_l20.0001   1670   0    1670 0.7052  0.6942  0.6992 0.6986 0.7512 | +0.0011 p 0.044   |        -         |        -        
+lightgcn        text         loss-month K3_lr0.001_l21e-05    1430   0    1430 0.7078  0.6955  0.7010 0.7010 0.7543 | +0.0001 p 0.83    |        -         |        -        
+lightgcn        text         edge-month K2_lr0.001_l20.0001   1210   0    1870 0.7055  0.6945  0.6990 0.6986 0.7515 | +0.0000 p 0.73    |        -         |        -        
+
+lightgcn        text-jaccard none       K3_lr0.001_l20.0001   1740   0    1740 0.7051  0.6936  0.6989 0.6984 0.7511 | +0.0008 p 0.022   |        -         |        -        
+lightgcn        text-jaccard loss-month K3_lr0.001_l21e-05    1340   0    1530 0.7074  0.6956  0.7007 0.7008 0.7540 | -0.0002 p 0.27    |        -         |        -        
+lightgcn        text-jaccard edge-month K3_lr0.001_l20.0001   1860   0    1860 0.7051  0.6933  0.6989 0.6988 0.7519 | -0.0001 p 0.85    |        -         |        -        
+
+hiter           none         none       K3_lr0.001_l20.0001   1840   6    1890 0.7046  0.6938  0.6985 0.6981 0.7512 |        -         |        -         | +0.0004 p 0.73   
+hiter           none         loss-month K3_lr0.001_l20.0001   1860   6    1860 0.7072  0.6953  0.7018 0.7017 0.7544 |        -         |        -         | +0.0009 p 0.13   
+hiter           none         edge-month K2_lr0.001_l20.0001   1350   6    2040 0.7049  0.6947  0.6987 0.6982 0.7519 |        -         |        -         | -0.0002 p 0.41   
+
+hiter           leaf         none       K3_lr0.001_l20.0001   1870   6    1870 0.7050  0.6941  0.6994 0.6989 0.7517 | +0.0009 p 0.02    |        -         | -0.0004 p 0.31   
+hiter           leaf         loss-month K3_lr0.001_l21e-05    1690   6    2150 0.7074  0.6951  0.7021 0.7020 0.7546 | +0.0002 p 0.63    |        -         | +0.0009 p 0.086  
+hiter           leaf         edge-month K2_lr0.001_l20.0001   1180   6    1970 0.7054  0.6952  0.7000 0.6994 0.7516 | +0.0013 p 0.046   |        -         | +0.0006 p 0.52   
+
+hiter           jaccard      none       K3_lr0.001_l20.0001   1860   6    1860 0.7053  0.6942  0.6993 0.6989 0.7516 | +0.0008 p 0.021   |        -         | +0.0005 p 0.26   
+hiter           jaccard      loss-month K1_lr0.001_l21e-05     530   6    2160 0.7073  0.6968  0.7006 0.7007 0.7541 | -0.0012 p 0.074   |        -         | -0.0003 p 0.36   
+hiter           jaccard      edge-month K3_lr0.001_l20.0001   2140   6    2140 0.7055  0.6935  0.6992 0.6990 0.7523 | +0.0005 p 0.57    |        -         | +0.0006 p 0.38   
+
+hiter           text         none       K2_lr0.001_l21e-05    1170   6    1850 0.7048  0.6940  0.6986 0.6979 0.7508 | +0.0001 p 1       |        -         | -0.0005 p 0.24   
+hiter           text         loss-month K2_lr0.01_l20.0001     100   6    1880 0.7074* 0.6958  0.7009 0.7007 0.7532 | -0.0010 p 0.16    |        -         | -0.0002 p 0.61   
+hiter           text         edge-month K2_lr0.001_l20.0001   1410   6    2050 0.7050  0.6951  0.6996 0.6992 0.7525 | +0.0009 p 0.076   |        -         | +0.0006 p 0.65   
+
+hiter           text-jaccard none       K3_lr0.001_l21e-05    1880   6    1970 0.7047  0.6938  0.6984 0.6981 0.7516 | -0.0000 p 0.94    |        -         | -0.0005 p 0.32   
+hiter           text-jaccard loss-month K3_lr0.001_l20.0001   1850   6    1850 0.7071  0.6950  0.7019 0.7019 0.7547 | +0.0000 p 0.92    |        -         | +0.0011 p 0.06   
+hiter           text-jaccard edge-month K2_lr0.001_l20.0001   1360   6    1900 0.7051  0.6946  0.6991 0.6986 0.7523 | +0.0003 p 0.11    |        -         | +0.0002 p 0.85   
+
+lightgcn-tproj  none         none       K3_lr0.001_l20.0001   1790   0    1790 0.7015  0.6897  0.6946 0.6934 0.7437 | -0.0035 p 0.00029 | -0.0035 p 0.00029 |        -        
+lightgcn-tproj  none         loss-month K3_lr0.001_l20.0001   1730   0    1730 0.7036  0.6917  0.6973 0.6967 0.7469 | -0.0037 p 0.00017 | -0.0037 p 0.00017 |        -        
+lightgcn-tproj  none         edge-month K3_lr0.001_l20.0001   1620   0    1860 0.7022  0.6922  0.6962 0.6951 0.7453 | -0.0028 p 0.0024  | -0.0028 p 0.0024  |        -        
+
+lightgcn-tproj  text         none       K3_lr0.001_l20.0001   1690   0    1690 0.7012  0.6899  0.6949 0.6936 0.7434 | -0.0031 p 0.0006  | -0.0042 p 7.8e-06 |        -        
+lightgcn-tproj  text         loss-month K3_lr0.001_l20.0001   1680   0    1680 0.7037  0.6914  0.6976 0.6969 0.7467 | -0.0034 p 0.00043 | -0.0035 p 0.00031 |        -        
+lightgcn-tproj  text         edge-month K3_lr0.001_l20.0001   1850   0    1850 0.7017  0.6910  0.6957 0.6947 0.7449 | -0.0032 p 0.00049 | -0.0032 p 0.00065 |        -        
+
+lightgcn-tproj  text-jaccard none       K3_lr0.001_l20.0001   1740   0    1740 0.7013  0.6899  0.6947 0.6935 0.7436 | -0.0033 p 0.00075 | -0.0042 p 4.1e-05 |        -        
+lightgcn-tproj  text-jaccard loss-month K3_lr0.001_l20.0001   1570   0    1570 0.7037  0.6921  0.6976 0.6971 0.7471 | -0.0034 p 0.00019 | -0.0031 p 0.0008  |        -        
+lightgcn-tproj  text-jaccard edge-month K3_lr0.01_l20.0001     230   0    1680 0.7019  0.6919  0.6956 0.6946 0.7449 | -0.0034 p 0.00061 | -0.0033 p 0.00034 |        -        
+
+lightgcn-tpca   none         none       K3_lr0.001_l20.0001   1690   0    1690 0.7048  0.6948  0.6989 0.6983 0.7517 | +0.0009 p 0.43    | +0.0009 p 0.43    |        -        
+lightgcn-tpca   none         loss-month K3_lr0.001_l20.0001   1560   0    1560 0.7077  0.6955  0.7012 0.7009 0.7548 | +0.0002 p 0.88    | +0.0002 p 0.88    |        -        
+lightgcn-tpca   none         edge-month K3_lr0.001_l20.0001   1790   0    1790 0.7055  0.6956  0.6989 0.6986 0.7523 | -0.0000 p 0.7     | -0.0000 p 0.7     |        -        
+
+lightgcn-tpca   text         none       K3_lr0.01_l20.0001     170   0    1460 0.7050  0.6953  0.7000 0.6996 0.7518 | +0.0019 p 0.0072  | +0.0008 p 0.25    |        -        
+lightgcn-tpca   text         loss-month K3_lr0.001_l20.0001   1560   0    1560 0.7080* 0.6953  0.7015 0.7014 0.7551 | +0.0005 p 0.65    | +0.0004 p 0.79    |        -        
+lightgcn-tpca   text         edge-month K3_lr0.001_l20.0001   1720   0    1720 0.7055  0.6955  0.6995 0.6991 0.7526 | +0.0005 p 0.74    | +0.0005 p 0.69    |        -        
+
+lightgcn-tpca   text-jaccard none       K3_lr0.01_l20.0001     170   0    1690 0.7048  0.6949  0.6999 0.6995 0.7517 | +0.0018 p 0.017   | +0.0010 p 0.14    |        -        
+lightgcn-tpca   text-jaccard loss-month K3_lr0.001_l20.0001   1560   0    1560 0.7076  0.6951  0.7013 0.7013 0.7549 | +0.0004 p 0.99    | +0.0006 p 0.52    |        -        
+lightgcn-tpca   text-jaccard edge-month K3_lr0.001_l21e-05    1680   0    1780 0.7053  0.6950  0.6993 0.6989 0.7522 | +0.0003 p 0.9     | +0.0004 p 0.78    |        -        
+
+hiter-tproj     none         none       K3_lr0.001_l20.0001   2150   6    2150 0.7013  0.6899  0.6956 0.6945 0.7442 | -0.0029 p 0.0019  | -0.0029 p 0.0019  | +0.0010 p 0.12   
+hiter-tproj     none         loss-month K3_lr0.001_l20.0001   2490   6    2490 0.7043  0.6928  0.6990 0.6985 0.7484 | -0.0029 p 0.00071 | -0.0029 p 0.00071 | +0.0017 p 0.0057 
+hiter-tproj     none         edge-month K3_lr0.001_l20.0001   2100   6    2100 0.7021  0.6924  0.6965 0.6956 0.7457 | -0.0022 p 0.019   | -0.0022 p 0.019   | +0.0003 p 0.31   
+
+hiter-tproj     text         none       K3_lr0.001_l20.0001   2120   6    2380 0.7012  0.6904  0.6955 0.6944 0.7439 | -0.0030 p 0.0014  | -0.0031 p 0.0011  | +0.0006 p 0.19   
+hiter-tproj     text         loss-month K3_lr0.001_l20.0001   2790   6    2790 0.7041  0.6931  0.6984 0.6978 0.7477 | -0.0034 p 0.0004  | -0.0024 p 0.025   | +0.0009 p 0.21   
+hiter-tproj     text         edge-month K3_lr0.001_l20.0001   2190   6    2750 0.7022  0.6929  0.6964 0.6955 0.7455 | -0.0023 p 0.0061  | -0.0032 p 0.00015 | +0.0007 p 0.63   
+
+hiter-tproj     text-jaccard none       K3_lr0.001_l20.0001   2400   6    2400 0.7012  0.6893  0.6937 0.6931 0.7437 | -0.0047 p 1.5e-05 | -0.0047 p 1.1e-05 | -0.0010 p 0.1    
+hiter-tproj     text-jaccard loss-month K3_lr0.001_l20.0001   2360   6    2360 0.7043  0.6932  0.6991 0.6985 0.7483 | -0.0027 p 0.0016  | -0.0028 p 0.00095 | +0.0015 p 0.0011 
+hiter-tproj     text-jaccard edge-month K3_lr0.001_l20.0001   2110   6    2110 0.7023  0.6926  0.6964 0.6956 0.7455 | -0.0023 p 0.011   | -0.0026 p 0.0034  | +0.0008 p 0.16   
+
+hiter-tpca      none         none       K2_lr0.001_l20.0001   1360   6    2070 0.7052  0.6937  0.6984 0.6979 0.7517 | -0.0001 p 0.9     | -0.0001 p 0.9     | -0.0005 p 0.55   
+hiter-tpca      none         loss-month K1_lr0.001_l20.0001    660   6    1800 0.7075  0.6948  0.7008 0.7007 0.7545 | -0.0010 p 0.14    | -0.0010 p 0.14    | -0.0003 p 0.82   
+hiter-tpca      none         edge-month K3_lr0.001_l20.0001   2160   6    2160 0.7057  0.6937  0.6982 0.6981 0.7521 | -0.0006 p 0.99    | -0.0006 p 0.99    | -0.0008 p 0.29   
+
+hiter-tpca      text         none       K2_lr0.001_l20.0001   1370   6    1950 0.7057  0.6943  0.6989 0.6985 0.7521 | +0.0004 p 0.46    | +0.0003 p 0.56    | -0.0011 p 0.084  
+hiter-tpca      text         loss-month K1_lr0.001_l20.0001    660   6    1760 0.7078* 0.6961  0.7013 0.7014 0.7550 | -0.0005 p 0.48    | +0.0005 p 0.3     | -0.0001 p 0.98   
+hiter-tpca      text         edge-month K3_lr0.001_l20.0001   2100   6    2100 0.7059  0.6944  0.6993 0.6989 0.7525 | +0.0006 p 0.14    | -0.0003 p 0.98    | -0.0002 p 0.96   
+
+hiter-tpca      text-jaccard none       K2_lr0.001_l20.0001   1380   6    2070 0.7052  0.6939  0.6985 0.6981 0.7520 | +0.0001 p 0.72    | +0.0001 p 0.51    | -0.0014 p 0.033  
+hiter-tpca      text-jaccard loss-month K1_lr0.001_l21e-05     660   6    1790 0.7076  0.6956  0.7009 0.7009 0.7547 | -0.0009 p 0.13    | -0.0010 p 0.13    | -0.0004 p 0.54   
+hiter-tpca      text-jaccard edge-month K2_lr0.001_l21e-05    1340   6    2160 0.7055  0.6952  0.6983 0.6980 0.7522 | -0.0004 p 0.87    | -0.0007 p 0.56    | -0.0009 p 0.14   
+
+* = highest validation accuracy of its table
+
+lightgcn qq-none t-none                  minus recommended_lightgcn       -0.0029 [-0.0043, -0.0015] p 0.0008 better/worse/tied 695/825/1334
+lightgcn qq-none t-none                  minus irt                        +0.0070 [+0.0048, +0.0092] p 3.1e-10 better/worse/tied 1126/885/843
+                                         diverged points: none
+lightgcn qq-none t-loss-month            minus recommended_lightgcn       +0.0000 [+0.0000, +0.0000] p 1 better/worse/tied 0/0/2854
+lightgcn qq-none t-loss-month            minus irt                        +0.0099 [+0.0078, +0.0120] p 3.4e-19 better/worse/tied 1154/812/888
+                                         diverged points: none
+lightgcn qq-none t-edge-month            minus recommended_lightgcn       -0.0020 [-0.0033, -0.0008] p 0.012 better/worse/tied 646/735/1473
+lightgcn qq-none t-edge-month            minus irt                        +0.0079 [+0.0060, +0.0099] p 2.3e-14 better/worse/tied 1121/825/908
+                                         diverged points: none
+lightgcn qq-leaf t-none                  minus id_nograph_same_temporal   +0.0017 [+0.0007, +0.0027] p 0.001 better/worse/tied 615/524/1715
+lightgcn qq-leaf t-none                  minus recommended_lightgcn       -0.0012 [-0.0025, +0.0001] p 0.22 better/worse/tied 706/729/1419
+lightgcn qq-leaf t-none                  minus irt                        +0.0087 [+0.0066, +0.0108] p 7.3e-16 better/worse/tied 1149/843/862
+                                         diverged points: none
+lightgcn qq-leaf t-loss-month            minus id_nograph_same_temporal   +0.0001 [-0.0005, +0.0007] p 0.93 better/worse/tied 312/310/2232
+lightgcn qq-leaf t-loss-month            minus recommended_lightgcn       +0.0001 [-0.0005, +0.0007] p 0.93 better/worse/tied 312/310/2232
+lightgcn qq-leaf t-loss-month            minus irt                        +0.0101 [+0.0079, +0.0122] p 8e-20 better/worse/tied 1159/805/890
+                                         diverged points: none
+lightgcn qq-leaf t-edge-month            minus id_nograph_same_temporal   +0.0005 [-0.0008, +0.0018] p 0.47 better/worse/tied 747/708/1399
+lightgcn qq-leaf t-edge-month            minus recommended_lightgcn       -0.0015 [-0.0030, -0.0000] p 0.071 better/worse/tied 768/825/1261
+lightgcn qq-leaf t-edge-month            minus irt                        +0.0084 [+0.0061, +0.0107] p 6.4e-13 better/worse/tied 1198/902/754
+                                         diverged points: none
+lightgcn qq-jaccard t-none               minus id_nograph_same_temporal   +0.0007 [-0.0000, +0.0015] p 0.26 better/worse/tied 446/405/2003
+lightgcn qq-jaccard t-none               minus recommended_lightgcn       -0.0022 [-0.0036, -0.0008] p 0.013 better/worse/tied 729/817/1308
+lightgcn qq-jaccard t-none               minus irt                        +0.0077 [+0.0056, +0.0099] p 1.1e-11 better/worse/tied 1137/873/844
+                                         diverged points: none
+lightgcn qq-jaccard t-loss-month         minus id_nograph_same_temporal   -0.0000 [-0.0007, +0.0007] p 0.75 better/worse/tied 375/372/2107
+lightgcn qq-jaccard t-loss-month         minus recommended_lightgcn       -0.0000 [-0.0007, +0.0007] p 0.75 better/worse/tied 375/372/2107
+lightgcn qq-jaccard t-loss-month         minus irt                        +0.0099 [+0.0078, +0.0121] p 7.8e-18 better/worse/tied 1158/824/872
+                                         diverged points: none
+lightgcn qq-jaccard t-edge-month         minus id_nograph_same_temporal   -0.0003 [-0.0016, +0.0010] p 0.75 better/worse/tied 695/683/1476
+lightgcn qq-jaccard t-edge-month         minus recommended_lightgcn       -0.0023 [-0.0038, -0.0009] p 0.0096 better/worse/tied 750/815/1289
+lightgcn qq-jaccard t-edge-month         minus irt                        +0.0076 [+0.0053, +0.0099] p 4.9e-11 better/worse/tied 1169/895/790
+                                         diverged points: none
+lightgcn qq-text t-none                  minus id_nograph_same_temporal   +0.0011 [+0.0002, +0.0020] p 0.044 better/worse/tied 550/491/1813
+lightgcn qq-text t-none                  minus recommended_lightgcn       -0.0018 [-0.0031, -0.0005] p 0.059 better/worse/tied 682/730/1442
+lightgcn qq-text t-none                  minus irt                        +0.0081 [+0.0061, +0.0101] p 7.1e-15 better/worse/tied 1136/834/884
+                                         diverged points: none
+lightgcn qq-text t-loss-month            minus id_nograph_same_temporal   +0.0001 [-0.0005, +0.0007] p 0.83 better/worse/tied 352/366/2136
+lightgcn qq-text t-loss-month            minus recommended_lightgcn       +0.0001 [-0.0005, +0.0007] p 0.83 better/worse/tied 352/366/2136
+lightgcn qq-text t-loss-month            minus irt                        +0.0100 [+0.0078, +0.0122] p 4.1e-19 better/worse/tied 1156/833/865
+                                         diverged points: none
+lightgcn qq-text t-edge-month            minus id_nograph_same_temporal   +0.0000 [-0.0008, +0.0008] p 0.73 better/worse/tied 473/470/1911
+lightgcn qq-text t-edge-month            minus recommended_lightgcn       -0.0020 [-0.0033, -0.0006] p 0.04 better/worse/tied 705/797/1352
+lightgcn qq-text t-edge-month            minus irt                        +0.0080 [+0.0059, +0.0100] p 7.3e-13 better/worse/tied 1138/883/833
+                                         diverged points: none
+lightgcn qq-text-jaccard t-none          minus id_nograph_same_temporal   +0.0008 [+0.0001, +0.0015] p 0.022 better/worse/tied 413/379/2062
+lightgcn qq-text-jaccard t-none          minus recommended_lightgcn       -0.0021 [-0.0034, -0.0008] p 0.021 better/worse/tied 680/776/1398
+lightgcn qq-text-jaccard t-none          minus irt                        +0.0079 [+0.0058, +0.0099] p 3.2e-13 better/worse/tied 1124/845/885
+                                         diverged points: none
+lightgcn qq-text-jaccard t-loss-month    minus id_nograph_same_temporal   -0.0002 [-0.0008, +0.0003] p 0.27 better/worse/tied 263/277/2314
+lightgcn qq-text-jaccard t-loss-month    minus recommended_lightgcn       -0.0002 [-0.0008, +0.0003] p 0.27 better/worse/tied 263/277/2314
+lightgcn qq-text-jaccard t-loss-month    minus irt                        +0.0097 [+0.0076, +0.0118] p 8.1e-19 better/worse/tied 1147/816/891
+                                         diverged points: none
+lightgcn qq-text-jaccard t-edge-month    minus id_nograph_same_temporal   -0.0001 [-0.0011, +0.0010] p 0.85 better/worse/tied 603/605/1646
+lightgcn qq-text-jaccard t-edge-month    minus recommended_lightgcn       -0.0021 [-0.0035, -0.0007] p 0.037 better/worse/tied 735/815/1304
+lightgcn qq-text-jaccard t-edge-month    minus irt                        +0.0079 [+0.0056, +0.0101] p 9.5e-12 better/worse/tied 1161/894/799
+                                         diverged points: none
+hiter qq-none t-none                     minus lightgcn_same              +0.0004 [-0.0008, +0.0016] p 0.73 better/worse/tied 699/661/1494
+hiter qq-none t-none                     minus recommended_lightgcn       -0.0025 [-0.0039, -0.0012] p 0.0016 better/worse/tied 686/789/1379
+hiter qq-none t-none                     minus irt                        +0.0074 [+0.0055, +0.0094] p 1.7e-13 better/worse/tied 1116/830/908
+                                         diverged points: {'K1_lr0.01_l20.0001': 157, 'K1_lr0.01_l21e-05': 155, 'K2_lr0.01_l20.0001': 169, 'K2_lr0.01_l21e-05': 179, 'K3_lr0.01_l20.0001': 198, 'K3_lr0.01_l21e-05': 200}
+hiter qq-none t-loss-month               minus lightgcn_same              +0.0009 [-0.0002, +0.0019] p 0.13 better/worse/tied 658/599/1597
+hiter qq-none t-loss-month               minus recommended_lightgcn       +0.0009 [-0.0002, +0.0019] p 0.13 better/worse/tied 658/599/1597
+hiter qq-none t-loss-month               minus irt                        +0.0108 [+0.0086, +0.0130] p 2.8e-20 better/worse/tied 1189/814/851
+                                         diverged points: {'K1_lr0.01_l20.0001': 151, 'K1_lr0.01_l21e-05': 147, 'K2_lr0.01_l20.0001': 168, 'K2_lr0.01_l21e-05': 175, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 204}
+hiter qq-none t-edge-month               minus lightgcn_same              -0.0002 [-0.0014, +0.0009] p 0.41 better/worse/tied 687/692/1475
+hiter qq-none t-edge-month               minus recommended_lightgcn       -0.0023 [-0.0036, -0.0009] p 0.0029 better/worse/tied 717/792/1345
+hiter qq-none t-edge-month               minus irt                        +0.0077 [+0.0056, +0.0097] p 5.5e-13 better/worse/tied 1149/856/849
+                                         diverged points: {'K1_lr0.01_l20.0001': 160, 'K1_lr0.01_l21e-05': 160, 'K2_lr0.01_l20.0001': 172, 'K2_lr0.01_l21e-05': 179, 'K3_lr0.01_l20.0001': 194, 'K3_lr0.01_l21e-05': 198}
+hiter qq-leaf t-none                     minus id_nograph_same_temporal   +0.0009 [-0.0000, +0.0018] p 0.02 better/worse/tied 504/424/1926
+hiter qq-leaf t-none                     minus lightgcn_same              -0.0004 [-0.0014, +0.0006] p 0.31 better/worse/tied 580/623/1651
+hiter qq-leaf t-none                     minus recommended_lightgcn       -0.0016 [-0.0031, -0.0002] p 0.12 better/worse/tied 750/804/1300
+hiter qq-leaf t-none                     minus irt                        +0.0083 [+0.0062, +0.0104] p 4.9e-15 better/worse/tied 1140/839/875
+                                         diverged points: {'K1_lr0.01_l20.0001': 136, 'K1_lr0.01_l21e-05': 137, 'K2_lr0.01_l20.0001': 143, 'K2_lr0.01_l21e-05': 149, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 183}
+hiter qq-leaf t-loss-month               minus id_nograph_same_temporal   +0.0002 [-0.0006, +0.0010] p 0.63 better/worse/tied 473/480/1901
+hiter qq-leaf t-loss-month               minus lightgcn_same              +0.0009 [-0.0001, +0.0019] p 0.086 better/worse/tied 630/565/1659
+hiter qq-leaf t-loss-month               minus recommended_lightgcn       +0.0011 [-0.0000, +0.0022] p 0.094 better/worse/tied 671/592/1591
+hiter qq-leaf t-loss-month               minus irt                        +0.0110 [+0.0088, +0.0132] p 7.3e-21 better/worse/tied 1207/804/843
+                                         diverged points: {'K1_lr0.01_l20.0001': 123, 'K1_lr0.01_l21e-05': 125, 'K2_lr0.01_l20.0001': 132, 'K2_lr0.01_l21e-05': 140, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 81}
+hiter qq-leaf t-edge-month               minus id_nograph_same_temporal   +0.0013 [+0.0002, +0.0023] p 0.046 better/worse/tied 611/559/1684
+hiter qq-leaf t-edge-month               minus lightgcn_same              +0.0006 [-0.0008, +0.0019] p 0.52 better/worse/tied 794/750/1310
+hiter qq-leaf t-edge-month               minus recommended_lightgcn       -0.0010 [-0.0024, +0.0004] p 0.27 better/worse/tied 724/734/1396
+hiter qq-leaf t-edge-month               minus irt                        +0.0090 [+0.0070, +0.0109] p 2.8e-19 better/worse/tied 1139/783/932
+                                         diverged points: {'K1_lr0.01_l20.0001': 114, 'K1_lr0.01_l21e-05': 119, 'K2_lr0.01_l20.0001': 136, 'K2_lr0.01_l21e-05': 139, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 80}
+hiter qq-jaccard t-none                  minus id_nograph_same_temporal   +0.0008 [+0.0001, +0.0016] p 0.021 better/worse/tied 438/378/2038
+hiter qq-jaccard t-none                  minus lightgcn_same              +0.0005 [-0.0005, +0.0016] p 0.26 better/worse/tied 669/622/1563
+hiter qq-jaccard t-none                  minus recommended_lightgcn       -0.0017 [-0.0031, -0.0003] p 0.067 better/worse/tied 731/786/1337
+hiter qq-jaccard t-none                  minus irt                        +0.0083 [+0.0062, +0.0104] p 1.3e-15 better/worse/tied 1146/833/875
+                                         diverged points: {'K1_lr0.01_l20.0001': 140, 'K1_lr0.01_l21e-05': 140, 'K2_lr0.01_l20.0001': 148, 'K2_lr0.01_l21e-05': 151, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 190}
+hiter qq-jaccard t-loss-month            minus id_nograph_same_temporal   -0.0012 [-0.0024, -0.0000] p 0.074 better/worse/tied 665/708/1481
+hiter qq-jaccard t-loss-month            minus lightgcn_same              -0.0003 [-0.0014, +0.0007] p 0.36 better/worse/tied 610/616/1628
+hiter qq-jaccard t-loss-month            minus recommended_lightgcn       -0.0003 [-0.0013, +0.0006] p 0.39 better/worse/tied 554/560/1740
+hiter qq-jaccard t-loss-month            minus irt                        +0.0096 [+0.0076, +0.0116] p 1.1e-20 better/worse/tied 1128/786/940
+                                         diverged points: {'K1_lr0.01_l20.0001': 129, 'K1_lr0.01_l21e-05': 129, 'K2_lr0.01_l20.0001': 137, 'K2_lr0.01_l21e-05': 145, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 81}
+hiter qq-jaccard t-edge-month            minus id_nograph_same_temporal   +0.0005 [-0.0007, +0.0018] p 0.57 better/worse/tied 705/668/1481
+hiter qq-jaccard t-edge-month            minus lightgcn_same              +0.0006 [-0.0006, +0.0018] p 0.38 better/worse/tied 737/703/1414
+hiter qq-jaccard t-edge-month            minus recommended_lightgcn       -0.0018 [-0.0033, -0.0002] p 0.044 better/worse/tied 814/843/1197
+hiter qq-jaccard t-edge-month            minus irt                        +0.0082 [+0.0059, +0.0105] p 1.6e-11 better/worse/tied 1169/889/796
+                                         diverged points: {'K1_lr0.01_l20.0001': 129, 'K1_lr0.01_l21e-05': 131, 'K2_lr0.01_l20.0001': 138, 'K2_lr0.01_l21e-05': 141, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 80}
+hiter qq-text t-none                     minus id_nograph_same_temporal   +0.0001 [-0.0007, +0.0010] p 1 better/worse/tied 478/479/1897
+hiter qq-text t-none                     minus lightgcn_same              -0.0005 [-0.0015, +0.0005] p 0.24 better/worse/tied 600/651/1603
+hiter qq-text t-none                     minus recommended_lightgcn       -0.0024 [-0.0038, -0.0010] p 0.0022 better/worse/tied 672/788/1394
+hiter qq-text t-none                     minus irt                        +0.0076 [+0.0057, +0.0095] p 4.1e-15 better/worse/tied 1098/793/963
+                                         diverged points: {'K1_lr0.01_l20.0001': 149, 'K1_lr0.01_l21e-05': 149, 'K2_lr0.01_l20.0001': 157, 'K2_lr0.01_l21e-05': 165, 'K3_lr0.01_l20.0001': 193, 'K3_lr0.01_l21e-05': 194}
+hiter qq-text t-loss-month               minus id_nograph_same_temporal   -0.0010 [-0.0021, +0.0002] p 0.16 better/worse/tied 656/719/1479
+hiter qq-text t-loss-month               minus lightgcn_same              -0.0002 [-0.0012, +0.0009] p 0.61 better/worse/tied 624/662/1568
+hiter qq-text t-loss-month               minus recommended_lightgcn       -0.0001 [-0.0011, +0.0009] p 0.6 better/worse/tied 568/596/1690
+hiter qq-text t-loss-month               minus irt                        +0.0098 [+0.0077, +0.0119] p 4.4e-19 better/worse/tied 1123/795/936
+                                         diverged points: {'K1_lr0.01_l20.0001': 140, 'K1_lr0.01_l21e-05': 138, 'K2_lr0.01_l20.0001': 151, 'K2_lr0.01_l21e-05': 160, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 182}
+hiter qq-text t-edge-month               minus id_nograph_same_temporal   +0.0009 [+0.0001, +0.0017] p 0.076 better/worse/tied 457/397/2000
+hiter qq-text t-edge-month               minus lightgcn_same              +0.0006 [-0.0006, +0.0018] p 0.65 better/worse/tied 752/717/1385
+hiter qq-text t-edge-month               minus recommended_lightgcn       -0.0014 [-0.0029, +0.0001] p 0.13 better/worse/tied 759/806/1289
+hiter qq-text t-edge-month               minus irt                        +0.0085 [+0.0064, +0.0107] p 3.3e-14 better/worse/tied 1180/869/805
+                                         diverged points: {'K1_lr0.01_l20.0001': 151, 'K1_lr0.01_l21e-05': 151, 'K2_lr0.01_l20.0001': 152, 'K2_lr0.01_l21e-05': 163, 'K3_lr0.01_l20.0001': 81, 'K3_lr0.01_l21e-05': 192}
+hiter qq-text-jaccard t-none             minus id_nograph_same_temporal   -0.0000 [-0.0007, +0.0007] p 0.94 better/worse/tied 396/380/2078
+hiter qq-text-jaccard t-none             minus lightgcn_same              -0.0005 [-0.0015, +0.0006] p 0.32 better/worse/tied 631/669/1554
+hiter qq-text-jaccard t-none             minus recommended_lightgcn       -0.0025 [-0.0040, -0.0011] p 0.0018 better/worse/tied 724/836/1294
+hiter qq-text-jaccard t-none             minus irt                        +0.0074 [+0.0054, +0.0095] p 1.1e-12 better/worse/tied 1156/869/829
+                                         diverged points: {'K1_lr0.01_l20.0001': 151, 'K1_lr0.01_l21e-05': 151, 'K2_lr0.01_l20.0001': 163, 'K2_lr0.01_l21e-05': 169, 'K3_lr0.01_l20.0001': 193, 'K3_lr0.01_l21e-05': 197}
+hiter qq-text-jaccard t-loss-month       minus id_nograph_same_temporal   +0.0000 [-0.0003, +0.0004] p 0.92 better/worse/tied 165/165/2524
+hiter qq-text-jaccard t-loss-month       minus lightgcn_same              +0.0011 [+0.0001, +0.0022] p 0.06 better/worse/tied 670/595/1589
+hiter qq-text-jaccard t-loss-month       minus recommended_lightgcn       +0.0009 [-0.0001, +0.0020] p 0.15 better/worse/tied 645/598/1611
+hiter qq-text-jaccard t-loss-month       minus irt                        +0.0108 [+0.0087, +0.0130] p 9.9e-21 better/worse/tied 1191/813/850
+                                         diverged points: {'K1_lr0.01_l20.0001': 145, 'K1_lr0.01_l21e-05': 142, 'K2_lr0.01_l20.0001': 157, 'K2_lr0.01_l21e-05': 164, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 192}
+hiter qq-text-jaccard t-edge-month       minus id_nograph_same_temporal   +0.0003 [-0.0001, +0.0008] p 0.11 better/worse/tied 213/184/2457
+hiter qq-text-jaccard t-edge-month       minus lightgcn_same              +0.0002 [-0.0011, +0.0014] p 0.85 better/worse/tied 711/724/1419
+hiter qq-text-jaccard t-edge-month       minus recommended_lightgcn       -0.0019 [-0.0033, -0.0005] p 0.0057 better/worse/tied 720/791/1343
+hiter qq-text-jaccard t-edge-month       minus irt                        +0.0080 [+0.0060, +0.0101] p 1.2e-13 better/worse/tied 1157/864/833
+                                         diverged points: {'K1_lr0.01_l20.0001': 157, 'K1_lr0.01_l21e-05': 156, 'K2_lr0.01_l20.0001': 161, 'K2_lr0.01_l21e-05': 172, 'K3_lr0.01_l20.0001': 111, 'K3_lr0.01_l21e-05': 193}
+lightgcn-tproj qq-none t-none            minus id_nograph_same_temporal   -0.0035 [-0.0057, -0.0013] p 0.00029 better/worse/tied 877/1015/962
+lightgcn-tproj qq-none t-none            minus id_same_graph_temporal     -0.0035 [-0.0057, -0.0013] p 0.00029 better/worse/tied 877/1015/962
+lightgcn-tproj qq-none t-none            minus recommended_lightgcn       -0.0064 [-0.0086, -0.0043] p 7.2e-10 better/worse/tied 831/1011/1012
+lightgcn-tproj qq-none t-none            minus irt                        +0.0035 [+0.0011, +0.0059] p 0.0024 better/worse/tied 1131/981/742
+                                         diverged points: none
+lightgcn-tproj qq-none t-loss-month      minus id_nograph_same_temporal   -0.0037 [-0.0057, -0.0017] p 0.00017 better/worse/tied 833/942/1079
+lightgcn-tproj qq-none t-loss-month      minus id_same_graph_temporal     -0.0037 [-0.0057, -0.0017] p 0.00017 better/worse/tied 833/942/1079
+lightgcn-tproj qq-none t-loss-month      minus recommended_lightgcn       -0.0037 [-0.0057, -0.0017] p 0.00017 better/worse/tied 833/942/1079
+lightgcn-tproj qq-none t-loss-month      minus irt                        +0.0062 [+0.0037, +0.0088] p 2.9e-06 better/worse/tied 1163/948/743
+                                         diverged points: none
+lightgcn-tproj qq-none t-edge-month      minus id_nograph_same_temporal   -0.0028 [-0.0048, -0.0007] p 0.0024 better/worse/tied 898/944/1012
+lightgcn-tproj qq-none t-edge-month      minus id_same_graph_temporal     -0.0028 [-0.0048, -0.0007] p 0.0024 better/worse/tied 898/944/1012
+lightgcn-tproj qq-none t-edge-month      minus recommended_lightgcn       -0.0048 [-0.0068, -0.0028] p 1.6e-06 better/worse/tied 833/954/1067
+lightgcn-tproj qq-none t-edge-month      minus irt                        +0.0051 [+0.0029, +0.0074] p 3e-06 better/worse/tied 1140/939/775
+                                         diverged points: none
+lightgcn-tproj qq-text t-none            minus id_nograph_same_temporal   -0.0031 [-0.0052, -0.0011] p 0.0006 better/worse/tied 882/985/987
+lightgcn-tproj qq-text t-none            minus id_same_graph_temporal     -0.0042 [-0.0063, -0.0022] p 7.8e-06 better/worse/tied 840/991/1023
+lightgcn-tproj qq-text t-none            minus recommended_lightgcn       -0.0061 [-0.0082, -0.0040] p 3.6e-09 better/worse/tied 816/992/1046
+lightgcn-tproj qq-text t-none            minus irt                        +0.0039 [+0.0015, +0.0062] p 0.00067 better/worse/tied 1133/977/744
+                                         diverged points: none
+lightgcn-tproj qq-text t-loss-month      minus id_nograph_same_temporal   -0.0034 [-0.0054, -0.0014] p 0.00043 better/worse/tied 846/946/1062
+lightgcn-tproj qq-text t-loss-month      minus id_same_graph_temporal     -0.0035 [-0.0055, -0.0015] p 0.00031 better/worse/tied 863/937/1054
+lightgcn-tproj qq-text t-loss-month      minus recommended_lightgcn       -0.0034 [-0.0054, -0.0014] p 0.00043 better/worse/tied 846/946/1062
+lightgcn-tproj qq-text t-loss-month      minus irt                        +0.0065 [+0.0041, +0.0090] p 5.6e-07 better/worse/tied 1169/943/742
+                                         diverged points: none
+lightgcn-tproj qq-text t-edge-month      minus id_nograph_same_temporal   -0.0032 [-0.0053, -0.0011] p 0.00049 better/worse/tied 907/976/971
+lightgcn-tproj qq-text t-edge-month      minus id_same_graph_temporal     -0.0032 [-0.0053, -0.0012] p 0.00065 better/worse/tied 893/977/984
+lightgcn-tproj qq-text t-edge-month      minus recommended_lightgcn       -0.0052 [-0.0074, -0.0032] p 8e-07 better/worse/tied 856/994/1004
+lightgcn-tproj qq-text t-edge-month      minus irt                        +0.0047 [+0.0023, +0.0071] p 8.1e-05 better/worse/tied 1148/974/732
+                                         diverged points: none
+lightgcn-tproj qq-text-jaccard t-none    minus id_nograph_same_temporal   -0.0033 [-0.0055, -0.0012] p 0.00075 better/worse/tied 885/1008/961
+lightgcn-tproj qq-text-jaccard t-none    minus id_same_graph_temporal     -0.0042 [-0.0063, -0.0021] p 4.1e-05 better/worse/tied 869/999/986
+lightgcn-tproj qq-text-jaccard t-none    minus recommended_lightgcn       -0.0063 [-0.0084, -0.0041] p 5e-09 better/worse/tied 829/993/1032
+lightgcn-tproj qq-text-jaccard t-none    minus irt                        +0.0037 [+0.0013, +0.0061] p 0.00094 better/worse/tied 1129/979/746
+                                         diverged points: none
+lightgcn-tproj qq-text-jaccard t-loss-month minus id_nograph_same_temporal   -0.0034 [-0.0052, -0.0014] p 0.00019 better/worse/tied 822/916/1116
+lightgcn-tproj qq-text-jaccard t-loss-month minus id_same_graph_temporal     -0.0031 [-0.0050, -0.0012] p 0.0008 better/worse/tied 837/920/1097
+lightgcn-tproj qq-text-jaccard t-loss-month minus recommended_lightgcn       -0.0034 [-0.0052, -0.0014] p 0.00019 better/worse/tied 822/916/1116
+lightgcn-tproj qq-text-jaccard t-loss-month minus irt                        +0.0066 [+0.0041, +0.0091] p 1.9e-07 better/worse/tied 1154/949/751
+                                         diverged points: none
+lightgcn-tproj qq-text-jaccard t-edge-month minus id_nograph_same_temporal   -0.0034 [-0.0055, -0.0013] p 0.00061 better/worse/tied 901/965/988
+lightgcn-tproj qq-text-jaccard t-edge-month minus id_same_graph_temporal     -0.0033 [-0.0054, -0.0012] p 0.00034 better/worse/tied 867/973/1014
+lightgcn-tproj qq-text-jaccard t-edge-month minus recommended_lightgcn       -0.0054 [-0.0075, -0.0033] p 3.9e-07 better/worse/tied 823/977/1054
+lightgcn-tproj qq-text-jaccard t-edge-month minus irt                        +0.0046 [+0.0022, +0.0069] p 6.9e-05 better/worse/tied 1143/969/742
+                                         diverged points: none
+lightgcn-tpca qq-none t-none             minus id_nograph_same_temporal   +0.0009 [-0.0004, +0.0021] p 0.43 better/worse/tied 736/703/1415
+lightgcn-tpca qq-none t-none             minus id_same_graph_temporal     +0.0009 [-0.0004, +0.0021] p 0.43 better/worse/tied 736/703/1415
+lightgcn-tpca qq-none t-none             minus recommended_lightgcn       -0.0021 [-0.0035, -0.0006] p 0.0062 better/worse/tied 706/791/1357
+lightgcn-tpca qq-none t-none             minus irt                        +0.0079 [+0.0058, +0.0100] p 2e-12 better/worse/tied 1144/855/855
+                                         diverged points: none
+lightgcn-tpca qq-none t-loss-month       minus id_nograph_same_temporal   +0.0002 [-0.0009, +0.0013] p 0.88 better/worse/tied 620/628/1606
+lightgcn-tpca qq-none t-loss-month       minus id_same_graph_temporal     +0.0002 [-0.0009, +0.0013] p 0.88 better/worse/tied 620/628/1606
+lightgcn-tpca qq-none t-loss-month       minus recommended_lightgcn       +0.0002 [-0.0009, +0.0013] p 0.88 better/worse/tied 620/628/1606
+lightgcn-tpca qq-none t-loss-month       minus irt                        +0.0101 [+0.0078, +0.0123] p 1.5e-16 better/worse/tied 1166/844/844
+                                         diverged points: none
+lightgcn-tpca qq-none t-edge-month       minus id_nograph_same_temporal   -0.0000 [-0.0014, +0.0014] p 0.7 better/worse/tied 772/726/1356
+lightgcn-tpca qq-none t-edge-month       minus id_same_graph_temporal     -0.0000 [-0.0014, +0.0014] p 0.7 better/worse/tied 772/726/1356
+lightgcn-tpca qq-none t-edge-month       minus recommended_lightgcn       -0.0021 [-0.0036, -0.0006] p 0.012 better/worse/tied 744/811/1299
+lightgcn-tpca qq-none t-edge-month       minus irt                        +0.0079 [+0.0057, +0.0101] p 2.8e-12 better/worse/tied 1174/868/812
+                                         diverged points: none
+lightgcn-tpca qq-text t-none             minus id_nograph_same_temporal   +0.0019 [+0.0006, +0.0032] p 0.0072 better/worse/tied 773/658/1423
+lightgcn-tpca qq-text t-none             minus id_same_graph_temporal     +0.0008 [-0.0003, +0.0019] p 0.25 better/worse/tied 654/610/1590
+lightgcn-tpca qq-text t-none             minus recommended_lightgcn       -0.0010 [-0.0023, +0.0003] p 0.13 better/worse/tied 723/742/1389
+lightgcn-tpca qq-text t-none             minus irt                        +0.0089 [+0.0069, +0.0109] p 7.2e-18 better/worse/tied 1140/824/890
+                                         diverged points: none
+lightgcn-tpca qq-text t-loss-month       minus id_nograph_same_temporal   +0.0005 [-0.0006, +0.0016] p 0.65 better/worse/tied 658/637/1559
+lightgcn-tpca qq-text t-loss-month       minus id_same_graph_temporal     +0.0004 [-0.0007, +0.0016] p 0.79 better/worse/tied 652/640/1562
+lightgcn-tpca qq-text t-loss-month       minus recommended_lightgcn       +0.0005 [-0.0006, +0.0016] p 0.65 better/worse/tied 658/637/1559
+lightgcn-tpca qq-text t-loss-month       minus irt                        +0.0104 [+0.0081, +0.0127] p 2.2e-17 better/worse/tied 1187/845/822
+                                         diverged points: none
+lightgcn-tpca qq-text t-edge-month       minus id_nograph_same_temporal   +0.0005 [-0.0008, +0.0019] p 0.74 better/worse/tied 734/698/1422
+lightgcn-tpca qq-text t-edge-month       minus id_same_graph_temporal     +0.0005 [-0.0008, +0.0018] p 0.69 better/worse/tied 735/716/1403
+lightgcn-tpca qq-text t-edge-month       minus recommended_lightgcn       -0.0015 [-0.0030, -0.0000] p 0.095 better/worse/tied 743/801/1310
+lightgcn-tpca qq-text t-edge-month       minus irt                        +0.0084 [+0.0063, +0.0106] p 5.8e-14 better/worse/tied 1157/869/828
+                                         diverged points: none
+lightgcn-tpca qq-text-jaccard t-none     minus id_nograph_same_temporal   +0.0018 [+0.0005, +0.0031] p 0.017 better/worse/tied 792/657/1405
+lightgcn-tpca qq-text-jaccard t-none     minus id_same_graph_temporal     +0.0010 [-0.0002, +0.0021] p 0.14 better/worse/tied 699/621/1534
+lightgcn-tpca qq-text-jaccard t-none     minus recommended_lightgcn       -0.0011 [-0.0024, +0.0002] p 0.096 better/worse/tied 718/735/1401
+lightgcn-tpca qq-text-jaccard t-none     minus irt                        +0.0089 [+0.0068, +0.0108] p 2e-17 better/worse/tied 1137/816/901
+                                         diverged points: none
+lightgcn-tpca qq-text-jaccard t-loss-month minus id_nograph_same_temporal   +0.0004 [-0.0007, +0.0015] p 0.99 better/worse/tied 649/631/1574
+lightgcn-tpca qq-text-jaccard t-loss-month minus id_same_graph_temporal     +0.0006 [-0.0006, +0.0017] p 0.52 better/worse/tied 661/619/1574
+lightgcn-tpca qq-text-jaccard t-loss-month minus recommended_lightgcn       +0.0004 [-0.0007, +0.0015] p 0.99 better/worse/tied 649/631/1574
+lightgcn-tpca qq-text-jaccard t-loss-month minus irt                        +0.0103 [+0.0080, +0.0125] p 1.7e-16 better/worse/tied 1182/841/831
+                                         diverged points: none
+lightgcn-tpca qq-text-jaccard t-edge-month minus id_nograph_same_temporal   +0.0003 [-0.0011, +0.0017] p 0.9 better/worse/tied 754/703/1397
+lightgcn-tpca qq-text-jaccard t-edge-month minus id_same_graph_temporal     +0.0004 [-0.0010, +0.0017] p 0.78 better/worse/tied 739/729/1386
+lightgcn-tpca qq-text-jaccard t-edge-month minus recommended_lightgcn       -0.0017 [-0.0032, -0.0003] p 0.059 better/worse/tied 741/798/1315
+lightgcn-tpca qq-text-jaccard t-edge-month minus irt                        +0.0082 [+0.0060, +0.0103] p 3.2e-13 better/worse/tied 1149/861/844
+                                         diverged points: none
+hiter-tproj qq-none t-none               minus id_nograph_same_temporal   -0.0029 [-0.0048, -0.0010] p 0.0019 better/worse/tied 871/989/994
+hiter-tproj qq-none t-none               minus id_same_graph_temporal     -0.0029 [-0.0048, -0.0010] p 0.0019 better/worse/tied 871/989/994
+hiter-tproj qq-none t-none               minus lightgcn_same              +0.0010 [-0.0000, +0.0021] p 0.12 better/worse/tied 611/548/1695
+hiter-tproj qq-none t-none               minus recommended_lightgcn       -0.0054 [-0.0074, -0.0035] p 1.7e-07 better/worse/tied 821/992/1041
+hiter-tproj qq-none t-none               minus irt                        +0.0045 [+0.0022, +0.0068] p 2.5e-05 better/worse/tied 1139/961/754
+                                         diverged points: {'K1_lr0.01_l20.0001': 95, 'K1_lr0.01_l21e-05': 96, 'K2_lr0.01_l20.0001': 116, 'K2_lr0.01_l21e-05': 120, 'K3_lr0.01_l20.0001': 146, 'K3_lr0.01_l21e-05': 140}
+hiter-tproj qq-none t-loss-month         minus id_nograph_same_temporal   -0.0029 [-0.0046, -0.0011] p 0.00071 better/worse/tied 814/925/1115
+hiter-tproj qq-none t-loss-month         minus id_same_graph_temporal     -0.0029 [-0.0046, -0.0011] p 0.00071 better/worse/tied 814/925/1115
+hiter-tproj qq-none t-loss-month         minus lightgcn_same              +0.0017 [+0.0005, +0.0029] p 0.0057 better/worse/tied 697/569/1588
+hiter-tproj qq-none t-loss-month         minus recommended_lightgcn       -0.0020 [-0.0038, -0.0002] p 0.015 better/worse/tied 824/886/1144
+hiter-tproj qq-none t-loss-month         minus irt                        +0.0079 [+0.0055, +0.0103] p 5.8e-10 better/worse/tied 1166/921/767
+                                         diverged points: {'K1_lr0.01_l20.0001': 97, 'K1_lr0.01_l21e-05': 99, 'K2_lr0.01_l20.0001': 120, 'K2_lr0.01_l21e-05': 126, 'K3_lr0.01_l20.0001': 251, 'K3_lr0.01_l21e-05': 150}
+hiter-tproj qq-none t-edge-month         minus id_nograph_same_temporal   -0.0022 [-0.0041, -0.0003] p 0.019 better/worse/tied 877/944/1033
+hiter-tproj qq-none t-edge-month         minus id_same_graph_temporal     -0.0022 [-0.0041, -0.0003] p 0.019 better/worse/tied 877/944/1033
+hiter-tproj qq-none t-edge-month         minus lightgcn_same              +0.0003 [-0.0006, +0.0012] p 0.31 better/worse/tied 550/538/1766
+hiter-tproj qq-none t-edge-month         minus recommended_lightgcn       -0.0045 [-0.0064, -0.0026] p 1.9e-05 better/worse/tied 831/944/1079
+hiter-tproj qq-none t-edge-month         minus irt                        +0.0055 [+0.0032, +0.0078] p 5.2e-07 better/worse/tied 1138/935/781
+                                         diverged points: {'K1_lr0.01_l20.0001': 121, 'K1_lr0.01_l21e-05': 124, 'K2_lr0.01_l20.0001': 121, 'K2_lr0.01_l21e-05': 125, 'K3_lr0.01_l20.0001': 158, 'K3_lr0.01_l21e-05': 148}
+hiter-tproj qq-text t-none               minus id_nograph_same_temporal   -0.0030 [-0.0049, -0.0011] p 0.0014 better/worse/tied 859/979/1016
+hiter-tproj qq-text t-none               minus id_same_graph_temporal     -0.0031 [-0.0050, -0.0012] p 0.0011 better/worse/tied 853/947/1054
+hiter-tproj qq-text t-none               minus lightgcn_same              +0.0006 [-0.0005, +0.0017] p 0.19 better/worse/tied 605/560/1689
+hiter-tproj qq-text t-none               minus recommended_lightgcn       -0.0055 [-0.0075, -0.0036] p 9.1e-08 better/worse/tied 813/962/1079
+hiter-tproj qq-text t-none               minus irt                        +0.0044 [+0.0022, +0.0067] p 4.4e-05 better/worse/tied 1140/941/773
+                                         diverged points: {'K1_lr0.01_l20.0001': 89, 'K1_lr0.01_l21e-05': 90, 'K2_lr0.01_l20.0001': 100, 'K2_lr0.01_l21e-05': 104, 'K3_lr0.01_l20.0001': 120, 'K3_lr0.01_l21e-05': 124}
+hiter-tproj qq-text t-loss-month         minus id_nograph_same_temporal   -0.0034 [-0.0052, -0.0015] p 0.0004 better/worse/tied 816/951/1087
+hiter-tproj qq-text t-loss-month         minus id_same_graph_temporal     -0.0024 [-0.0043, -0.0005] p 0.025 better/worse/tied 858/905/1091
+hiter-tproj qq-text t-loss-month         minus lightgcn_same              +0.0009 [-0.0002, +0.0020] p 0.21 better/worse/tied 624/595/1635
+hiter-tproj qq-text t-loss-month         minus recommended_lightgcn       -0.0025 [-0.0044, -0.0006] p 0.01 better/worse/tied 852/907/1095
+hiter-tproj qq-text t-loss-month         minus irt                        +0.0074 [+0.0050, +0.0099] p 3.3e-09 better/worse/tied 1163/941/750
+                                         diverged points: {'K1_lr0.01_l20.0001': 91, 'K1_lr0.01_l21e-05': 93, 'K2_lr0.01_l20.0001': 107, 'K2_lr0.01_l21e-05': 112, 'K3_lr0.01_l20.0001': 138, 'K3_lr0.01_l21e-05': 132}
+hiter-tproj qq-text t-edge-month         minus id_nograph_same_temporal   -0.0023 [-0.0041, -0.0005] p 0.0061 better/worse/tied 846/952/1056
+hiter-tproj qq-text t-edge-month         minus id_same_graph_temporal     -0.0032 [-0.0050, -0.0014] p 0.00015 better/worse/tied 841/970/1043
+hiter-tproj qq-text t-edge-month         minus lightgcn_same              +0.0007 [-0.0007, +0.0021] p 0.63 better/worse/tied 720/696/1438
+hiter-tproj qq-text t-edge-month         minus recommended_lightgcn       -0.0046 [-0.0064, -0.0027] p 9.1e-07 better/worse/tied 785/931/1138
+hiter-tproj qq-text t-edge-month         minus irt                        +0.0054 [+0.0032, +0.0075] p 3.6e-06 better/worse/tied 1136/924/794
+                                         diverged points: {'K1_lr0.01_l20.0001': 91, 'K1_lr0.01_l21e-05': 92, 'K2_lr0.01_l20.0001': 107, 'K2_lr0.01_l21e-05': 113, 'K3_lr0.01_l20.0001': 125, 'K3_lr0.01_l21e-05': 131}
+hiter-tproj qq-text-jaccard t-none       minus id_nograph_same_temporal   -0.0047 [-0.0068, -0.0026] p 1.5e-05 better/worse/tied 843/1003/1008
+hiter-tproj qq-text-jaccard t-none       minus id_same_graph_temporal     -0.0047 [-0.0068, -0.0026] p 1.1e-05 better/worse/tied 875/1001/978
+hiter-tproj qq-text-jaccard t-none       minus lightgcn_same              -0.0010 [-0.0020, +0.0000] p 0.1 better/worse/tied 525/567/1762
+hiter-tproj qq-text-jaccard t-none       minus recommended_lightgcn       -0.0072 [-0.0094, -0.0052] p 3.1e-11 better/worse/tied 812/1019/1023
+hiter-tproj qq-text-jaccard t-none       minus irt                        +0.0027 [+0.0003, +0.0052] p 0.014 better/worse/tied 1129/995/730
+                                         diverged points: {'K1_lr0.01_l20.0001': 93, 'K1_lr0.01_l21e-05': 93, 'K2_lr0.01_l20.0001': 94, 'K2_lr0.01_l21e-05': 98, 'K3_lr0.01_l20.0001': 121, 'K3_lr0.01_l21e-05': 122}
+hiter-tproj qq-text-jaccard t-loss-month minus id_nograph_same_temporal   -0.0027 [-0.0045, -0.0009] p 0.0016 better/worse/tied 816/932/1106
+hiter-tproj qq-text-jaccard t-loss-month minus id_same_graph_temporal     -0.0028 [-0.0045, -0.0010] p 0.00095 better/worse/tied 821/937/1096
+hiter-tproj qq-text-jaccard t-loss-month minus lightgcn_same              +0.0015 [+0.0005, +0.0025] p 0.0011 better/worse/tied 594/484/1776
+hiter-tproj qq-text-jaccard t-loss-month minus recommended_lightgcn       -0.0019 [-0.0036, -0.0000] p 0.035 better/worse/tied 830/873/1151
+hiter-tproj qq-text-jaccard t-loss-month minus irt                        +0.0081 [+0.0057, +0.0105] p 2.7e-10 better/worse/tied 1166/910/778
+                                         diverged points: {'K1_lr0.01_l20.0001': 94, 'K1_lr0.01_l21e-05': 96, 'K2_lr0.01_l20.0001': 101, 'K2_lr0.01_l21e-05': 107, 'K3_lr0.01_l20.0001': 138, 'K3_lr0.01_l21e-05': 130}
+hiter-tproj qq-text-jaccard t-edge-month minus id_nograph_same_temporal   -0.0023 [-0.0042, -0.0004] p 0.011 better/worse/tied 853/955/1046
+hiter-tproj qq-text-jaccard t-edge-month minus id_same_graph_temporal     -0.0026 [-0.0045, -0.0008] p 0.0034 better/worse/tied 869/950/1035
+hiter-tproj qq-text-jaccard t-edge-month minus lightgcn_same              +0.0008 [-0.0003, +0.0020] p 0.16 better/worse/tied 674/606/1574
+hiter-tproj qq-text-jaccard t-edge-month minus recommended_lightgcn       -0.0046 [-0.0065, -0.0027] p 3.8e-06 better/worse/tied 821/931/1102
+hiter-tproj qq-text-jaccard t-edge-month minus irt                        +0.0054 [+0.0031, +0.0076] p 2.7e-06 better/worse/tied 1143/922/789
+                                         diverged points: {'K1_lr0.01_l20.0001': 116, 'K1_lr0.01_l21e-05': 118, 'K2_lr0.01_l20.0001': 99, 'K2_lr0.01_l21e-05': 103, 'K3_lr0.01_l20.0001': 126, 'K3_lr0.01_l21e-05': 129}
+hiter-tpca qq-none t-none                minus id_nograph_same_temporal   -0.0001 [-0.0013, +0.0012] p 0.9 better/worse/tied 625/646/1583
+hiter-tpca qq-none t-none                minus id_same_graph_temporal     -0.0001 [-0.0013, +0.0012] p 0.9 better/worse/tied 625/646/1583
+hiter-tpca qq-none t-none                minus lightgcn_same              -0.0005 [-0.0016, +0.0006] p 0.55 better/worse/tied 612/638/1604
+hiter-tpca qq-none t-none                minus recommended_lightgcn       -0.0026 [-0.0041, -0.0010] p 0.0056 better/worse/tied 737/843/1274
+hiter-tpca qq-none t-none                minus irt                        +0.0074 [+0.0052, +0.0095] p 3.4e-12 better/worse/tied 1140/886/828
+                                         diverged points: {'K1_lr0.01_l20.0001': 145, 'K1_lr0.01_l21e-05': 145, 'K2_lr0.01_l20.0001': 149, 'K2_lr0.01_l21e-05': 151, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 80}
+hiter-tpca qq-none t-loss-month          minus id_nograph_same_temporal   -0.0010 [-0.0021, +0.0001] p 0.14 better/worse/tied 621/691/1542
+hiter-tpca qq-none t-loss-month          minus id_same_graph_temporal     -0.0010 [-0.0021, +0.0001] p 0.14 better/worse/tied 621/691/1542
+hiter-tpca qq-none t-loss-month          minus lightgcn_same              -0.0003 [-0.0013, +0.0006] p 0.82 better/worse/tied 595/601/1658
+hiter-tpca qq-none t-loss-month          minus recommended_lightgcn       -0.0002 [-0.0012, +0.0009] p 0.95 better/worse/tied 621/607/1626
+hiter-tpca qq-none t-loss-month          minus irt                        +0.0098 [+0.0076, +0.0119] p 1.1e-16 better/worse/tied 1156/832/866
+                                         diverged points: {'K1_lr0.01_l20.0001': 145, 'K1_lr0.01_l21e-05': 142, 'K2_lr0.01_l20.0001': 151, 'K2_lr0.01_l21e-05': 157, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 80}
+hiter-tpca qq-none t-edge-month          minus id_nograph_same_temporal   -0.0006 [-0.0020, +0.0008] p 0.99 better/worse/tied 757/773/1324
+hiter-tpca qq-none t-edge-month          minus id_same_graph_temporal     -0.0006 [-0.0020, +0.0008] p 0.99 better/worse/tied 757/773/1324
+hiter-tpca qq-none t-edge-month          minus lightgcn_same              -0.0008 [-0.0019, +0.0004] p 0.29 better/worse/tied 669/732/1453
+hiter-tpca qq-none t-edge-month          minus recommended_lightgcn       -0.0028 [-0.0045, -0.0012] p 0.0032 better/worse/tied 786/882/1186
+hiter-tpca qq-none t-edge-month          minus irt                        +0.0071 [+0.0048, +0.0094] p 2.6e-10 better/worse/tied 1146/901/807
+                                         diverged points: {'K1_lr0.01_l20.0001': 151, 'K1_lr0.01_l21e-05': 149, 'K2_lr0.01_l20.0001': 147, 'K2_lr0.01_l21e-05': 151, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 80}
+hiter-tpca qq-text t-none                minus id_nograph_same_temporal   +0.0004 [-0.0009, +0.0017] p 0.46 better/worse/tied 662/656/1536
+hiter-tpca qq-text t-none                minus id_same_graph_temporal     +0.0003 [-0.0012, +0.0016] p 0.56 better/worse/tied 737/702/1415
+hiter-tpca qq-text t-none                minus lightgcn_same              -0.0011 [-0.0024, +0.0001] p 0.084 better/worse/tied 662/726/1466
+hiter-tpca qq-text t-none                minus recommended_lightgcn       -0.0021 [-0.0037, -0.0005] p 0.01 better/worse/tied 751/837/1266
+hiter-tpca qq-text t-none                minus irt                        +0.0078 [+0.0057, +0.0100] p 2e-13 better/worse/tied 1149/878/827
+                                         diverged points: {'K1_lr0.01_l20.0001': 135, 'K1_lr0.01_l21e-05': 136, 'K2_lr0.01_l20.0001': 140, 'K2_lr0.01_l21e-05': 142, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 80}
+hiter-tpca qq-text t-loss-month          minus id_nograph_same_temporal   -0.0005 [-0.0016, +0.0006] p 0.48 better/worse/tied 638/681/1535
+hiter-tpca qq-text t-loss-month          minus id_same_graph_temporal     +0.0005 [-0.0007, +0.0016] p 0.3 better/worse/tied 704/672/1478
+hiter-tpca qq-text t-loss-month          minus lightgcn_same              -0.0001 [-0.0011, +0.0008] p 0.98 better/worse/tied 603/612/1639
+hiter-tpca qq-text t-loss-month          minus recommended_lightgcn       +0.0003 [-0.0007, +0.0014] p 0.44 better/worse/tied 629/602/1623
+hiter-tpca qq-text t-loss-month          minus irt                        +0.0103 [+0.0081, +0.0125] p 2.1e-18 better/worse/tied 1165/823/866
+                                         diverged points: {'K1_lr0.01_l20.0001': 132, 'K1_lr0.01_l21e-05': 132, 'K2_lr0.01_l20.0001': 135, 'K2_lr0.01_l21e-05': 142, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 167}
+hiter-tpca qq-text t-edge-month          minus id_nograph_same_temporal   +0.0006 [-0.0009, +0.0020] p 0.14 better/worse/tied 770/728/1356
+hiter-tpca qq-text t-edge-month          minus id_same_graph_temporal     -0.0003 [-0.0016, +0.0010] p 0.98 better/worse/tied 700/706/1448
+hiter-tpca qq-text t-edge-month          minus lightgcn_same              -0.0002 [-0.0014, +0.0009] p 0.96 better/worse/tied 659/694/1501
+hiter-tpca qq-text t-edge-month          minus recommended_lightgcn       -0.0017 [-0.0034, -0.0001] p 0.12 better/worse/tied 802/859/1193
+hiter-tpca qq-text t-edge-month          minus irt                        +0.0082 [+0.0060, +0.0105] p 1.3e-13 better/worse/tied 1172/881/801
+                                         diverged points: {'K1_lr0.01_l20.0001': 139, 'K1_lr0.01_l21e-05': 139, 'K2_lr0.01_l20.0001': 134, 'K2_lr0.01_l21e-05': 139, 'K3_lr0.01_l20.0001': 80, 'K3_lr0.01_l21e-05': 172}
+hiter-tpca qq-text-jaccard t-none        minus id_nograph_same_temporal   +0.0001 [-0.0012, +0.0013] p 0.72 better/worse/tied 663/670/1521
+hiter-tpca qq-text-jaccard t-none        minus id_same_graph_temporal     +0.0001 [-0.0011, +0.0013] p 0.51 better/worse/tied 693/679/1482
+hiter-tpca qq-text-jaccard t-none        minus lightgcn_same              -0.0014 [-0.0027, -0.0001] p 0.033 better/worse/tied 654/747/1453
+hiter-tpca qq-text-jaccard t-none        minus recommended_lightgcn       -0.0024 [-0.0040, -0.0009] p 0.0093 better/worse/tied 750/856/1248
+hiter-tpca qq-text-jaccard t-none        minus irt                        +0.0075 [+0.0053, +0.0097] p 4.9e-12 better/worse/tied 1147/894/813
+                                         diverged points: {'K1_lr0.01_l20.0001': 142, 'K1_lr0.01_l21e-05': 141, 'K2_lr0.01_l20.0001': 142, 'K2_lr0.01_l21e-05': 148, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 80}
+hiter-tpca qq-text-jaccard t-loss-month  minus id_nograph_same_temporal   -0.0009 [-0.0021, +0.0002] p 0.13 better/worse/tied 645/708/1501
+hiter-tpca qq-text-jaccard t-loss-month  minus id_same_graph_temporal     -0.0010 [-0.0021, +0.0001] p 0.13 better/worse/tied 651/703/1500
+hiter-tpca qq-text-jaccard t-loss-month  minus lightgcn_same              -0.0004 [-0.0014, +0.0005] p 0.54 better/worse/tied 597/640/1617
+hiter-tpca qq-text-jaccard t-loss-month  minus recommended_lightgcn       -0.0001 [-0.0012, +0.0010] p 0.97 better/worse/tied 648/629/1577
+hiter-tpca qq-text-jaccard t-loss-month  minus irt                        +0.0099 [+0.0077, +0.0120] p 1.4e-16 better/worse/tied 1161/837/856
+                                         diverged points: {'K1_lr0.01_l20.0001': 137, 'K1_lr0.01_l21e-05': 137, 'K2_lr0.01_l20.0001': 142, 'K2_lr0.01_l21e-05': 147, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 80}
+hiter-tpca qq-text-jaccard t-edge-month  minus id_nograph_same_temporal   -0.0004 [-0.0017, +0.0009] p 0.87 better/worse/tied 694/719/1441
+hiter-tpca qq-text-jaccard t-edge-month  minus id_same_graph_temporal     -0.0007 [-0.0020, +0.0005] p 0.56 better/worse/tied 660/708/1486
+hiter-tpca qq-text-jaccard t-edge-month  minus lightgcn_same              -0.0009 [-0.0021, +0.0002] p 0.14 better/worse/tied 672/742/1440
+hiter-tpca qq-text-jaccard t-edge-month  minus recommended_lightgcn       -0.0027 [-0.0043, -0.0011] p 0.0065 better/worse/tied 752/870/1232
+hiter-tpca qq-text-jaccard t-edge-month  minus irt                        +0.0073 [+0.0050, +0.0094] p 2.2e-11 better/worse/tied 1135/885/834
+                                         diverged points: {'K1_lr0.01_l20.0001': 145, 'K1_lr0.01_l21e-05': 145, 'K2_lr0.01_l20.0001': 139, 'K2_lr0.01_l21e-05': 142, 'K3_lr0.01_l20.0001': 79, 'K3_lr0.01_l21e-05': 174}
+
+diverged grid points: 198 of 792 (198 at lr 1e-2, 0 at lr 1e-3), by model: {'lightgcn': 0, 'hiter': 90, 'lightgcn-tproj': 0, 'lightgcn-tpca': 0, 'hiter-tproj': 54, 'hiter-tpca': 54}
+lr 1e-3 points that diverged: none
+chosen best epochs >= 2700: [('hiter-tproj qq-text t-loss-month', 2790)]
+chosen points from runs that diverged later (best checkpoint before the divergence): [('hiter qq-text t-loss-month', 'K2_lr0.01_l20.0001', 100, 151)]
+
+COMPARE_200_OK: 270 paired comparisons and the 66 chosen points / validation / refit test accuracies equal diag/hiter_results.json, diag/text_results.json and diag/hiter_text_results.json
+written /users/onitsure/EEDI/logs/t50check_4048534/t200_results.json
+threshold_results exit 0

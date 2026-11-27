@@ -1,0 +1,152 @@
+\documentclass[10pt]{article}
+\usepackage[landscape,margin=1.6cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[position=top,skip=8pt]{caption}
+\pagestyle{empty}
+\begin{document}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Eedi T34, LightGCN. 2{,}854 students with more than 200 answers; 115{,}013 test answers, signed answer edges (correct $+1$, wrong $-1$). Each row is one setting: 12 grid points ($K \in \{1,2,3\}$ layers $\times$ lr $\in \{10^{-3}, 10^{-2}\}$ $\times$ L2 $\in \{10^{-4}, 10^{-5}\}$), 3{,}000 epochs each, validation every 10 epochs; the chosen point and epoch have the highest validation accuracy. Refit: retrained on train $+$ validation answers for best epoch $+\,1$ epochs and tested once. Accuracies are per student (mean over students of the share of their test answers predicted correctly, prediction $=$ logit $\ge 0$) except Pooled (over all test answers). Recency: weight $1/(1+\Delta\text{ months})$ on each training answer's loss (loss) or on the graph edges (edge). One seed (0). Question graph text: the 1\% of question pairs whose texts are most similar (cosine similarity of their SBERT all-MiniLM-L6-v2 embeddings $\ge 0.691$; 4{,}219 pairs), as in the WWW; text $\cap$ jaccard: the pairs in both the text and the jaccard graph (1{,}584 pairs).}
+\begin{tabular}{llcccrcc rccc}
+\toprule
+ & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-12}
+Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC \\
+\midrule
+none & none & 3 & $10^{-3}$ & $10^{-4}$ & 1840 & 0.7052 & 0.6925 & 1841 & 0.6981 & 0.6977 & 0.7508 \\
+none & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1440 & 0.7075 & 0.6953 & 1441 & 0.7010 & 0.7009 & 0.7541 \\
+none & edge (month) & 2 & $10^{-3}$ & $10^{-4}$ & 1130 & 0.7050 & 0.6943 & 1131 & 0.6990 & 0.6983 & 0.7507 \\
+\addlinespace
+leaf & none & 3 & $10^{-3}$ & $10^{-4}$ & 1680 & 0.7053 & 0.6941 & 1681 & 0.6998 & 0.6993 & 0.7512 \\
+leaf & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1400 & 0.7078 & 0.6955 & 1401 & 0.7011 & 0.7011 & 0.7546 \\
+leaf & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1880 & 0.7056 & 0.6936 & 1881 & 0.6994 & 0.6991 & 0.7518 \\
+\addlinespace
+jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1820 & 0.7054 & 0.6931 & 1821 & 0.6988 & 0.6986 & 0.7511 \\
+jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1400 & \textbf{0.7080} & 0.6954 & 1401 & 0.7010 & 0.7011 & 0.7542 \\
+jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1860 & 0.7057 & 0.6938 & 1861 & 0.6986 & 0.6985 & 0.7517 \\
+\addlinespace
+text & none & 3 & $10^{-3}$ & $10^{-4}$ & 1670 & 0.7052 & 0.6942 & 1671 & 0.6992 & 0.6986 & 0.7512 \\
+text & loss (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1430 & 0.7078 & 0.6955 & 1431 & 0.7010 & 0.7010 & 0.7543 \\
+text & edge (month) & 2 & $10^{-3}$ & $10^{-4}$ & 1210 & 0.7055 & 0.6945 & 1211 & 0.6990 & 0.6986 & 0.7515 \\
+\addlinespace
+text $\cap$ jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1740 & 0.7051 & 0.6936 & 1741 & 0.6989 & 0.6984 & 0.7511 \\
+text $\cap$ jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1340 & 0.7074 & 0.6956 & 1341 & 0.7007 & 0.7008 & 0.7540 \\
+text $\cap$ jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1860 & 0.7051 & 0.6933 & 1861 & 0.6989 & 0.6988 & 0.7519 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Eedi T34, HiTER (LightGCN propagation in Lorentz (LKGR) hyperbolic geometry with a trainable
+curvature; encoder identical to the WSDM, trained with the same Eedi protocol as Table~1). 2{,}854 students with more than 200 answers; 115{,}013 test answers, signed answer edges (correct $+1$, wrong $-1$). Each row is one setting: 12 grid points ($K \in \{1,2,3\}$ layers $\times$ lr $\in \{10^{-3}, 10^{-2}\}$ $\times$ L2 $\in \{10^{-4}, 10^{-5}\}$), 3{,}000 epochs each, validation every 10 epochs; the chosen point and epoch have the highest validation accuracy. Refit: retrained on train $+$ validation answers for best epoch $+\,1$ epochs and tested once. Accuracies are per student (mean over students of the share of their test answers predicted correctly, prediction $=$ logit $\ge 0$) except Pooled (over all test answers). Recency: weight $1/(1+\Delta\text{ months})$ on each training answer's loss (loss) or on the graph edges (edge). One seed (0). $c$: learned curvature of
+the refit model. $\Delta$ LightGCN: refit test accuracy minus
+LightGCN with the same setting (Table~1), Wilcoxon signed-rank $p$ over the 2{,}854 students in parentheses. Question graphs text and text $\cap$ jaccard as in Table~1. The chosen point of text, loss (month) is the epoch-100 checkpoint of an lr $10^{-2}$ run that diverged (non-finite loss) at epoch 151; its refit (101 epochs) did not diverge. Bold: the highest validation accuracy, 0.707374 (text, loss (month)); leaf, loss (month): 0.707362.}
+\begin{tabular}{llcccrcc rccc c}
+\toprule
+ & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} &  \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-12}
+Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC & $\Delta$ LightGCN \\
+\midrule
+none & none & 3 & $10^{-3}$ & $10^{-4}$ & 1840 & 0.7046 & 0.6938 & 1841 & 0.6985 & 0.6981 & 0.7512 & $+$0.0004 \\
+none & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1860 & 0.7072 & 0.6953 & 1861 & 0.7018 & 0.7017 & 0.7544 & $+$0.0009 \\
+none & edge (month) & 2 & $10^{-3}$ & $10^{-4}$ & 1350 & 0.7049 & 0.6947 & 1351 & 0.6987 & 0.6982 & 0.7519 & $-$0.0002 \\
+\addlinespace
+leaf & none & 3 & $10^{-3}$ & $10^{-4}$ & 1870 & 0.7050 & 0.6941 & 1871 & 0.6994 & 0.6989 & 0.7517 & $-$0.0004 \\
+leaf & loss (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1690 & 0.7074 & 0.6951 & 1691 & 0.7021 & 0.7020 & 0.7546 & $+$0.0009 \\
+leaf & edge (month) & 2 & $10^{-3}$ & $10^{-4}$ & 1180 & 0.7054 & 0.6952 & 1181 & 0.7000 & 0.6994 & 0.7516 & $+$0.0006 \\
+\addlinespace
+jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1860 & 0.7053 & 0.6942 & 1861 & 0.6993 & 0.6989 & 0.7516 & $+$0.0005 \\
+jaccard & loss (month) & 1 & $10^{-3}$ & $10^{-5}$ & 530 & 0.7073 & 0.6968 & 531 & 0.7006 & 0.7007 & 0.7541 & $-$0.0003 \\
+jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2140 & 0.7055 & 0.6935 & 2141 & 0.6992 & 0.6990 & 0.7523 & $+$0.0006 \\
+\addlinespace
+text & none & 2 & $10^{-3}$ & $10^{-5}$ & 1170 & 0.7048 & 0.6940 & 1171 & 0.6986 & 0.6979 & 0.7508 & $-$0.0005 \\
+text & loss (month) & 2 & $10^{-2}$ & $10^{-4}$ & 100 & \textbf{0.7074} & 0.6958 & 101 & 0.7009 & 0.7007 & 0.7532 & $-$0.0002 \\
+text & edge (month) & 2 & $10^{-3}$ & $10^{-4}$ & 1410 & 0.7050 & 0.6951 & 1411 & 0.6996 & 0.6992 & 0.7525 & $+$0.0006 \\
+\addlinespace
+text $\cap$ jaccard & none & 3 & $10^{-3}$ & $10^{-5}$ & 1880 & 0.7047 & 0.6938 & 1881 & 0.6984 & 0.6981 & 0.7516 & $-$0.0005 \\
+text $\cap$ jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1850 & 0.7071 & 0.6950 & 1851 & 0.7019 & 0.7019 & 0.7547 & $+$0.0011 \\
+text $\cap$ jaccard & edge (month) & 2 & $10^{-3}$ & $10^{-4}$ & 1360 & 0.7051 & 0.6946 & 1361 & 0.6991 & 0.6986 & 0.7523 & $+$0.0002 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Eedi T34, LightGCN with the question text as the starting question embeddings; protocol, student embeddings and question graphs as in Table~1. Each question's text is embedded with SBERT (all-MiniLM-L6-v2, 384 dimensions). Projection: the layer-0 embedding of question $q$ is $W x_q$, with $x_q$ its fixed text embedding and $W$ a learned $64 \times 384$ matrix shared by all questions (no per-question parameters). PCA: the layer-0 question embeddings start at the first 64 principal components of the text embeddings, scaled to a root mean square of 0.1 like LightGCN's random start, and are then trained freely like LightGCN's question embeddings. $\Delta$ LightGCN: refit test accuracy minus LightGCN (randomly initialised question embeddings) with the same question graph and recency (Table~1). The highest validation accuracy of this table (bold, 0.708002) equals the highest of Table~1 (0.708001) to four decimals.}
+\begin{tabular}{lllcccrcc rccc c}
+\toprule
+ & & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} & \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-13}
+Question init & Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC & $\Delta$ LightGCN \\
+\midrule
+projection & none & none & 3 & $10^{-3}$ & $10^{-4}$ & 1790 & 0.7015 & 0.6897 & 1791 & 0.6946 & 0.6934 & 0.7437 & $-$0.0035 \\
+projection & none & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1730 & 0.7036 & 0.6917 & 1731 & 0.6973 & 0.6967 & 0.7469 & $-$0.0037 \\
+projection & none & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1620 & 0.7022 & 0.6922 & 1621 & 0.6962 & 0.6951 & 0.7453 & $-$0.0028 \\
+\addlinespace
+projection & text & none & 3 & $10^{-3}$ & $10^{-4}$ & 1690 & 0.7012 & 0.6899 & 1691 & 0.6949 & 0.6936 & 0.7434 & $-$0.0042 \\
+projection & text & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1680 & 0.7037 & 0.6914 & 1681 & 0.6976 & 0.6969 & 0.7467 & $-$0.0035 \\
+projection & text & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1850 & 0.7017 & 0.6910 & 1851 & 0.6957 & 0.6947 & 0.7449 & $-$0.0032 \\
+\addlinespace
+projection & text $\cap$ jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1740 & 0.7013 & 0.6899 & 1741 & 0.6947 & 0.6935 & 0.7436 & $-$0.0042 \\
+projection & text $\cap$ jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1570 & 0.7037 & 0.6921 & 1571 & 0.6976 & 0.6971 & 0.7471 & $-$0.0031 \\
+projection & text $\cap$ jaccard & edge (month) & 3 & $10^{-2}$ & $10^{-4}$ & 230 & 0.7019 & 0.6919 & 231 & 0.6956 & 0.6946 & 0.7449 & $-$0.0033 \\
+\midrule
+PCA & none & none & 3 & $10^{-3}$ & $10^{-4}$ & 1690 & 0.7048 & 0.6948 & 1691 & 0.6989 & 0.6983 & 0.7517 & $+$0.0009 \\
+PCA & none & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1560 & 0.7077 & 0.6955 & 1561 & 0.7012 & 0.7009 & 0.7548 & $+$0.0002 \\
+PCA & none & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1790 & 0.7055 & 0.6956 & 1791 & 0.6989 & 0.6986 & 0.7523 & 0.0000 \\
+\addlinespace
+PCA & text & none & 3 & $10^{-2}$ & $10^{-4}$ & 170 & 0.7050 & 0.6953 & 171 & 0.7000 & 0.6996 & 0.7518 & $+$0.0008 \\
+PCA & text & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1560 & \textbf{0.7080} & 0.6953 & 1561 & 0.7015 & 0.7014 & 0.7551 & $+$0.0004 \\
+PCA & text & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1720 & 0.7055 & 0.6955 & 1721 & 0.6995 & 0.6991 & 0.7526 & $+$0.0005 \\
+\addlinespace
+PCA & text $\cap$ jaccard & none & 3 & $10^{-2}$ & $10^{-4}$ & 170 & 0.7048 & 0.6949 & 171 & 0.6999 & 0.6995 & 0.7517 & $+$0.0010 \\
+PCA & text $\cap$ jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1560 & 0.7076 & 0.6951 & 1561 & 0.7013 & 0.7013 & 0.7549 & $+$0.0006 \\
+PCA & text $\cap$ jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1680 & 0.7053 & 0.6950 & 1681 & 0.6993 & 0.6989 & 0.7522 & $+$0.0004 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Eedi T34, HiTER with the question text as the starting question embeddings; protocol, student embeddings and question graphs as in Table~2, question texts embedded as in Table~3. Projection: the layer-0 (tangent) vector of question $q$ is $W x_q$, with $x_q$ its fixed text embedding and $W$ a learned $64 \times 384$ matrix shared by all questions (no per-question parameters; the way the WSDM model takes question features). PCA: the layer-0 question vectors start at the first 64 principal components of the text embeddings, scaled to a root mean square of 0.0638 like HiTER's random start, and are then trained freely like HiTER's question embeddings. $\Delta$ HiTER: refit test accuracy minus HiTER (randomly initialised question embeddings) with the same question graph and recency (Table~2).}
+\begin{tabular}{lllcccrcc rccc c}
+\toprule
+ & & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} & \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-13}
+Question init & Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC & $\Delta$ HiTER \\
+\midrule
+projection & none & none & 3 & $10^{-3}$ & $10^{-4}$ & 2150 & 0.7013 & 0.6899 & 2151 & 0.6956 & 0.6945 & 0.7442 & $-$0.0029 \\
+projection & none & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2490 & 0.7043 & 0.6928 & 2491 & 0.6990 & 0.6985 & 0.7484 & $-$0.0029 \\
+projection & none & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2100 & 0.7021 & 0.6924 & 2101 & 0.6965 & 0.6956 & 0.7457 & $-$0.0022 \\
+\addlinespace
+projection & text & none & 3 & $10^{-3}$ & $10^{-4}$ & 2120 & 0.7012 & 0.6904 & 2121 & 0.6955 & 0.6944 & 0.7439 & $-$0.0031 \\
+projection & text & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2790 & 0.7041 & 0.6931 & 2791 & 0.6984 & 0.6978 & 0.7477 & $-$0.0024 \\
+projection & text & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2190 & 0.7022 & 0.6929 & 2191 & 0.6964 & 0.6955 & 0.7455 & $-$0.0032 \\
+\addlinespace
+projection & text $\cap$ jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 2400 & 0.7012 & 0.6893 & 2401 & 0.6937 & 0.6931 & 0.7437 & $-$0.0047 \\
+projection & text $\cap$ jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2360 & 0.7043 & 0.6932 & 2361 & 0.6991 & 0.6985 & 0.7483 & $-$0.0028 \\
+projection & text $\cap$ jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2110 & 0.7023 & 0.6926 & 2111 & 0.6964 & 0.6956 & 0.7455 & $-$0.0026 \\
+\midrule
+PCA & none & none & 2 & $10^{-3}$ & $10^{-4}$ & 1360 & 0.7052 & 0.6937 & 1361 & 0.6984 & 0.6979 & 0.7517 & $-$0.0001 \\
+PCA & none & loss (month) & 1 & $10^{-3}$ & $10^{-4}$ & 660 & 0.7075 & 0.6948 & 661 & 0.7008 & 0.7007 & 0.7545 & $-$0.0010 \\
+PCA & none & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2160 & 0.7057 & 0.6937 & 2161 & 0.6982 & 0.6981 & 0.7521 & $-$0.0006 \\
+\addlinespace
+PCA & text & none & 2 & $10^{-3}$ & $10^{-4}$ & 1370 & 0.7057 & 0.6943 & 1371 & 0.6989 & 0.6985 & 0.7521 & $+$0.0003 \\
+PCA & text & loss (month) & 1 & $10^{-3}$ & $10^{-4}$ & 660 & \textbf{0.7078} & 0.6961 & 661 & 0.7013 & 0.7014 & 0.7550 & $+$0.0005 \\
+PCA & text & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2100 & 0.7059 & 0.6944 & 2101 & 0.6993 & 0.6989 & 0.7525 & $-$0.0003 \\
+\addlinespace
+PCA & text $\cap$ jaccard & none & 2 & $10^{-3}$ & $10^{-4}$ & 1380 & 0.7052 & 0.6939 & 1381 & 0.6985 & 0.6981 & 0.7520 & $+$0.0001 \\
+PCA & text $\cap$ jaccard & loss (month) & 1 & $10^{-3}$ & $10^{-5}$ & 660 & 0.7076 & 0.6956 & 661 & 0.7009 & 0.7009 & 0.7547 & $-$0.0010 \\
+PCA & text $\cap$ jaccard & edge (month) & 2 & $10^{-3}$ & $10^{-5}$ & 1340 & 0.7055 & 0.6952 & 1341 & 0.6983 & 0.6980 & 0.7522 & $-$0.0007 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

@@ -24,6 +24,8 @@ export TASKS=${TASKS:-$E/jobs/tasks_all.txt}
 export CLAIM=${CLAIM:-$E/logs/claims}
 export EXTRA=${EXTRA:-}
 export CHECK_EPOCHS=${CHECK_EPOCHS:-3000}
+export MIN_ANSWERS=${MIN_ANSWERS:-200}            # student threshold of prepare / baselines (the task lines carry their own --min-answers;
+                                                  # run_eedi.py refuses a variant whose threshold differs from the root's data.json)
 export STOP_CLAIMING_AFTER=${STOP_CLAIMING_AFTER:-0}
 export JOB_START=$(date +%s)
 export L=$E/logs/run_${SLURM_JOB_ID}_r${SLURM_RESTART_COUNT:-0}
@@ -33,7 +35,7 @@ cd "$E"
 source "$E/jobs/claims.sh"
 echo "== $(date) job $SLURM_JOB_ID restart ${SLURM_RESTART_COUNT:-0} partition $SLURM_JOB_PARTITION nodes $SLURM_JOB_NODELIST ($SLURM_NNODES)" \
      "PER_GPU=$PER_GPU THREADS=$THREADS OUT=$OUT TASKS=$TASKS ($(wc -l < "$TASKS")) CLAIM=$CLAIM EXTRA='$EXTRA'" \
-     "CHECK_EPOCHS=$CHECK_EPOCHS STOP_CLAIMING_AFTER=$STOP_CLAIMING_AFTER logs $L"
+     "CHECK_EPOCHS=$CHECK_EPOCHS STOP_CLAIMING_AFTER=$STOP_CLAIMING_AFTER MIN_ANSWERS=$MIN_ANSWERS logs $L"
 nvidia-smi --query-gpu=timestamp,index,memory.used,utilization.gpu --format=csv,noheader -l 60 > "$L/nvsmi_batchnode.log" 2>&1 &
 MON=$!
 
@@ -41,7 +43,7 @@ MON=$!
 until [ -e "$CLAIM/_prepare/done" ]; do
   [ -e "$CLAIM/_prepare/failed" ] && { echo "PREPARE FAILED (see the owner's prepare.log)"; kill $MON; exit 1; }
   if try_claim _prepare prepare; then
-    $PY run_eedi.py prepare --out-root "$OUT" > "$L/prepare.log" 2>&1 && touch "$CLAIM/_prepare/done" \
+    $PY run_eedi.py prepare --min-answers "$MIN_ANSWERS" --out-root "$OUT" > "$L/prepare.log" 2>&1 && touch "$CLAIM/_prepare/done" \
       || { touch "$CLAIM/_prepare/failed"; echo "PREPARE FAILED"; cat "$L/prepare.log"; kill $MON; exit 1; }
   else
     sleep 15
@@ -50,7 +52,7 @@ done
 BPIDS=""
 for S in S1 S2; do
   if try_claim "_baselines_$S" "baselines $S"; then
-    ( taskset -c 280-287 $PY run_eedi.py baselines --setting $S --out-root "$OUT" > "$L/baselines_$S.log" 2>&1 \
+    ( taskset -c 280-287 $PY run_eedi.py baselines --setting $S --min-answers "$MIN_ANSWERS" --out-root "$OUT" > "$L/baselines_$S.log" 2>&1 \
         && touch "$CLAIM/_baselines_$S/done" || echo "BASELINES_FAIL $S" >> "$L/failures.log" ) &
     BPIDS="$BPIDS $!"
   fi

@@ -1,0 +1,176 @@
+{
+ "setting": "S1",
+ "model": "hiter-tproj",
+ "design": "signed",
+ "qq": "none",
+ "temporal": "loss-month",
+ "temporal_mode": "loss",
+ "unit": "month",
+ "hidden": 64,
+ "eval_every": 10,
+ "holdout": 0.5,
+ "seed": 0,
+ "device": "cuda",
+ "threads": 8,
+ "text_features": {
+  "text_path": "/users/onitsure/EEDI/data/Eddi_text_extracted_questions.csv",
+  "text_md5": "694e33254e88f8c220d9391d192944a0",
+  "text_column": "complete_question",
+  "sbert_model": "all-MiniLM-L6-v2",
+  "emb_md5": "a1ab47510fc3da49e527af839ff2baea"
+ },
+ "stage": "trainonly",
+ "layers": 2,
+ "lr": 0.01,
+ "l2": 1e-05,
+ "epochs": 3000,
+ "best_epoch": 110,
+ "val": {
+  "acc_student": 0.6871309442651437,
+  "acc_pooled": 0.6914416852497348,
+  "auc": 0.7489415413622029,
+  "n_pairs": 138567,
+  "n_students": 4886
+ },
+ "test": {
+  "acc_student": 0.6762536164066265,
+  "acc_pooled": 0.6807694802620673,
+  "auc": 0.7303724348462091,
+  "n_pairs": 138743,
+  "n_students": 4886
+ },
+ "curve": [
+  {
+   "epoch": 0,
+   "loss": 0.3313090650363136,
+   "val_acc_student": 0.6241979158107235,
+   "val_acc_pooled": 0.6289304091161676,
+   "val_auc": 0.6782192851278322
+  },
+  {
+   "epoch": 10,
+   "loss": 0.3006220260330011,
+   "val_acc_student": 0.6275056535568163,
+   "val_acc_pooled": 0.6299407506837847,
+   "val_auc": 0.6860442983058891
+  },
+  {
+   "epoch": 20,
+   "loss": 0.29368824651607295,
+   "val_acc_student": 0.6280340248736106,
+   "val_acc_pooled": 0.6298036328996082,
+   "val_auc": 0.6925043202994332
+  },
+  {
+   "epoch": 30,
+   "loss": 0.2909299032190094,
+   "val_acc_student": 0.6261805559888599,
+   "val_acc_pooled": 0.6280788355091761,
+   "val_auc": 0.6947946756508553
+  },
+  {
+   "epoch": 40,
+   "loss": 0.28892644549134283,
+   "val_acc_student": 0.6290811625998417,
+   "val_acc_pooled": 0.6320480345248147,
+   "val_auc": 0.6994202975778132
+  },
+  {
+   "epoch": 50,
+   "loss": 0.2867911157024586,
+   "val_acc_student": 0.632960237318569,
+   "val_acc_pooled": 0.6365296210497449,
+   "val_auc": 0.7027458853625912
+  },
+  {
+   "epoch": 60,
+   "loss": 0.28386213910026753,
+   "val_acc_student": 0.6446344186611022,
+   "val_acc_pooled": 0.6495558105465227,
+   "val_auc": 0.7108491869703076
+  },
+  {
+   "epoch": 70,
+   "loss": 0.28082772127762373,
+   "val_acc_student": 0.6545415313807869,
+   "val_acc_pooled": 0.6598829447126661,
+   "val_auc": 0.7186152741007673
+  },
+  {
+   "epoch": 80,
+   "loss": 0.2769248413909651,
+   "val_acc_student": 0.6639942491670071,
+   "val_acc_pooled": 0.6687306501547987,
+   "val_auc": 0.7262743678431001
+  },
+  {
+   "epoch": 90,
+   "loss": 0.27295605364128867,
+   "val_acc_student": 0.6716263567673229,
+   "val_acc_pooled": 0.6769288503034633,
+   "val_auc": 0.7338785597425095
+  },
+  {
+   "epoch": 100,
+   "loss": 0.26885326260621634,
+   "val_acc_student": 0.6803293867599051,
+   "val_acc_pooled": 0.6845857960409044,
+   "val_auc": 0.7411963706381143
+  },
+  {
+   "epoch": 110,
+   "loss": 0.2644010496073411,
+   "val_acc_student": 0.6871309442651437,
+   "val_acc_pooled": 0.6914416852497348,
+   "val_auc": 0.7489415413622029
+  }
+ ],
+ "epochs_run": 112,
+ "diverged_at_epoch": 112,
+ "elapsed_s": 20.374990224838257,
+ "curvature_c": 0.010227135465436465,
+ "data_path": "/users/onitsure/EEDI/data/Eedi_model_df_T34.ft",
+ "data_md5": "1170c61cf16ce98af6f519ed72cb7bd9",
+ "min_answers": 50,
+ "split_fingerprint": "e95efa9dc9e2609c4b84405ab9502fb9d501aa00",
+ "n_users": 4886,
+ "n_questions": 948,
+ "n_evaluated": 4886,
+ "qq_info": {},
+ "torch": "2.13.0+cu130",
+ "python": "3.13.5",
+ "host": "nid007540",
+ "slurm_job": "4049424",
+ "written": "2026-11-27T01:07:51",
+ "argv": [
+  "run_eedi.py",
+  "variant",
+  "--setting",
+  "S1",
+  "--min-answers",
+  "50",
+  "--model",
+  "hiter-tproj",
+  "--design",
+  "signed",
+  "--qq",
+  "none",
+  "--temporal",
+  "loss-month",
+  "--layers",
+  "2",
+  "--lrs",
+  "0.01",
+  "--l2s",
+  "1e-05",
+  "--no-refit",
+  "--device",
+  "cuda",
+  "--threads",
+  "8",
+  "--out-root",
+  "outputs_t50"
+ ],
+ "test_pairs_hash": "4b86f4d254bedec8488b2c91cd64e2228b3f5a09",
+ "ok": true
+}

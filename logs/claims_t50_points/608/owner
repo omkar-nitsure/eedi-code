@@ -1,0 +1,1 @@
+4049416.0 2026-11-27T01:05:49 nid007095 gpu0 w1 --setting S1 --min-answers 50 --model hiter --design signed --qq jaccard --temporal none --layers 3 --lrs 0.01 --l2s 1e-05 --no-refit

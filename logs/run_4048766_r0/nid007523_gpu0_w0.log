@@ -1,0 +1,17 @@
+[S1 hiter-tpca signed qq-text-jaccard t-edge-month] K3_lr0.001_l21e-05: best_epoch 1610 val 0.7017 test 0.6892 auc 0.7460 (734s)
+[S1 hiter signed qq-text t-none] K1_lr0.001_l20.0001: best_epoch 660 val 0.7002 test 0.6865 auc 0.7441 (315s)
+[S1 hiter-tpca signed qq-text t-none] K1_lr0.001_l21e-05: best_epoch 770 val 0.7013 test 0.6874 auc 0.7445 (299s)
+[S1 lightgcn-tproj signed qq-text-jaccard t-none] K3_lr0.01_l21e-05: best_epoch 200 val 0.6950 test 0.6830 auc 0.7370 (151s)
+!! non-finite loss at epoch 140: training stopped
+[S1 hiter signed qq-leaf t-edge-month] K1_lr0.01_l20.0001: best_epoch 100 val 0.7011 test 0.6862 auc 0.7425 (14s)
+!! non-finite loss at epoch 138: training stopped
+[S1 hiter signed qq-leaf t-edge-month] K1_lr0.01_l21e-05: best_epoch 100 val 0.7007 test 0.6861 auc 0.7422 (14s)
+!! non-finite loss at epoch 159: training stopped
+[S1 hiter signed qq-leaf t-edge-month] K2_lr0.01_l20.0001: best_epoch 130 val 0.7016 test 0.6875 auc 0.7445 (29s)
+!! non-finite loss at epoch 163: training stopped
+[S1 hiter signed qq-leaf t-edge-month] K2_lr0.01_l21e-05: best_epoch 130 val 0.7017 test 0.6878 auc 0.7443 (30s)
+!! non-finite loss at epoch 182: training stopped
+[S1 hiter signed qq-leaf t-edge-month] K3_lr0.01_l20.0001: best_epoch 180 val 0.7010 test 0.6870 auc 0.7441 (48s)
+!! non-finite loss at epoch 187: training stopped
+[S1 hiter signed qq-leaf t-edge-month] K3_lr0.01_l21e-05: best_epoch 180 val 0.7011 test 0.6866 auc 0.7438 (49s)
+[S1 hiter signed qq-leaf t-edge-month] REFIT K3_lr0.001_l20.0001 x 2091 epochs: test 0.6943 auc 0.7516 (429s)

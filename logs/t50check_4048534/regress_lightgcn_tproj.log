@@ -1,0 +1,1 @@
+[S1 lightgcn-tproj signed qq-text-jaccard t-loss-month] K1_lr0.001_l21e-05: best_epoch 830 val 0.6981 test 0.6832 auc 0.7312 (183s)

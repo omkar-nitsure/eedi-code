@@ -1,0 +1,14 @@
+--- test_train at threshold 50, S1
+ok loss formula (BCE, temporal loss weights, ego L2) and hold-out fraction
+ok temporal weights and signs per stage
+ok determinism and label independence (trainonly)
+ok determinism and label independence (refit)
+ok refit uses the last of `epochs` epochs
+--- test_train at threshold 50, S2
+ok loss formula (BCE, temporal loss weights, ego L2) and hold-out fraction
+ok temporal weights and signs per stage
+ok determinism and label independence (trainonly)
+ok determinism and label independence (refit)
+ok refit uses the last of `epochs` epochs
+ok tests/test_train.py at threshold 50 (S1, S2)
+ALL THRESHOLD-50 TESTS PASSED (reuse_train)

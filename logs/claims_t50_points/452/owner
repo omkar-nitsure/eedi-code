@@ -1,0 +1,1 @@
+4049500.0 2026-11-27T00:55:42 nid007649 gpu3 w1 --setting S1 --min-answers 50 --model lightgcn-tpca --design signed --qq text-jaccard --temporal none --layers 2 --lrs 0.001 --l2s 1e-05 --no-refit

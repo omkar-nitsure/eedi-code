@@ -1,0 +1,1 @@
+4048766.0 2026-11-27T00:09:31 nid007523 gpu0 w0 --setting S1 --min-answers 50 --model lightgcn-tproj --design signed --qq text-jaccard --temporal none --layers 3 --lrs 0.01 --l2s 1e-05 --no-refit

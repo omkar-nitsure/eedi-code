@@ -1,0 +1,1 @@
+4049418.0 2026-11-27T01:07:21 nid007119 gpu3 w0 --setting S1 --min-answers 50 --model hiter-tproj --design signed --qq text-jaccard --temporal edge-month --layers 2 --lrs 0.01 --l2s 1e-05 --no-refit

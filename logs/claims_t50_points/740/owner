@@ -1,0 +1,1 @@
+4049111.0 2026-11-27T01:07:36 nid007445 gpu1 w1 --setting S1 --min-answers 50 --model hiter --design signed --qq jaccard --temporal none --layers 1 --lrs 0.01 --l2s 1e-05 --no-refit

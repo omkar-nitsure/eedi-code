@@ -1,0 +1,3 @@
+[S1 hiter-tproj signed qq-text t-loss-month] K3_lr0.001_l20.0001: best_epoch 130 val 0.6276 test 0.6164 auc 0.6857 (118s)
+[W1126 22:22:32.165239837 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 652214272 bytes (free: 145948672, total: 102005473280).
+[S1 hiter-tproj signed qq-text t-loss-month] REFIT K3_lr0.001_l20.0001 x 131 epochs: test 0.6202 auc 0.6885 (54s)

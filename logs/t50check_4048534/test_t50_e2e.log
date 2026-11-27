@@ -1,0 +1,3 @@
+ok run_eedi end to end at threshold 50: prepare, baselines S1 / S2 (S1 IRT refit test 0.6872), 8 variants (grid point + refit), records carry the threshold; check_records: CHECK_OK
+ok guards: variant / baselines refuse a root prepared with another threshold (50 vs 200, both ways, nothing written); check_records reports a record with another threshold
+ALL THRESHOLD-50 TESTS PASSED (e2e)

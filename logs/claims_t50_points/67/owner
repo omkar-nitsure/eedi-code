@@ -1,0 +1,1 @@
+4048766.0 2026-11-26T23:45:46 nid007523 gpu2 w1 --setting S1 --min-answers 50 --model hiter --design signed --qq none --temporal none --layers 2 --lrs 0.001 --l2s 0.0001 --no-refit

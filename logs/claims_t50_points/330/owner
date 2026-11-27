@@ -1,0 +1,1 @@
+4048732.0 2026-11-27T00:18:53 nid007658 gpu1 w0 --setting S1 --min-answers 50 --model lightgcn-tpca --design signed --qq text-jaccard --temporal edge-month --layers 3 --lrs 0.01 --l2s 1e-05 --no-refit

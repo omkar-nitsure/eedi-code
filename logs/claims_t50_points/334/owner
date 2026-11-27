@@ -1,0 +1,1 @@
+4048732.0 2026-11-27T00:19:56 nid007658 gpu3 w0 --setting S1 --min-answers 50 --model lightgcn --design signed --qq none --temporal none --layers 2 --lrs 0.01 --l2s 1e-05 --no-refit

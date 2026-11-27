@@ -1,0 +1,1 @@
+4049500.0 2026-11-27T01:07:43 nid007650 gpu2 w0 --setting S1 --min-answers 50 --model hiter --design signed --qq text --temporal edge-month --layers 1 --lrs 0.01 --l2s 0.0001 --no-refit

@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  44%|████▎     | 45/103 [00:00<00:00, 445.76it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 658.32it/s]
+ok text file + embeddings: 948 questions, fresh encoding max diff 0.0e+00; cosine same-leaf 0.474 vs random 0.282 (ids scrambled 0.282)
+ok text graph: 4219 pairs (1.0002%), threshold 0.6910 = brute force; WWW edge function at it: 0 differing pairs; WWW sampled estimate 0.6908; 47 questions without a text edge
+ok text-jaccard: 1584 pairs = text (4219) AND jaccard (11317), both recomputed independently
+ok every rule (both settings): unique pairs src < dst; jaccard and leaf unchanged (= the existing records' qq_info)
+ok models: tproj = LightGCN on [students; X W^T] (and on one-hot X), gradients, X fixed; tpca = LightGCN with PCA rows; same student rows as LightGCN; guards; state_dict
+ok PCA init: = scikit-learn PCA (sign rule, one scale), RMS 0.1, uncorrelated, decreasing variance; 64 components explain 83.5% of the text variance
+  ok lightgcn-tproj qq-text t-loss: loss formula, determinism, label independence, recorded = saved metrics
+  ok lightgcn-tpca qq-text-jaccard t-edge: loss formula, determinism, label independence, recorded = saved metrics
+  ok lightgcn-tproj qq-none t-none: loss formula, determinism, label independence, recorded = saved metrics
+  ok lightgcn qq-text t-loss: loss formula, determinism, label independence, recorded = saved metrics
+ok training on the real data
+ok run_eedi end to end (4 variants, grid point + refit), check_records: CHECK_OK
+ALL TEXT TESTS PASSED

@@ -1,0 +1,1 @@
+4049111.0 2026-11-27T01:08:04 nid007445 gpu1 w1 --setting S1 --min-answers 50 --model hiter-tproj --design signed --qq text --temporal none --layers 1 --lrs 0.01 --l2s 0.0001 --no-refit

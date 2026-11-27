@@ -30,3 +30,19 @@ outputs_smoke_hiter_text2/
 outputs_smoke_hiter_text_pack/
 outputs_smoke_hiter_text_lr2/
 outputs_regress_hiter_text/
+# Threshold-50 run (outputs_t50/: students with > 50 answers, run_eedi.py --min-answers 50): same rules as outputs/, and the scratch
+# test folders of jobs/t50_check.sbatch
+outputs_t50/*/pairs_*.npz
+outputs_t50/**/trainonly/*.npz
+outputs_smoke_t50/
+outputs_smoke_t50b/
+outputs_smoke_t50_pack/
+outputs_smoke_t50_lr2/
+outputs_regress_t50/
+# Machine-specific links (absolute paths) of the threshold-50 run: jobs/t50_check.sbatch's views of the threshold-200 records and the
+# refit step's links to the grid-point step's prepare / baseline claims; and jobs/t50_after.sh's scratch build folder
+logs/t50check_*/view200/
+logs/claims_t50_refit/_prepare
+logs/claims_t50_refit/_baselines_S1
+logs/claims_t50_refit/_baselines_S2
+logs/t50_tables_build/

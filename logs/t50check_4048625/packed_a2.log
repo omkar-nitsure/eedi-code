@@ -1,0 +1,3 @@
+[S1 hiter signed qq-leaf t-none] K3_lr0.001_l20.0001: best_epoch 299 val 0.6641 test 0.6544 auc 0.7214 (119s)
+[W1126 22:22:32.165253309 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 662700032 bytes (free: 145948672, total: 102005473280).
+[S1 hiter signed qq-leaf t-none] REFIT K3_lr0.001_l20.0001 x 300 epochs: test 0.6616 auc 0.7258 (101s)

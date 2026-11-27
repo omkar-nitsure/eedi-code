@@ -3,7 +3,8 @@
 Data: Eedi_model_df_T34.ft, one row per answer: UserId, QuestionId, IsCorrect (0/1), DateAnswered (minute resolution), SubjectId (the
 question's curriculum path, e.g. "[3, 49, 62, 70]", root -> finest). The file's own train_test / SplitDate / A_scr2 columns are ignored.
 
-Students. Evaluated students: more than MIN_ANSWERS (200) answers. Setting "S1": only their answers. Setting "S2": also every other
+Students. Evaluated students: more than MIN_ANSWERS (200) answers (build(min_answers=...), run_eedi.py --min-answers: another
+threshold, e.g. 50; every student of the file has at least 50). Setting "S1": only their answers. Setting "S2": also every other
 student's answers, all of them training data, never evaluated, temporal weight 1.
 
 Split (evaluated students): each student's answers are grouped by timestamp (answers given in the same minute form one group, never cut;
@@ -251,7 +252,7 @@ def build(setting, qq_rule="none", path=DATA_PATH, min_answers=MIN_ANSWERS, df=N
     qq_src, qq_dst, qq_info = build_qq(paths, qq_rule, question_ids)
 
     split_fp = hashlib.sha1(np.stack([d["AnswerId"].to_numpy(np.int64), part.astype(np.int64)], 1).tobytes()).hexdigest()
-    return dict(setting=setting, qq_rule=qq_rule, n_users=len(user_ids), n_questions=len(question_ids), user_ids=user_ids,
+    return dict(setting=setting, qq_rule=qq_rule, min_answers=int(min_answers), n_users=len(user_ids), n_questions=len(question_ids), user_ids=user_ids,
                 question_ids=question_ids, u=u, q=q, y=d["IsCorrect"].to_numpy(np.int64), t=t, part=part, answer_id=d["AnswerId"].to_numpy(),
                 is_eval_user=np.isin(user_ids, evaluated), n_evaluated=int(len(evaluated)), t_val_ref=t_val_ref, t_test_ref=t_test_ref,
                 qq_src=qq_src, qq_dst=qq_dst, qq_info=qq_info, split_fingerprint=split_fp, paths=paths)

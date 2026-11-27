@@ -1,0 +1,1 @@
+4048775.0 2026-11-27T00:10:56 nid006903 gpu1 w0 --setting S1 --min-answers 50 --model lightgcn-tpca --design signed --qq none --temporal edge-month --layers 3 --lrs 0.01 --l2s 0.0001 --no-refit

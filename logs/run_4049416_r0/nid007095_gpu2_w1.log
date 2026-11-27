@@ -1,0 +1,7 @@
+!! non-finite loss at epoch 120: training stopped
+[S1 hiter-tproj signed qq-text-jaccard t-loss-month] K3_lr0.01_l20.0001: best_epoch 110 val 0.6740 test 0.6633 auc 0.7207 (31s)
+!! non-finite loss at epoch 169: training stopped
+[S1 hiter signed qq-text-jaccard t-loss-month] K2_lr0.01_l20.0001: best_epoch 80 val 0.7023 test 0.6884 auc 0.7452 (31s)
+!! non-finite loss at epoch 143: training stopped
+[S1 hiter-tpca signed qq-text-jaccard t-none] K1_lr0.01_l21e-05: best_epoch 80 val 0.7012 test 0.6873 auc 0.7433 (14s)
+[S1 lightgcn-tproj signed qq-text t-loss-month] REFIT K3_lr0.001_l20.0001 x 1481 epochs: test 0.6932 auc 0.7482 (72s)

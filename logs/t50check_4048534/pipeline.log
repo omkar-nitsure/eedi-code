@@ -1,0 +1,27 @@
+== Thu Nov 26 22:09:21 CET 2026 t50_finish job 4048534 restart 0 partition debug nodes nid007652 OUT=outputs_smoke_t50_pipe points 24 refits 2 claims /users/onitsure/EEDI/logs/claims_smoke_t50_points /users/onitsure/EEDI/logs/claims_smoke_t50_refit epochs 20 smoke 1
+-- step 1: prepare, baselines, grid points  22:09:21 (stop claiming after 0 s; 0 = no limit)
+== Thu Nov 26 22:09:21 CET 2026 job 4048534 restart 0 partition debug nodes nid007652 (1) PER_GPU=1 THREADS=8 OUT=outputs_smoke_t50_pipe TASKS=/users/onitsure/EEDI/jobs/tasks_t50_smoke_points.txt (24) CLAIM=/users/onitsure/EEDI/logs/claims_smoke_t50_points EXTRA='' CHECK_EPOCHS=20 STOP_CLAIMING_AFTER=0 MIN_ANSWERS=50 logs /users/onitsure/EEDI/logs/run_4048534_r0
+nid007652: workers done Thu Nov 26 22:11:52 CET 2026
+srun exit 0 Thu Nov 26 22:11:53 CET 2026
+Thu Nov 26 22:15:36 CET 2026: 24 of 24 tasks done; failures in this job: 0
+2 variants, 24 records checked
+PROBLEMS:
+outputs_smoke_t50_pipe/S1/hiter/signed/qq-text__t-loss-month: missing refit.json
+outputs_smoke_t50_pipe/S1/lightgcn-tpca/signed/qq-text-jaccard__t-edge-month: missing refit.json
+tables: exit 1
+== end Thu Nov 26 22:15:45 CET 2026
+-- step 2: refits  22:15:45 (stop claiming after 0 s; 0 = no limit)
+== Thu Nov 26 22:15:46 CET 2026 job 4048534 restart 0 partition debug nodes nid007652 (1) PER_GPU=1 THREADS=8 OUT=outputs_smoke_t50_pipe TASKS=/users/onitsure/EEDI/jobs/tasks_t50_smoke_refit.txt (2) CLAIM=/users/onitsure/EEDI/logs/claims_smoke_t50_refit EXTRA='' CHECK_EPOCHS=20 STOP_CLAIMING_AFTER=0 MIN_ANSWERS=50 logs /users/onitsure/EEDI/logs/run_4048534_r0
+nid007652: workers done Thu Nov 26 22:16:59 CET 2026
+srun exit 0 Thu Nov 26 22:16:59 CET 2026
+Thu Nov 26 22:16:59 CET 2026: 2 of 2 tasks done; failures in this job: 0
+2 variants, 26 records checked
+CHECK_OK
+tables: exit 0
+== end Thu Nov 26 22:17:07 CET 2026
+-- step 3: 2 of 2 refits done  22:17:07
+threshold_results.py exit 0 (log /users/onitsure/EEDI/logs/claims_smoke_t50_refit/_finish/t50_results.log)
+2 variants, 26 records checked
+CHECK_OK
+== ALL DONE Thu Nov 26 22:17:09 CET 2026
+pipeline exit 0 22:17:09

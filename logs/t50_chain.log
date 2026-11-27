@@ -1,0 +1,37 @@
+22:37:27 submitted eedi_t50_p2237 = 4048756
+22:37:27 submitted eedi_t50_n2238 = 4048757
+22:38:28 submitted eedi_t50_p2239 = 4048765
+22:38:29 submitted eedi_t50_n2240 = 4048766
+22:39:29 submitted eedi_t50_p2241 = 4048769
+22:39:29 submitted eedi_t50_n2242 = 4048770
+22:40:30 submitted eedi_t50_p2243 = 4048775
+== 23:04:54 restarted: p jobs widened to preemptable,normal, NP 6 NN 3, debug without dependency
+23:04:56 submitted eedi_t50_p2304 = 4049111 (preemptable,normal)
+23:05:58 submitted eedi_t50_p2305 = 4049115 (preemptable,normal)
+23:43:31 submitted eedi_t50_d2306 = 4049329 (debug,normal)
+00:11:53 submitted eedi_t50_p2307 = 4049416 (preemptable,normal)
+00:12:55 submitted eedi_t50_p2308 = 4049418 (preemptable,normal)
+00:12:57 submitted eedi_t50_n2309 = 4049419 (normal)
+00:13:58 submitted eedi_t50_p2310 = 4049421 (preemptable,normal)
+00:13:58 submitted eedi_t50_n2311 = 4049422 (normal)
+00:14:59 submitted eedi_t50_p2312 = 4049424 (preemptable,normal)
+00:25:06 submitted eedi_t50_n2313 = 4049452 (normal)
+== 00:34:35 restarted: debug jobs now 2 nodes x 45 min (STOP_AFTER 1500); queued 1-node debug job 4049329 cancelled
+00:34:41 submitted eedi_t50_d0034 = 4049500 (2 nodes, debug,normal)
+00:50:49 submitted eedi_t50_d29 = 4049529 (2 nodes, debug,normal)
+01:13:03 submitted eedi_t50_p30 = 4049628 (preemptable,normal)
+01:14:04 submitted eedi_t50_p31 = 4049630 (preemptable,normal)
+01:14:04 submitted eedi_t50_d32 = 4049631 (2 nodes, debug,normal)
+01:15:05 submitted eedi_t50_p33 = 4049640 (preemptable,normal)
+01:17:06 submitted eedi_t50_p34 = 4049644 (preemptable,normal)
+01:17:07 submitted eedi_t50_d35 = 4049645 (2 nodes, debug,normal)
+01:18:07 submitted eedi_t50_p36 = 4049647 (preemptable,normal)
+01:19:09 submitted eedi_t50_p37 = 4049649 (preemptable,normal)
+01:19:11 submitted eedi_t50_n38 = 4049650 (normal)
+01:19:17 submitted eedi_t50_d39 = 4049651 (2 nodes, debug,normal)
+01:20:18 submitted eedi_t50_p40 = 4049653 (preemptable,normal)
+01:21:18 submitted eedi_t50_p41 = 4049656 (preemptable,normal)
+01:21:19 submitted eedi_t50_n42 = 4049657 (normal)
+01:21:19 submitted eedi_t50_d43 = 4049658 (2 nodes, debug,normal)
+01:22:19 step 3 started (/users/onitsure/EEDI/logs/claims_t50_refit/_finish): chain stops
+01:22:19 cancelled queued jobs: 4049658 4049656 4049657 4049650 4049653 4049452
