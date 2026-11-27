@@ -1,0 +1,3 @@
+  ok run_eedi end to end: prepare --given-split (pair files = the raw rows), baselines, 4 variants (grid point + refit), records of the given files; check_records: CHECK_OK
+  ok guards: --min-answers refused for the given-split datasets (variant, baselines, prepare), a root of the other kind refused (both ways), check_records flags another md5 / no recency clip / another split; run_all.sbatch defaults
+ALL GIVEN-SPLIT TESTS PASSED (e2e)

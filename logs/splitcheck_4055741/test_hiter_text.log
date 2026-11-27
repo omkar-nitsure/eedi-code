@@ -1,0 +1,11 @@
+ok hiter_init_std: = torch's xavier formula; HiTER question rows RMS 0.06382 vs 0.06376, student rows 0.03702 vs 0.03702
+ok hiter-tproj = WSDM LKGRLightGCNEncoder with projected question features + log0_dot: outputs and gradients (24 configurations); projection init = WSDM's distribution (U(+-1/sqrt(384)))
+ok models: hiter-tproj = HiTER on [students; X W^T] (and on one-hot X), same student rows as HiTER, X a fixed float64 buffer, gradients, clamp, state_dict, flat limit -> lightgcn-tproj (error 1.2e-04 at c = 1e-2, 1.2e-06 at 1e-4); hiter-tpca = HiTER with the PCA rows; make_model guards
+ok PCA init at HiTER's scale: float64, RMS 0.06376 (= HiTER's question table), = the LightGCN PCA init x 0.6376; LightGCN call unchanged (float32, RMS 0.1)
+  ok hiter-tproj qq-text t-loss: loss formula, determinism, label independence, recorded = saved metrics, c = 0.9665
+  ok hiter-tpca qq-text-jaccard t-edge: loss formula, determinism, label independence, recorded = saved metrics, c = 0.9494
+  ok hiter-tproj qq-none t-none: loss formula, determinism, label independence, recorded = saved metrics, c = 0.9901
+  ok hiter qq-text t-loss: loss formula, determinism, label independence, recorded = saved metrics, c = 0.9696
+ok training on the real data
+ok run_eedi end to end (6 variants, grid point + refit; text graph info = the LightGCN text runs'), check_records: CHECK_OK
+ALL HITER TEXT TESTS PASSED

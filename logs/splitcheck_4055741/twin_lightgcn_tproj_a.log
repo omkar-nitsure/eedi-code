@@ -1,0 +1,2 @@
+[filtered lightgcn-tproj signed qq-text-jaccard t-loss-month] K1_lr0.001_l21e-05: best_epoch 570 val 0.6686 test 0.6679 auc 0.7310 (64s)
+[filtered lightgcn-tproj signed qq-text-jaccard t-loss-month] REFIT K1_lr0.001_l21e-05 x 571 epochs: test 0.6737 auc 0.7365 (12s)

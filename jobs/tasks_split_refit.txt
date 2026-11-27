@@ -1,0 +1,12 @@
+--setting All --model hiter-tproj --design signed --qq text-jaccard --temporal none
+--setting All --model hiter-tproj --design signed --qq text-jaccard --temporal loss-month
+--setting All --model hiter-tproj --design signed --qq text-jaccard --temporal edge-month
+--setting All --model lightgcn-tproj --design signed --qq text-jaccard --temporal none
+--setting All --model lightgcn-tproj --design signed --qq text-jaccard --temporal loss-month
+--setting All --model lightgcn-tproj --design signed --qq text-jaccard --temporal edge-month
+--setting filtered --model hiter-tproj --design signed --qq text-jaccard --temporal none
+--setting filtered --model hiter-tproj --design signed --qq text-jaccard --temporal loss-month
+--setting filtered --model hiter-tproj --design signed --qq text-jaccard --temporal edge-month
+--setting filtered --model lightgcn-tproj --design signed --qq text-jaccard --temporal none
+--setting filtered --model lightgcn-tproj --design signed --qq text-jaccard --temporal loss-month
+--setting filtered --model lightgcn-tproj --design signed --qq text-jaccard --temporal edge-month

@@ -1,0 +1,171 @@
+{
+ "setting": "filtered",
+ "model": "hiter-tproj",
+ "design": "signed",
+ "qq": "text-jaccard",
+ "temporal": "none",
+ "temporal_mode": "none",
+ "unit": null,
+ "hidden": 64,
+ "eval_every": 10,
+ "holdout": 0.5,
+ "seed": 0,
+ "device": "cuda",
+ "threads": 8,
+ "text_features": {
+  "text_path": "/users/onitsure/EEDI/data/Eddi_text_extracted_questions.csv",
+  "text_md5": "694e33254e88f8c220d9391d192944a0",
+  "text_column": "complete_question",
+  "sbert_model": "all-MiniLM-L6-v2",
+  "emb_md5": "a1ab47510fc3da49e527af839ff2baea"
+ },
+ "stage": "trainonly",
+ "layers": 2,
+ "lr": 0.01,
+ "l2": 1e-05,
+ "epochs": 3000,
+ "best_epoch": 80,
+ "val": {
+  "acc_student": 0.6582714135473914,
+  "acc_pooled": 0.6644659135649171,
+  "auc": 0.7270547580560217,
+  "n_pairs": 33019,
+  "n_students": 2082
+ },
+ "test": {
+  "acc_student": 0.657418259855671,
+  "acc_pooled": 0.6620938924713518,
+  "auc": 0.7234115842945358,
+  "n_pairs": 48694,
+  "n_students": 2575
+ },
+ "curve": [
+  {
+   "epoch": 0,
+   "loss": 0.6930657272080035,
+   "val_acc_student": 0.6107293326877339,
+   "val_acc_pooled": 0.6160695357218571,
+   "val_auc": 0.6657294191813528
+  },
+  {
+   "epoch": 10,
+   "loss": 0.6411600021503987,
+   "val_acc_student": 0.6097634632423171,
+   "val_acc_pooled": 0.6141615433538266,
+   "val_auc": 0.6754683181852483
+  },
+  {
+   "epoch": 20,
+   "loss": 0.6225189699607715,
+   "val_acc_student": 0.6028526636762251,
+   "val_acc_pooled": 0.606226717950271,
+   "val_auc": 0.6840606940832108
+  },
+  {
+   "epoch": 30,
+   "loss": 0.6142062334904794,
+   "val_acc_student": 0.6019219360424495,
+   "val_acc_pooled": 0.6073472848965747,
+   "val_auc": 0.6889341671044201
+  },
+  {
+   "epoch": 40,
+   "loss": 0.6090784725908656,
+   "val_acc_student": 0.6031536921487001,
+   "val_acc_pooled": 0.6081952815045882,
+   "val_auc": 0.6957494617404948
+  },
+  {
+   "epoch": 50,
+   "loss": 0.6035144324516096,
+   "val_acc_student": 0.6139975060182233,
+   "val_acc_pooled": 0.6184620975801811,
+   "val_auc": 0.7013167899241445
+  },
+  {
+   "epoch": 60,
+   "loss": 0.5935402575345595,
+   "val_acc_student": 0.6287309105016906,
+   "val_acc_pooled": 0.6354826009267391,
+   "val_auc": 0.7096492486804655
+  },
+  {
+   "epoch": 70,
+   "loss": 0.581922047486524,
+   "val_acc_student": 0.6464596986872876,
+   "val_acc_pooled": 0.6544110966413277,
+   "val_auc": 0.718666080162865
+  },
+  {
+   "epoch": 80,
+   "loss": 0.5706112559069805,
+   "val_acc_student": 0.6582714135473914,
+   "val_acc_pooled": 0.6644659135649171,
+   "val_auc": 0.7270547580560217
+  }
+ ],
+ "epochs_run": 88,
+ "diverged_at_epoch": 88,
+ "elapsed_s": 2.91555118560791,
+ "curvature_c": 0.118162315389494,
+ "data_path": "/users/onitsure/EEDI/data/Eedi_T34_filtered.ft",
+ "data_md5": "1060ce415fc6bed781eb01e7707982ad",
+ "min_answers": null,
+ "split": "given",
+ "recency_clip": true,
+ "n_students_without_val": 493,
+ "split_fingerprint": "d3155095752e747c38b46e74e7c2f59f231d7ca4",
+ "n_users": 2575,
+ "n_questions": 948,
+ "n_evaluated": 2575,
+ "qq_info": {
+  "text_path": "/users/onitsure/EEDI/data/Eddi_text_extracted_questions.csv",
+  "text_md5": "694e33254e88f8c220d9391d192944a0",
+  "text_column": "complete_question",
+  "sbert_model": "all-MiniLM-L6-v2",
+  "emb_md5": "a1ab47510fc3da49e527af839ff2baea",
+  "text_threshold": 0.6887632909537165,
+  "text_pairs": 4489,
+  "jaccard_threshold": 1.0,
+  "jaccard_pairs": 11670,
+  "questions_without_qq_edge": 80,
+  "qq_degree_median": 3.0,
+  "qq_degree_max": 16,
+  "n_pairs": 1642,
+  "density": 0.00365800952597365
+ },
+ "torch": "2.13.0+cu130",
+ "python": "3.13.5",
+ "host": "nid006288",
+ "slurm_job": "4055834",
+ "written": "2026-11-27T21:22:13",
+ "argv": [
+  "run_eedi.py",
+  "variant",
+  "--setting",
+  "filtered",
+  "--model",
+  "hiter-tproj",
+  "--design",
+  "signed",
+  "--qq",
+  "text-jaccard",
+  "--temporal",
+  "none",
+  "--layers",
+  "2",
+  "--lrs",
+  "0.01",
+  "--l2s",
+  "1e-05",
+  "--no-refit",
+  "--device",
+  "cuda",
+  "--threads",
+  "8",
+  "--out-root",
+  "outputs_split"
+ ],
+ "test_pairs_hash": "047f227074b68c22bc0fde3c34abe41498380a7d",
+ "ok": true
+}

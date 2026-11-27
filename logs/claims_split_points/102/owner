@@ -1,0 +1,1 @@
+4055834.0 2026-11-27T21:25:26 nid006288 gpu1 w0 --setting filtered --model hiter-tproj --design signed --qq text-jaccard --temporal loss-month --layers 1 --lrs 0.001 --l2s 1e-05 --no-refit

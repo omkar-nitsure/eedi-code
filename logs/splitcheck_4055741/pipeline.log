@@ -1,0 +1,25 @@
+== Fri Nov 27 21:06:42 CET 2026 split_finish job 4055741 restart 0 partition debug nodes nid007666 OUT=outputs_smoke_split_pipe points 24 refits 2 claims /users/onitsure/EEDI/logs/claims_smoke_split_points /users/onitsure/EEDI/logs/claims_smoke_split_refit epochs 20 smoke 1
+-- step 1: prepare, baselines, grid points  21:06:42 (stop claiming after 0 s; 0 = no limit; PREPARE_ARGS=--given-split BASELINE_SETTINGS='All filtered' OUT=outputs_smoke_split_pipe CHECK_EPOCHS=20 PER_GPU=1)
+== Fri Nov 27 21:06:42 CET 2026 job 4055741 restart 0 partition debug nodes nid007666 (1) PER_GPU=1 THREADS=8 OUT=outputs_smoke_split_pipe TASKS=/users/onitsure/EEDI/jobs/tasks_split_smoke_points.txt (24) CLAIM=/users/onitsure/EEDI/logs/claims_smoke_split_points EXTRA='' CHECK_EPOCHS=20 STOP_CLAIMING_AFTER=0 MIN_ANSWERS=200 PREPARE_ARGS='--given-split' BASELINE_SETTINGS='All filtered' logs /users/onitsure/EEDI/logs/run_4055741_r0
+nid007666: workers done Fri Nov 27 21:08:59 CET 2026
+srun exit 0 Fri Nov 27 21:08:59 CET 2026
+Fri Nov 27 21:10:51 CET 2026: 24 of 24 tasks done; failures in this job: 0
+2 variants, 24 records checked
+PROBLEMS:
+outputs_smoke_split_pipe/All/hiter-tproj/signed/qq-text-jaccard__t-edge-month: missing refit.json
+outputs_smoke_split_pipe/filtered/lightgcn-tproj/signed/qq-text-jaccard__t-loss-month: missing refit.json
+tables: exit 1
+== end Fri Nov 27 21:10:58 CET 2026
+-- step 2: refits  21:10:58 (stop claiming after 0 s; 0 = no limit)
+== Fri Nov 27 21:10:58 CET 2026 job 4055741 restart 0 partition debug nodes nid007666 (1) PER_GPU=1 THREADS=8 OUT=outputs_smoke_split_pipe TASKS=/users/onitsure/EEDI/jobs/tasks_split_smoke_refit.txt (2) CLAIM=/users/onitsure/EEDI/logs/claims_smoke_split_refit EXTRA='' CHECK_EPOCHS=20 STOP_CLAIMING_AFTER=0 MIN_ANSWERS=200 PREPARE_ARGS='--given-split' BASELINE_SETTINGS='All filtered' logs /users/onitsure/EEDI/logs/run_4055741_r0
+nid007666: workers done Fri Nov 27 21:12:09 CET 2026
+srun exit 0 Fri Nov 27 21:12:09 CET 2026
+Fri Nov 27 21:12:09 CET 2026: 2 of 2 tasks done; failures in this job: 0
+2 variants, 26 records checked
+CHECK_OK
+tables: exit 0
+== end Fri Nov 27 21:12:18 CET 2026
+-- step 3: 2 of 2 refits done  21:12:18
+check_records exit 0: 2 variants, 26 records checked; diverged grid points 0; other problems 0 (log /users/onitsure/EEDI/logs/claims_smoke_split_refit/_finish/check_records.log)
+== ALL DONE Fri Nov 27 21:12:20 CET 2026
+pipeline exit 0 21:12:20

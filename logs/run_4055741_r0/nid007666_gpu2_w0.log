@@ -1,0 +1,7 @@
+[All hiter-tproj signed qq-text-jaccard t-edge-month] K1_lr0.001_l21e-05: best_epoch 10 val 0.6208 test 0.6233 auc 0.6760 (1s)
+[All hiter-tproj signed qq-text-jaccard t-edge-month] K2_lr0.01_l21e-05: best_epoch 0 val 0.6210 test 0.6245 auc 0.6780 (2s)
+[All hiter-tproj signed qq-text-jaccard t-edge-month] K3_lr0.01_l21e-05: best_epoch 0 val 0.6210 test 0.6252 auc 0.6787 (3s)
+[filtered lightgcn-tproj signed qq-text-jaccard t-loss-month] K1_lr0.01_l21e-05: best_epoch 10 val 0.6128 test 0.6181 auc 0.6749 (0s)
+[filtered lightgcn-tproj signed qq-text-jaccard t-loss-month] K2_lr0.01_l21e-05: best_epoch 10 val 0.6111 test 0.6189 auc 0.6756 (0s)
+[filtered lightgcn-tproj signed qq-text-jaccard t-loss-month] K3_lr0.01_l21e-05: best_epoch 10 val 0.6097 test 0.6189 auc 0.6747 (0s)
+[filtered lightgcn-tproj signed qq-text-jaccard t-loss-month] REFIT K1_lr0.01_l21e-05 x 11 epochs: test 0.6240 auc 0.6790 (0s)

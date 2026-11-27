@@ -14,6 +14,10 @@
         variant refuse to run on a root prepared with another one (e.g. outputs_t50/: python run_eedi.py prepare --min-answers 50
         --out-root outputs_t50, then the same --min-answers 50 on every baselines / variant command for that root).
 
+Given-split datasets (data.GIVEN_SETTINGS: --setting All / filtered = data/Eedi_T34_All.ft / Eedi_T34_filtered.ft, with their own
+        train / val / test split, every student evaluated, clipped temporal weights; data.build_given): prepare --given-split prepares
+        them instead of S1 / S2 (one root holds either kind: e.g. outputs_split/); --min-answers does not apply to them.
+
 Outputs (under --out-root, default outputs/): <setting>/<model>/<design>/qq-<rule>__t-<temporal>/trainonly/<point>.json (+ .npz with the
 test logits in the order of <setting>/pairs_test.npz) and .../refit.json (+ refit.npz); <setting>/baselines.json; <setting>/data.json.
 """
@@ -71,22 +75,33 @@ def pairs_hash(d, idx):
 
 
 def provenance(d):
-    return dict(data_path=D.DATA_PATH, data_md5=D.DATA_MD5, min_answers=d["min_answers"], split_fingerprint=d["split_fingerprint"],
+    given = dict(split="given", recency_clip=True, n_students_without_val=d["n_students_without_val"]) if d.get("split") == "given" else {}
+    return dict(data_path=d.get("data_path", D.DATA_PATH), data_md5=d.get("data_md5", D.DATA_MD5), min_answers=d["min_answers"], **given,
+                split_fingerprint=d["split_fingerprint"],
                 n_users=d["n_users"], n_questions=d["n_questions"], n_evaluated=d["n_evaluated"], qq_info=d["qq_info"], torch=torch.__version__,
                 python=platform.python_version(), host=platform.node(), slurm_job=os.environ.get("SLURM_JOB_ID"),
                 written=datetime.datetime.now().isoformat(timespec="seconds"), argv=sys.argv)
 
 
 def check_threshold(a):
-    """The output root was prepared with this run's --min-answers (data.json without the key: 200, made before the option existed)."""
+    """The output root was prepared with this run's --min-answers (data.json without the key: 200, made before the option existed).
+    Given-split datasets: the root's data.json is of that file (md5), and --min-answers is not used."""
     p = os.path.join(a.out_root, a.setting, "data.json")
-    got = json.load(open(p)).get("min_answers", D.MIN_ANSWERS)
+    dj = json.load(open(p))
+    if a.setting in D.GIVEN_SETTINGS:
+        assert a.min_answers == D.MIN_ANSWERS, "--min-answers does not apply to the given-split datasets"
+        assert dj.get("split") == "given" and (dj["data_path"], dj["data_md5"]) == D.GIVEN_DATA[a.setting], f"{p} is not of {D.GIVEN_DATA[a.setting]}"
+        return
+    assert dj.get("split") is None, f"{p} is of a given-split dataset"
+    got = dj.get("min_answers", D.MIN_ANSWERS)
     assert got == a.min_answers, f"{p} was prepared with --min-answers {got}, this run uses --min-answers {a.min_answers}"
 
 
 def cmd_prepare(a):
-    for setting in D.SETTINGS:
-        d = D.build(setting, min_answers=a.min_answers)
+    if a.given_split:
+        assert a.min_answers == D.MIN_ANSWERS, "--min-answers does not apply to the given-split datasets"
+    for setting in D.GIVEN_SETTINGS if a.given_split else D.SETTINGS:
+        d = D.build_any(setting, min_answers=a.min_answers)
         s_tr, s_rf = D.stage(d, "trainonly"), D.stage(d, "refit")
         out = os.path.join(a.out_root, setting)
         os.makedirs(out, exist_ok=True)
@@ -108,13 +123,17 @@ def cmd_prepare(a):
                        test_pairs_hash=pairs_hash(d, s_tr["test"]), val_pairs_hash=pairs_hash(d, s_tr["val"]))
         for rule in ("jaccard", "leaf"):
             summary[f"qq_{rule}"] = D.build_qq(d["paths"], rule)[2]
+        if a.given_split:                                                # how many answers the clip affects (later than their reference)
+            summary["answers_later_than_reference"] = {
+                f"{st_name}_{k}": int((d["t"][st[k]] > st[f"{k}_ref"]).sum()) for st_name, st in (("trainonly", s_tr), ("refit", s_rf))
+                for k in ("train", "test_graph")}
         write_json(os.path.join(out, "data.json"), summary)
         print(json.dumps({k: summary[k] for k in ("setting", "n_users", "n_questions", "n_evaluated", "answers_by_part")}), flush=True)
 
 
 def cmd_baselines(a):
     check_threshold(a)
-    d = D.build(a.setting, min_answers=a.min_answers)
+    d = D.build_any(a.setting, min_answers=a.min_answers)
     out = B.run_all(d, D.stage(d, "trainonly"), D.stage(d, "refit"))
     write_json(os.path.join(a.out_root, a.setting, "baselines.json"), dict(provenance(d), setting=a.setting, baselines=out))
     for k, v in out.items():
@@ -135,7 +154,7 @@ def cmd_variant(a):
     dev = torch.device(a.device)
     mode, unit = parse_temporal(a.temporal)
     check_threshold(a)
-    d = D.build(a.setting, a.qq, min_answers=a.min_answers)
+    d = D.build_any(a.setting, a.qq, min_answers=a.min_answers)
     vdir = variant_dir(a.out_root, a.setting, a.model, a.design, a.qq, a.temporal)
     pairs = np.load(os.path.join(a.out_root, a.setting, "pairs_test.npz"))
     cfg_base = dict(setting=a.setting, model=a.model, design=a.design, qq=a.qq, temporal=a.temporal, temporal_mode=mode, unit=unit,
@@ -196,7 +215,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["prepare", "baselines", "variant", "list-variants", "text-embed"])
     ap.add_argument("--out-root", default="outputs")
-    ap.add_argument("--setting", choices=D.SETTINGS)
+    ap.add_argument("--setting", choices=D.SETTINGS + D.GIVEN_SETTINGS)
+    ap.add_argument("--given-split", action="store_true", help="prepare: the given-split datasets (All, filtered) instead of S1 / S2")
     ap.add_argument("--min-answers", type=int, default=D.MIN_ANSWERS, help="evaluated students: more than this many answers")
     ap.add_argument("--model", choices=["lightgcn", "jgcf", "hiter", *TEXT_MODELS])
     ap.add_argument("--design", choices=T.DESIGNS)

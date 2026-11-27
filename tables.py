@@ -12,12 +12,15 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from eedi.data import GIVEN_SETTINGS  # noqa: E402
 from run_eedi import GRID_ORDER  # noqa: E402
+
+SETTING_GLOBS = ("S?",) + GIVEN_SETTINGS                 # S1 / S2, then the given-split datasets (All, filtered)
 
 
 def load(root):
     rows = []
-    for vdir in sorted(glob.glob(os.path.join(root, "S?", "*", "*", "qq-*__t-*"))):
+    for vdir in [v for g in SETTING_GLOBS for v in sorted(glob.glob(os.path.join(root, g, "*", "*", "qq-*__t-*")))]:
         setting, model, design, v = vdir[len(root):].strip("/").split("/")
         qq, temporal = v[3:].split("__t-")
         pts = {os.path.basename(p)[:-5]: json.load(open(p)) for p in glob.glob(os.path.join(vdir, "trainonly", "*.json"))}
@@ -42,7 +45,7 @@ def load(root):
 
 def baselines(root):
     rows = []
-    for p in sorted(glob.glob(os.path.join(root, "S?", "baselines.json"))):
+    for p in [p for g in SETTING_GLOBS for p in sorted(glob.glob(os.path.join(root, g, "baselines.json")))]:
         b = json.load(open(p))
         for name, r in b["baselines"].items():
             rows.append(dict(setting=b["setting"], baseline=name + (f" (C={r['trainonly']['C']:g})" if "C" in r["trainonly"] else ""),

@@ -1,0 +1,109 @@
+== Fri Nov 27 20:59:07 CET 2026 split check job 4055741 on nid007666 partition debug, logs /users/onitsure/EEDI/logs/splitcheck_4055741
+{"setting": "All", "n_users": 4918, "n_questions": 948, "n_evaluated": 4918, "answers_by_part": {"train": 1102851, "val": 126034, "test": 153842, "other": 0}}
+{"setting": "filtered", "n_users": 2575, "n_questions": 948, "n_evaluated": 2575, "answers_by_part": {"train": 267483, "val": 33019, "test": 48694, "other": 0}}
+packed start 20:59:46
+packed done 21:01:35
+twins done 21:03:49
+regression runs done 21:06:42
+baselines exit 0
+pipeline start 21:06:42
+pipeline exit 0 21:12:20
+_prepare refit claim = link to the points claim | done, one owner
+_baselines_All refit claim = link to the points claim | done, one owner
+_baselines_filtered refit claim = link to the points claim | done, one owner
+All prepared files and baselines = outputs_smoke_split's, split given
+filtered prepared files and baselines = outputs_smoke_split's, split given
+PIPELINE_OK
+checks passed: 2 variants / 26 records; check_records' 0 problem lines are exactly the diverged points' two lines each; IRT = baselines.json; question graph 1642 pairs in every record
+written /users/onitsure/EEDI/logs/splitcheck_4055741/split_results_smoke.json
+SPLIT_RESULTS_SMOKE_OK
+PEAK_MIB 90226 TOTAL_MIB 97871
+outputs_text S1/lightgcn-tproj/signed/qq-text-jaccard__t-loss-month/trainonly/K1_lr0.001_l21e-05 BIT-IDENTICAL 830 830 0.6831768521580217 0.6831768521580217 236s
+outputs_hiter_text S1/hiter-tproj/signed/qq-text-jaccard__t-edge-month/trainonly/K1_lr0.001_l20.0001 BIT-IDENTICAL 880 880 0.6890852115821684 0.6890852115821684 387s
+outputs_t50 S1/lightgcn-tproj/signed/qq-text-jaccard__t-edge-month/trainonly/K1_lr0.001_l21e-05 BIT-IDENTICAL 700 700 0.6838587854926097 0.6838587854926097 263s
+outputs_t50 S1/hiter-tproj/signed/qq-text-jaccard__t-loss-month/trainonly/K1_lr0.001_l20.0001 BIT-IDENTICAL 770 770 0.6815194222551207 0.6815194222551207 395s
+outputs S1/lightgcn/signed/qq-leaf__t-edge-week/trainonly/K1_lr0.01_l20.0001 BIT-IDENTICAL 80 80 0.6934901527254502 0.6934901527254502 250s
+REGRESSION_OK
+All/hiter-tproj/signed/qq-text-jaccard__t-edge-month trainonly/K1_lr0.001_l20.0001 GPU2 == GPU3 3000 750 0.6910258960636586 0.6855116116701291 0.009042200638232186 181s / 179s
+All/hiter-tproj/signed/qq-text-jaccard__t-edge-month refit GPU2 == GPU3 751 750 None 0.6893169950706546 0.00902699591741046 40s / 39s
+filtered/lightgcn-tproj/signed/qq-text-jaccard__t-loss-month trainonly/K1_lr0.001_l21e-05 GPU2 == GPU3 3000 570 0.6685717772378997 0.667922058422754 None 64s / 65s
+filtered/lightgcn-tproj/signed/qq-text-jaccard__t-loss-month refit GPU2 == GPU3 571 570 None 0.6736904393500901 None 12s / 12s
+GPU_TWIN_OK
+outputs_smoke_split_pack/All/hiter-tproj/signed/qq-text-jaccard__t-edge-month/trainonly/K3_lr0.001_l20.0001.json: epochs 300 best_epoch 10 val 0.6197 test 0.6231 diverged None c 0.9896376222792889 80s
+outputs_smoke_split_pack/All/hiter-tproj/signed/qq-text-jaccard__t-loss-month/trainonly/K3_lr0.001_l21e-05.json: epochs 300 best_epoch 40 val 0.6207 test 0.6213 diverged None c 0.952778515591452 80s
+outputs_smoke_split_pack/All/hiter-tproj/signed/qq-text-jaccard__t-edge-month/refit.json: epochs 11 best_epoch 10 val None test 0.6260 diverged None c 0.9896508837557885 3s
+outputs_smoke_split_pack/All/hiter-tproj/signed/qq-text-jaccard__t-loss-month/refit.json: epochs 41 best_epoch 40 val None test 0.6251 diverged None c 0.9528005692989164 7s
+outputs_smoke_split: CHECK_OK
+outputs_smoke_splitb: CHECK_OK
+outputs_smoke_split_pack: CHECK_OK
+test_metrics exit 0
+test_data exit 0
+test_models exit 0
+test_split_data exit 0
+test_baselines exit 0
+test_t50_data_graphs_reuse_data_reuse_baselines exit 0
+test_split_train exit 0
+test_split_regress exit 0
+test_hiter exit 0
+test_text exit 0
+test_t50_reuse_train exit 0
+test_train exit 0
+test_split_e2e exit 0
+test_hiter_text exit 0
+test_t50_reuse_models exit 0
+test_t50_e2e exit 0
+ALL BASELINE TESTS PASSED
+ALL DATA TESTS PASSED
+ALL HITER TESTS PASSED
+ALL HITER TEXT TESTS PASSED
+ALL METRIC TESTS PASSED
+ALL MODEL TESTS PASSED
+ALL GIVEN-SPLIT TESTS PASSED (data)
+ALL GIVEN-SPLIT TESTS PASSED (e2e)
+ALL GIVEN-SPLIT TESTS PASSED (regress)
+ALL GIVEN-SPLIT TESTS PASSED (train)
+ALL BASELINE TESTS PASSED
+ALL THRESHOLD-50 TESTS PASSED (data graphs reuse_data reuse_baselines)
+ALL THRESHOLD-50 TESTS PASSED (e2e)
+ALL THRESHOLD-50 TESTS PASSED (reuse_models)
+ALL THRESHOLD-50 TESTS PASSED (reuse_train)
+ALL TEXT TESTS PASSED
+ALL TRAINING TESTS PASSED
+-- step 3: 2 of 2 refits done  21:12:18
+check_records exit 0: 2 variants, 26 records checked; diverged grid points 0; other problems 0 (log /users/onitsure/EEDI/logs/claims_smoke_split_refit/_finish/check_records.log)
+== ALL DONE Fri Nov 27 21:12:20 CET 2026
+pipeline exit 0 21:12:20
+== /users/onitsure/EEDI/logs/splitcheck_4055741/twin_hiter_tproj_a.log
+[All hiter-tproj signed qq-text-jaccard t-edge-month] K1_lr0.001_l20.0001: best_epoch 750 val 0.6910 test 0.6855 auc 0.7388 (181s)
+[All hiter-tproj signed qq-text-jaccard t-edge-month] REFIT K1_lr0.001_l20.0001 x 751 epochs: test 0.6893 auc 0.7424 (40s)
+== /users/onitsure/EEDI/logs/splitcheck_4055741/twin_hiter_tproj_b.log
+[All hiter-tproj signed qq-text-jaccard t-edge-month] K1_lr0.001_l20.0001: best_epoch 750 val 0.6910 test 0.6855 auc 0.7388 (179s)
+[All hiter-tproj signed qq-text-jaccard t-edge-month] REFIT K1_lr0.001_l20.0001 x 751 epochs: test 0.6893 auc 0.7424 (39s)
+== /users/onitsure/EEDI/logs/splitcheck_4055741/twin_lightgcn_tproj_a.log
+[filtered lightgcn-tproj signed qq-text-jaccard t-loss-month] K1_lr0.001_l21e-05: best_epoch 570 val 0.6686 test 0.6679 auc 0.7310 (64s)
+[filtered lightgcn-tproj signed qq-text-jaccard t-loss-month] REFIT K1_lr0.001_l21e-05 x 571 epochs: test 0.6737 auc 0.7365 (12s)
+== /users/onitsure/EEDI/logs/splitcheck_4055741/twin_lightgcn_tproj_b.log
+[filtered lightgcn-tproj signed qq-text-jaccard t-loss-month] K1_lr0.001_l21e-05: best_epoch 570 val 0.6686 test 0.6679 auc 0.7310 (65s)
+[filtered lightgcn-tproj signed qq-text-jaccard t-loss-month] REFIT K1_lr0.001_l21e-05 x 571 epochs: test 0.6737 auc 0.7365 (12s)
+== /users/onitsure/EEDI/logs/splitcheck_4055741/packed_0.log
+[W1127 21:01:27.871141526 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 641728512 bytes (free: 73793536, total: 102005473280).
+[All hiter-tproj signed qq-text-jaccard t-edge-month] REFIT K3_lr0.001_l20.0001 x 11 epochs: test 0.6260 auc 0.6805 (3s)
+== /users/onitsure/EEDI/logs/splitcheck_4055741/packed_1.log
+[All hiter-tproj signed qq-text-jaccard t-loss-month] K3_lr0.001_l21e-05: best_epoch 40 val 0.6207 test 0.6213 auc 0.6770 (80s)
+[All hiter-tproj signed qq-text-jaccard t-loss-month] REFIT K3_lr0.001_l21e-05 x 41 epochs: test 0.6251 auc 0.6780 (7s)
+== /users/onitsure/EEDI/logs/splitcheck_4055741/regress_hiter_tproj_200.log
+[S1 hiter-tproj signed qq-text-jaccard t-edge-month] K1_lr0.001_l20.0001: best_epoch 880 val 0.6988 test 0.6891 auc 0.7373 (387s)
+== /users/onitsure/EEDI/logs/splitcheck_4055741/regress_hiter_tproj_50.log
+[S1 hiter-tproj signed qq-text-jaccard t-loss-month] K1_lr0.001_l20.0001: best_epoch 770 val 0.6954 test 0.6815 auc 0.7351 (395s)
+== /users/onitsure/EEDI/logs/splitcheck_4055741/regress_lightgcn_leaf_week.log
+[S1 lightgcn signed qq-leaf t-edge-week] K1_lr0.01_l20.0001: best_epoch 80 val 0.7044 test 0.6935 auc 0.7432 (250s)
+== /users/onitsure/EEDI/logs/splitcheck_4055741/regress_lightgcn_tproj_200.log
+[S1 lightgcn-tproj signed qq-text-jaccard t-loss-month] K1_lr0.001_l21e-05: best_epoch 830 val 0.6981 test 0.6832 auc 0.7312 (236s)
+== /users/onitsure/EEDI/logs/splitcheck_4055741/regress_lightgcn_tproj_50.log
+[S1 lightgcn-tproj signed qq-text-jaccard t-edge-month] K1_lr0.001_l21e-05: best_epoch 700 val 0.6945 test 0.6839 auc 0.7382 (263s)
+max memory per GPU (MiB):
+  gpu 0 46906
+  gpu 1 90226
+  gpu 2 25268
+  gpu 3 25275
+== end Fri Nov 27 21:13:07 CET 2026

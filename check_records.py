@@ -6,7 +6,9 @@ logits and the pairs file equal the record, best_epoch = the first epoch with th
 curve (train-only). For every variant: all grid points present (--expect-full: the 12 standard points and N epochs), the refit uses the
 point with the best validation per-student accuracy (first in grid order) for best_epoch + 1 epochs. Baselines: metrics present.
 Student threshold (run_eedi.py --min-answers): every record's equals the root's data.json (absent = 200, records made before the
-option existed). Prints CHECK_OK or the list of problems (the first 200; --all-problems: all of them).
+option existed). Given-split datasets (data.GIVEN_SETTINGS, folders All / filtered): every record's data file and md5 are that
+dataset's, it is marked split "given" with clipped temporal weights, and its split fingerprint equals the root's data.json.
+Prints CHECK_OK or the list of problems (the first 200; --all-problems: all of them).
 """
 import glob
 import hashlib
@@ -30,7 +32,7 @@ def main():
     n_ep = int(sys.argv[sys.argv.index("--expect-epochs") + 1]) if "--expect-epochs" in sys.argv else 3000
     problems, n_rec, n_var = [], 0, 0
     pairs, data_json = {}, {}
-    for setting in D.SETTINGS:
+    for setting in D.SETTINGS + D.GIVEN_SETTINGS:
         p = os.path.join(root, setting, "pairs_test.npz")
         if os.path.exists(p):
             z = np.load(p)
@@ -39,7 +41,10 @@ def main():
             h = hashlib.sha1(pairs[setting]["answer_id"].astype(np.int64).tobytes()).hexdigest()
             if h != data_json[setting]["test_pairs_hash"]:
                 problems.append(f"{setting}: pairs_test.npz hash != data.json")
-    for vdir in sorted(glob.glob(os.path.join(root, "S?", "*", "*", "qq-*__t-*"))):
+    vdirs = sorted(glob.glob(os.path.join(root, "S?", "*", "*", "qq-*__t-*")))
+    for setting in D.GIVEN_SETTINGS:
+        vdirs += sorted(glob.glob(os.path.join(root, setting, "*", "*", "qq-*__t-*")))
+    for vdir in vdirs:
         n_var += 1
         setting = vdir[len(root):].strip("/").split("/")[0]
         recs = {}
@@ -54,7 +59,14 @@ def main():
             tag = f"{vdir}/{key}"
             if not r.get("ok"):
                 problems.append(f"{tag}: not ok")
-            if r.get("data_md5") != D.DATA_MD5:
+            if setting in D.GIVEN_SETTINGS:
+                if (r.get("data_path"), r.get("data_md5")) != D.GIVEN_DATA[setting]:
+                    problems.append(f"{tag}: data file / md5 not {D.GIVEN_DATA[setting]}")
+                if r.get("split") != "given" or r.get("recency_clip") is not True:
+                    problems.append(f"{tag}: not marked split given with clipped temporal weights")
+                if r.get("split_fingerprint") != data_json[setting]["split_fingerprint"]:
+                    problems.append(f"{tag}: split fingerprint != data.json")
+            elif r.get("data_md5") != D.DATA_MD5:
                 problems.append(f"{tag}: data md5")
             if r.get("min_answers", D.MIN_ANSWERS) != data_json[setting].get("min_answers", D.MIN_ANSWERS):
                 problems.append(f"{tag}: min_answers {r.get('min_answers', D.MIN_ANSWERS)} != data.json")

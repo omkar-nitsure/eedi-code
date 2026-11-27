@@ -1,0 +1,10 @@
+== Fri Nov 27 21:13:50 CET 2026 split_after on clariden-ln001: waiting for /users/onitsure/EEDI/logs/claims_split_refit/_finish/done
+21:35:51 step 3 FAILED in job 4055841 (/users/onitsure/EEDI/logs/eedi_split_p2116_4055841.out, /users/onitsure/EEDI/logs/claims_split_refit/_finish/check_records.log): nothing written
+== Fri Nov 27 22:00:32 CET 2026 split_after on clariden-ln001: waiting for /users/onitsure/EEDI/logs/claims_split_refit/_finish/done
+22:00:32 step 3 done
+
+checks passed: 12 variants / 156 records; check_records' 72 problem lines are exactly the diverged points' two lines each; IRT = baselines.json; question graph 1642 pairs in every record
+written /users/onitsure/EEDI/logs/split_tables_build/split_results.json
+22:01:47 tables written twice, identical
+22:01:49 written /users/onitsure/EEDI/report/eedi_results_tables_split.tex and /users/onitsure/EEDI/report/eedi_results_tables_split.pdf; LaTeX warnings:
+== SPLIT_AFTER_OK Fri Nov 27 22:01:49 CET 2026

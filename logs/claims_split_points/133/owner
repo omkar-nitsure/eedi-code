@@ -1,0 +1,1 @@
+4055834.0 2026-11-27T21:26:45 nid006288 gpu3 w0 --setting filtered --model lightgcn-tproj --design signed --qq text-jaccard --temporal edge-month --layers 3 --lrs 0.001 --l2s 0.0001 --no-refit

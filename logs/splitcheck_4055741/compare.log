@@ -1,0 +1,15 @@
+outputs_text S1/lightgcn-tproj/signed/qq-text-jaccard__t-loss-month/trainonly/K1_lr0.001_l21e-05 BIT-IDENTICAL 830 830 0.6831768521580217 0.6831768521580217 236s
+outputs_hiter_text S1/hiter-tproj/signed/qq-text-jaccard__t-edge-month/trainonly/K1_lr0.001_l20.0001 BIT-IDENTICAL 880 880 0.6890852115821684 0.6890852115821684 387s
+outputs_t50 S1/lightgcn-tproj/signed/qq-text-jaccard__t-edge-month/trainonly/K1_lr0.001_l21e-05 BIT-IDENTICAL 700 700 0.6838587854926097 0.6838587854926097 263s
+outputs_t50 S1/hiter-tproj/signed/qq-text-jaccard__t-loss-month/trainonly/K1_lr0.001_l20.0001 BIT-IDENTICAL 770 770 0.6815194222551207 0.6815194222551207 395s
+outputs S1/lightgcn/signed/qq-leaf__t-edge-week/trainonly/K1_lr0.01_l20.0001 BIT-IDENTICAL 80 80 0.6934901527254502 0.6934901527254502 250s
+REGRESSION_OK
+All/hiter-tproj/signed/qq-text-jaccard__t-edge-month trainonly/K1_lr0.001_l20.0001 GPU2 == GPU3 3000 750 0.6910258960636586 0.6855116116701291 0.009042200638232186 181s / 179s
+All/hiter-tproj/signed/qq-text-jaccard__t-edge-month refit GPU2 == GPU3 751 750 None 0.6893169950706546 0.00902699591741046 40s / 39s
+filtered/lightgcn-tproj/signed/qq-text-jaccard__t-loss-month trainonly/K1_lr0.001_l21e-05 GPU2 == GPU3 3000 570 0.6685717772378997 0.667922058422754 None 64s / 65s
+filtered/lightgcn-tproj/signed/qq-text-jaccard__t-loss-month refit GPU2 == GPU3 571 570 None 0.6736904393500901 None 12s / 12s
+GPU_TWIN_OK
+outputs_smoke_split_pack/All/hiter-tproj/signed/qq-text-jaccard__t-edge-month/trainonly/K3_lr0.001_l20.0001.json: epochs 300 best_epoch 10 val 0.6197 test 0.6231 diverged None c 0.9896376222792889 80s
+outputs_smoke_split_pack/All/hiter-tproj/signed/qq-text-jaccard__t-loss-month/trainonly/K3_lr0.001_l21e-05.json: epochs 300 best_epoch 40 val 0.6207 test 0.6213 diverged None c 0.952778515591452 80s
+outputs_smoke_split_pack/All/hiter-tproj/signed/qq-text-jaccard__t-edge-month/refit.json: epochs 11 best_epoch 10 val None test 0.6260 diverged None c 0.9896508837557885 3s
+outputs_smoke_split_pack/All/hiter-tproj/signed/qq-text-jaccard__t-loss-month/refit.json: epochs 41 best_epoch 40 val None test 0.6251 diverged None c 0.9528005692989164 7s

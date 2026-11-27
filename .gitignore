@@ -46,3 +46,17 @@ logs/claims_t50_refit/_prepare
 logs/claims_t50_refit/_baselines_S1
 logs/claims_t50_refit/_baselines_S2
 logs/t50_tables_build/
+# Given-split run (outputs_split/: data/Eedi_T34_All.ft and Eedi_T34_filtered.ft with their own train / val / test split): same rules
+# as outputs/, the scratch test folders of jobs/split_check.sbatch, the refit step's links to the grid-point step's prepare / baseline
+# claims (absolute paths), and the build folders of the split tables (jobs/split_after.sh, and the recompiles with the user's captions)
+outputs_split/*/pairs_*.npz
+outputs_split/**/trainonly/*.npz
+outputs_smoke_split/
+outputs_smoke_splitb/
+outputs_smoke_split_pack/
+logs/claims_split_refit/_prepare
+logs/claims_split_refit/_baselines_All
+logs/claims_split_refit/_baselines_filtered
+logs/split_tables_build/
+logs/split_tables_build_usercap/
+logs/split_tables_build_usercap2/

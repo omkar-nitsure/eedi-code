@@ -1,0 +1,1 @@
+4055871.0 2026-11-27T21:24:46 nid007561 gpu2 w0 --setting All --model lightgcn-tproj --design signed --qq text-jaccard --temporal edge-month --layers 1 --lrs 0.001 --l2s 1e-05 --no-refit

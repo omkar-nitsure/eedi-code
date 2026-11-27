@@ -1,0 +1,2 @@
+[All lightgcn-tproj signed qq-text-jaccard t-edge-month] K2_lr0.001_l20.0001: best_epoch 860 val 0.6919 test 0.6868 auc 0.7408 (63s)
+[filtered lightgcn-tproj signed qq-text-jaccard t-edge-month] K1_lr0.001_l20.0001: best_epoch 580 val 0.6721 test 0.6734 auc 0.7350 (17s)

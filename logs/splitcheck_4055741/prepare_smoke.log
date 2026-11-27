@@ -1,0 +1,2 @@
+{"setting": "All", "n_users": 4918, "n_questions": 948, "n_evaluated": 4918, "answers_by_part": {"train": 1102851, "val": 126034, "test": 153842, "other": 0}}
+{"setting": "filtered", "n_users": 2575, "n_questions": 948, "n_evaluated": 2575, "answers_by_part": {"train": 267483, "val": 33019, "test": 48694, "other": 0}}

@@ -1,0 +1,68 @@
+All: Eedi_T34_All.ft, 4918 students (493 without validation answers), 948 questions, 1382727 answers {'train': 1102851, 'val': 126034, 'test': 153842, 'other': 0}; IRT refit test 0.6883 (recomputed)
+model           temporal   chosen                best div     val to-test  refit pooled    auc | HiTER - LightGCN       | recency - none         | - IRT
+lightgcn-tproj  none       K3_lr0.001_l20.0001   1230   0 0.6927  0.6880  0.6913 0.6918 0.7443 |           -            |           -            | +0.0030 p 0.00038  
+lightgcn-tproj  loss-month K3_lr0.001_l20.0001   1530   0 0.6949  0.6890  0.6936 0.6941 0.7471 |           -            | +0.0023 p 0.004     | +0.0053 p 8.2e-07  
+lightgcn-tproj  edge-month K3_lr0.001_l20.0001   1270   0 0.6934  0.6888  0.6925 0.6928 0.7458 |           -            | +0.0012 p 0.01      | +0.0042 p 7.3e-06  
+hiter-tproj     none       K3_lr0.001_l20.0001   2030   6 0.6941  0.6877  0.6915 0.6917 0.7449 | +0.0002 p 0.94      |           -            | +0.0032 p 0.00033  
+hiter-tproj     loss-month K3_lr0.001_l20.0001   2380   6 0.6952* 0.6885  0.6938 0.6946 0.7474 | +0.0001 p 0.72      | +0.0023 p 0.0049    | +0.0054 p 2.6e-07  
+hiter-tproj     edge-month K3_lr0.001_l20.0001   1760   6 0.6941  0.6893  0.6923 0.6930 0.7461 | -0.0003 p 0.86      | +0.0008 p 0.11      | +0.0039 p 1.9e-05  
+* = highest validation accuracy of the dataset
+
+All lightgcn-tproj t-none        minus irt                  +0.0030 [+0.0006, +0.0053] p 0.00038 better/worse/tied 1679/1467/1772
+                                              diverged points: none
+All lightgcn-tproj t-loss-month  minus no_recency           +0.0023 [+0.0007, +0.0039] p 0.004 better/worse/tied 1171/1052/2695
+All lightgcn-tproj t-loss-month  minus irt                  +0.0053 [+0.0027, +0.0079] p 8.2e-07 better/worse/tied 1755/1482/1681
+                                              diverged points: none
+All lightgcn-tproj t-edge-month  minus no_recency           +0.0012 [+0.0001, +0.0024] p 0.01 better/worse/tied 826/688/3404
+All lightgcn-tproj t-edge-month  minus irt                  +0.0042 [+0.0019, +0.0065] p 7.3e-06 better/worse/tied 1710/1450/1758
+                                              diverged points: none
+All hiter-tproj t-none           minus lightgcn_same_recency +0.0002 [-0.0011, +0.0016] p 0.94 better/worse/tied 964/946/3008
+All hiter-tproj t-none           minus irt                  +0.0032 [+0.0007, +0.0055] p 0.00033 better/worse/tied 1728/1511/1679
+                                              diverged points: {'K1_lr0.01_l20.0001': 128, 'K1_lr0.01_l21e-05': 88, 'K2_lr0.01_l20.0001': 88, 'K2_lr0.01_l21e-05': 91, 'K3_lr0.01_l20.0001': 115, 'K3_lr0.01_l21e-05': 116}
+All hiter-tproj t-loss-month     minus lightgcn_same_recency +0.0001 [-0.0009, +0.0012] p 0.72 better/worse/tied 837/757/3324
+All hiter-tproj t-loss-month     minus no_recency           +0.0023 [+0.0007, +0.0038] p 0.0049 better/worse/tied 1192/1017/2709
+All hiter-tproj t-loss-month     minus irt                  +0.0054 [+0.0029, +0.0079] p 2.6e-07 better/worse/tied 1758/1465/1695
+                                              diverged points: {'K1_lr0.01_l20.0001': 85, 'K1_lr0.01_l21e-05': 85, 'K2_lr0.01_l20.0001': 94, 'K2_lr0.01_l21e-05': 98, 'K3_lr0.01_l20.0001': 124, 'K3_lr0.01_l21e-05': 121}
+All hiter-tproj t-edge-month     minus lightgcn_same_recency -0.0003 [-0.0011, +0.0007] p 0.86 better/worse/tied 735/720/3463
+All hiter-tproj t-edge-month     minus no_recency           +0.0008 [-0.0004, +0.0020] p 0.11 better/worse/tied 962/890/3066
+All hiter-tproj t-edge-month     minus irt                  +0.0039 [+0.0017, +0.0062] p 1.9e-05 better/worse/tied 1676/1453/1789
+                                              diverged points: {'K1_lr0.01_l20.0001': 129, 'K1_lr0.01_l21e-05': 128, 'K2_lr0.01_l20.0001': 92, 'K2_lr0.01_l21e-05': 93, 'K3_lr0.01_l20.0001': 111, 'K3_lr0.01_l21e-05': 113}
+
+All: diverged grid points 18 of 72 (18 at lr 1e-2); lr 1e-3 points that diverged: none
+All: chosen best epochs >= 2700: none; chosen points from runs that diverged later: none
+
+filtered: Eedi_T34_filtered.ft, 2575 students (493 without validation answers), 948 questions, 349196 answers {'train': 267483, 'val': 33019, 'test': 48694, 'other': 0}; IRT refit test 0.6828 (recomputed)
+model           temporal   chosen                best div     val to-test  refit pooled    auc | HiTER - LightGCN       | recency - none         | - IRT
+lightgcn-tproj  none       K3_lr0.001_l20.0001   1300   0 0.6780  0.6786  0.6818 0.6851 0.7444 |           -            |           -            | -0.0010 p 0.55     
+lightgcn-tproj  loss-month K3_lr0.01_l20.0001     120   0 0.6774  0.6752  0.6807 0.6845 0.7443 |           -            | -0.0012 p 0.97      | -0.0021 p 0.43     
+lightgcn-tproj  edge-month K3_lr0.001_l20.0001   1350   0 0.6776  0.6793  0.6820 0.6849 0.7444 |           -            | +0.0002 p 0.86      | -0.0008 p 0.63     
+hiter-tproj     none       K3_lr0.001_l20.0001   2210   6 0.6811  0.6797  0.6824 0.6849 0.7430 | +0.0005 p 0.71      |           -            | -0.0004 p 0.79     
+hiter-tproj     loss-month K3_lr0.001_l21e-05    2160   6 0.6796  0.6782  0.6788 0.6824 0.7411 | -0.0018 p 0.17      | -0.0036 p 0.033     | -0.0040 p 0.045    
+hiter-tproj     edge-month K3_lr0.001_l20.0001   2290   6 0.6815* 0.6789  0.6807 0.6839 0.7430 | -0.0013 p 0.74      | -0.0017 p 0.27      | -0.0021 p 0.38     
+* = highest validation accuracy of the dataset
+
+filtered lightgcn-tproj t-none        minus irt                  -0.0010 [-0.0051, +0.0033] p 0.55 better/worse/tied 786/807/982
+                                              diverged points: none
+filtered lightgcn-tproj t-loss-month  minus no_recency           -0.0012 [-0.0045, +0.0022] p 0.97 better/worse/tied 572/617/1386
+filtered lightgcn-tproj t-loss-month  minus irt                  -0.0021 [-0.0067, +0.0024] p 0.43 better/worse/tied 801/817/957
+                                              diverged points: none
+filtered lightgcn-tproj t-edge-month  minus no_recency           +0.0002 [-0.0014, +0.0017] p 0.86 better/worse/tied 291/294/1990
+filtered lightgcn-tproj t-edge-month  minus irt                  -0.0008 [-0.0050, +0.0036] p 0.63 better/worse/tied 795/811/969
+                                              diverged points: none
+filtered hiter-tproj t-none           minus lightgcn_same_recency +0.0005 [-0.0018, +0.0029] p 0.71 better/worse/tied 500/522/1553
+filtered hiter-tproj t-none           minus irt                  -0.0004 [-0.0047, +0.0039] p 0.79 better/worse/tied 809/814/952
+                                              diverged points: {'K1_lr0.01_l20.0001': 118, 'K1_lr0.01_l21e-05': 123, 'K2_lr0.01_l20.0001': 88, 'K2_lr0.01_l21e-05': 88, 'K3_lr0.01_l20.0001': 108, 'K3_lr0.01_l21e-05': 109}
+filtered hiter-tproj t-loss-month     minus lightgcn_same_recency -0.0018 [-0.0055, +0.0019] p 0.17 better/worse/tied 651/679/1245
+filtered hiter-tproj t-loss-month     minus no_recency           -0.0036 [-0.0069, -0.0004] p 0.033 better/worse/tied 543/586/1446
+filtered hiter-tproj t-loss-month     minus irt                  -0.0040 [-0.0087, +0.0007] p 0.045 better/worse/tied 798/882/895
+                                              diverged points: {'K1_lr0.01_l20.0001': 117, 'K1_lr0.01_l21e-05': 117, 'K2_lr0.01_l20.0001': 93, 'K2_lr0.01_l21e-05': 97, 'K3_lr0.01_l20.0001': 125, 'K3_lr0.01_l21e-05': 123}
+filtered hiter-tproj t-edge-month     minus lightgcn_same_recency -0.0013 [-0.0036, +0.0009] p 0.74 better/worse/tied 503/525/1547
+filtered hiter-tproj t-edge-month     minus no_recency           -0.0017 [-0.0035, +0.0001] p 0.27 better/worse/tied 346/370/1859
+filtered hiter-tproj t-edge-month     minus irt                  -0.0021 [-0.0064, +0.0022] p 0.38 better/worse/tied 815/817/943
+                                              diverged points: {'K1_lr0.01_l20.0001': 117, 'K1_lr0.01_l21e-05': 122, 'K2_lr0.01_l20.0001': 90, 'K2_lr0.01_l21e-05': 91, 'K3_lr0.01_l20.0001': 110, 'K3_lr0.01_l21e-05': 110}
+
+filtered: diverged grid points 18 of 72 (18 at lr 1e-2); lr 1e-3 points that diverged: none
+filtered: chosen best epochs >= 2700: none; chosen points from runs that diverged later: none
+
+checks passed: 12 variants / 156 records; check_records' 72 problem lines are exactly the diverged points' two lines each; IRT = baselines.json; question graph 1642 pairs in every record
+written /users/onitsure/EEDI/logs/split_tables_build/split_results.json

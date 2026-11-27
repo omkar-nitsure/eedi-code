@@ -1,0 +1,1 @@
+4055866.0 2026-11-27T21:26:52 nid007548 gpu0 w0 --setting filtered --model lightgcn-tproj --design signed --qq text-jaccard --temporal edge-month --layers 2 --lrs 0.01 --l2s 1e-05 --no-refit

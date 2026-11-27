@@ -5,7 +5,7 @@ Edge designs.
   signed    wrong answers enter the propagation with sign -1 (same normalisation as unsigned; graph.py).
 Temporal variants: none; loss (each training answer's BCE term weighted by its temporal weight, the WWW / TEAQR way); edge (the answer
   edges' weights a = temporal weight in the propagation, the WSDM --temporal-edges way). Unit week or month (data.temporal_weights).
-  The weights of a graph or loss are measured at its reference time (data.stage).
+  The weights of a graph or loss are measured at its reference time (data.stage); clipped (delta >= 0) for the given-split datasets.
 
 Loss: mean binary cross-entropy of sigmoid(z_u . z_q) against IsCorrect over the scored training answers (temporal-loss variant: mean of
   w * BCE), plus l2 * (sum of ||E0||^2 of the scored pairs' student and question rows) / number of scored pairs (the WWW ego L2).
@@ -61,7 +61,7 @@ class StageTensors:
     def _tw(self, idx, ref):
         if self.temporal == "none":
             return None
-        return torch.from_numpy(D.temporal_weights(ref, self.d["t"][idx], self.unit)).float().to(self.device)
+        return torch.from_numpy(D.temporal_weights(ref, self.d["t"][idx], self.unit, clip=self.d.get("recency_clip", False))).float().to(self.device)
 
     def _graph(self, idx, ref):
         u, q, _, sign = self._edges(idx)

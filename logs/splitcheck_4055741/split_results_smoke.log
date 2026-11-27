@@ -1,0 +1,25 @@
+All: Eedi_T34_All.ft, 4918 students (493 without validation answers), 948 questions, 1382727 answers {'train': 1102851, 'val': 126034, 'test': 153842, 'other': 0}; IRT refit test 0.6883 (recomputed)
+model           temporal   chosen                best div     val to-test  refit pooled    auc | HiTER - LightGCN       | recency - none         | - IRT
+hiter-tproj     edge-month K2_lr0.01_l21e-05        0   0 0.6210* 0.6245  0.6266 0.6302 0.6790 |           -            |           -            | -0.0618 p 4.3e-177 
+* = highest validation accuracy of the dataset
+
+All hiter-tproj t-edge-month     minus irt                  -0.0618 [-0.0661, -0.0574] p 4.3e-177 better/worse/tied 1098/2635/1185
+                                              diverged points: none
+
+All: diverged grid points 0 of 12 (0 at lr 1e-2); lr 1e-3 points that diverged: none
+All: chosen best epochs >= 18: none; chosen points from runs that diverged later: none
+
+filtered: Eedi_T34_filtered.ft, 2575 students (493 without validation answers), 948 questions, 349196 answers {'train': 267483, 'val': 33019, 'test': 48694, 'other': 0}; IRT refit test 0.6828 (recomputed)
+model           temporal   chosen                best div     val to-test  refit pooled    auc | HiTER - LightGCN       | recency - none         | - IRT
+lightgcn-tproj  loss-month K1_lr0.01_l21e-05       10   0 0.6128* 0.6181  0.6240 0.6260 0.6790 |           -            |           -            | -0.0588 p 5.5e-66  
+* = highest validation accuracy of the dataset
+
+filtered lightgcn-tproj t-loss-month  minus irt                  -0.0588 [-0.0660, -0.0517] p 5.5e-66 better/worse/tied 595/1292/688
+                                              diverged points: none
+
+filtered: diverged grid points 0 of 12 (0 at lr 1e-2); lr 1e-3 points that diverged: none
+filtered: chosen best epochs >= 18: none; chosen points from runs that diverged later: none
+
+checks passed: 2 variants / 26 records; check_records' 0 problem lines are exactly the diverged points' two lines each; IRT = baselines.json; question graph 1642 pairs in every record
+written /users/onitsure/EEDI/logs/splitcheck_4055741/split_results_smoke.json
+SPLIT_RESULTS_SMOKE_OK

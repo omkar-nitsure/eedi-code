@@ -1,0 +1,12 @@
+  ok All: 1382727 answers = the file (order, ids, labels, times), parts = Dataset, 4918 students all evaluated (493 without validation answers), answers = Eedi_model_df_T34.ft rows, tags = its SubjectId, reference times
+  ok filtered: 349196 answers = the file (order, ids, labels, times), parts = Dataset, 2575 students all evaluated (493 without validation answers), answers = Eedi_model_df_T34.ft rows, tags = its SubjectId, reference times
+  ok filtered = All restricted to the filtered students (same answers, same parts)
+  ok clipped temporal weights (synthetic: earlier answers as before, later answers delta 0, NaT weight 1; unclipped refuses)
+  ok All stages: answer sets, reference times, no leakage (planted leaks caught); tests/test_data.py stages; answers later than their reference time {'trainonly train': 10533, 'trainonly test_graph': 7801, 'refit train': 7801, 'refit test_graph': 7801}
+  ok All clipped weights on every stage (= integer-ns weeks / calendar months, exactly) and in the stage tensors (loss / edge x week / month, both stages; answers later than their reference: weight 1, up to 10533 per stage)
+  ok All baselines recomputed with pandas (both stages, all 4918 students tested); IRT logit
+  ok filtered stages: answer sets, reference times, no leakage (planted leaks caught); tests/test_data.py stages; answers later than their reference time {'trainonly train': 2774, 'trainonly test_graph': 2393, 'refit train': 2393, 'refit test_graph': 2393}
+  ok filtered clipped weights on every stage (= integer-ns weeks / calendar months, exactly) and in the stage tensors (loss / edge x week / month, both stages; answers later than their reference: weight 1, up to 2774 per stage)
+  ok filtered baselines recomputed with pandas (both stages, all 2575 students tested); IRT logit
+  ok question graph: text-jaccard of both datasets = S1's at threshold 50 (1,642 pairs of text 4,489 AND jaccard 11,670; same 948 questions)
+ALL GIVEN-SPLIT TESTS PASSED (data)

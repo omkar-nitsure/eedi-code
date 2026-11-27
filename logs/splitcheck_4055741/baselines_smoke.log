@@ -1,0 +1,9 @@
+All always_correct  train-only test acc/student 0.5107  refit test acc/student 0.5107
+All student_rate    train-only test acc/student 0.6188  refit test acc/student 0.6244
+All question_rate   train-only test acc/student 0.6228  refit test acc/student 0.6246
+All irt             train-only test acc/student 0.6847  refit test acc/student 0.6883
+filtered always_correct  train-only test acc/student 0.5327  refit test acc/student 0.5327
+filtered student_rate    train-only test acc/student 0.6166  refit test acc/student 0.6224
+filtered question_rate   train-only test acc/student 0.6225  refit test acc/student 0.6233
+filtered irt             train-only test acc/student 0.6787  refit test acc/student 0.6828
+baselines exit 0

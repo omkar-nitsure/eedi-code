@@ -1,0 +1,18 @@
+== Fri Nov 27 21:24:43 CET 2026 split_finish job 4055866 restart 0 partition preemptable nodes nid007548 OUT=outputs_split points 144 refits 12 claims /users/onitsure/EEDI/logs/claims_split_points /users/onitsure/EEDI/logs/claims_split_refit epochs 3000 smoke 0
+gate: check job 4055741 passed everything; packed HiTER K3 x2 peak 90226 of 97871 MiB -> 1 workers per GPU
+-- step 1: prepare, baselines, grid points  21:24:43 (stop claiming after 1500 s; 0 = no limit; PREPARE_ARGS=--given-split BASELINE_SETTINGS='All filtered' OUT=outputs_split CHECK_EPOCHS=3000 PER_GPU=1)
+== Fri Nov 27 21:24:43 CET 2026 job 4055866 restart 0 partition preemptable nodes nid007548 (1) PER_GPU=1 THREADS=8 OUT=outputs_split TASKS=/users/onitsure/EEDI/jobs/tasks_split_points.txt (144) CLAIM=/users/onitsure/EEDI/logs/claims_split_points EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=1500 MIN_ANSWERS=200 PREPARE_ARGS='--given-split' BASELINE_SETTINGS='All filtered' logs /users/onitsure/EEDI/logs/run_4055866_r0
+nid007548: workers done Fri Nov 27 21:28:27 CET 2026
+srun exit 0 Fri Nov 27 21:28:28 CET 2026
+Fri Nov 27 21:28:28 CET 2026: 144 of 144 tasks done; failures in this job: 0
+final check not run by this job (unfinished tasks or baselines, or already done by another job)
+== end Fri Nov 27 21:28:28 CET 2026
+-- step 2: refits  21:28:28 (stop claiming after 1275 s; 0 = no limit)
+== Fri Nov 27 21:28:28 CET 2026 job 4055866 restart 0 partition preemptable nodes nid007548 (1) PER_GPU=1 THREADS=8 OUT=outputs_split TASKS=/users/onitsure/EEDI/jobs/tasks_split_refit.txt (12) CLAIM=/users/onitsure/EEDI/logs/claims_split_refit EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=1275 MIN_ANSWERS=200 PREPARE_ARGS='--given-split' BASELINE_SETTINGS='All filtered' logs /users/onitsure/EEDI/logs/run_4055866_r0
+nid007548: workers done Fri Nov 27 21:30:30 CET 2026
+srun exit 0 Fri Nov 27 21:30:31 CET 2026
+Fri Nov 27 21:30:31 CET 2026: 9 of 12 tasks done; failures in this job: 0
+final check not run by this job (unfinished tasks or baselines, or already done by another job)
+== end Fri Nov 27 21:30:31 CET 2026
+-- step 3: 9 of 12 refits done  21:30:31
+refits unfinished: step 3 not run by this job

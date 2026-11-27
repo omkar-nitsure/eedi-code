@@ -1,0 +1,9 @@
+ok eedi/lorentz.py = WSDM wsdm/lorentz.py (same bytes)
+ok HiTER = WSDM LKGRLightGCNEncoder + log0_dot: outputs and gradients (24 configurations)
+ok flat limit: HiTER -> signed LightGCN, error proportional to c (7.0e-04 at c = 1e-2, 7.0e-06 at c = 1e-4)
+ok curvature clamp at 0.01
+  ok signed loss: loss formula, determinism, label independence, recorded = saved metrics, c = 0.9693
+  ok signed edge: loss formula, determinism, label independence, recorded = saved metrics, c = 0.9683
+  ok unsigned none: loss formula, determinism, label independence, recorded = saved metrics, c = 1.0004
+ok HiTER training on the real data
+ALL HITER TESTS PASSED

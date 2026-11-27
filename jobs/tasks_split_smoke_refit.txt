@@ -1,0 +1,2 @@
+--setting All --model hiter-tproj --design signed --qq text-jaccard --temporal edge-month --epochs 20
+--setting filtered --model lightgcn-tproj --design signed --qq text-jaccard --temporal loss-month --epochs 20

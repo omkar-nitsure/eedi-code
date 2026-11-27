@@ -1,0 +1,9 @@
+[All hiter-tproj signed qq-text-jaccard t-none] K2_lr0.001_l20.0001: best_epoch 1280 val 0.6922 test 0.6861 auc 0.7386 (262s)
+!! non-finite loss at epoch 123: training stopped
+[filtered hiter-tproj signed qq-text-jaccard t-loss-month] K3_lr0.01_l21e-05: best_epoch 120 val 0.6653 test 0.6671 auc 0.7318 (6s)
+[filtered hiter-tproj signed qq-text-jaccard t-edge-month] K3_lr0.001_l21e-05: best_epoch 1750 val 0.6810 test 0.6803 auc 0.7418 (127s)
+[All lightgcn-tproj signed qq-text-jaccard t-none] K1_lr0.01_l20.0001: best_epoch 90 val 0.6892 test 0.6836 auc 0.7353 (45s)
+[All lightgcn-tproj signed qq-text-jaccard t-edge-month] K3_lr0.01_l20.0001: best_epoch 150 val 0.6929 test 0.6893 auc 0.7423 (76s)
+[filtered lightgcn-tproj signed qq-text-jaccard t-none] K2_lr0.01_l20.0001: best_epoch 120 val 0.6737 test 0.6743 auc 0.7365 (22s)
+[filtered lightgcn-tproj signed qq-text-jaccard t-edge-month] K1_lr0.01_l21e-05: best_epoch 100 val 0.6695 test 0.6696 auc 0.7303 (17s)
+[All hiter-tproj signed qq-text-jaccard t-none] REFIT K3_lr0.001_l20.0001 x 2031 epochs: test 0.6915 auc 0.7449 (255s)

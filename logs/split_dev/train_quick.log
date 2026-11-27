@@ -1,0 +1,8 @@
+  ok All hiter-tproj t-edge-month: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (2575 test students, 2082 validation)
+  ok All lightgcn-tproj t-loss-month: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (2575 test students, 2082 validation)
+  ok filtered hiter-tproj t-loss-month: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (2575 test students, 2082 validation)
+  ok filtered lightgcn-tproj t-edge-month: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (2575 test students, 2082 validation)
+  ok filtered hiter-tproj t-none-None: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (2575 test students, 2082 validation)
+  ok filtered lightgcn-tproj t-loss-week: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (2575 test students, 2082 validation)
+  ok refit of both models (last of the epochs, all students tested)
+QUICK TRAIN OK

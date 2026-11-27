@@ -1,0 +1,51 @@
+== Fri Nov 27 21:13:50 CET 2026 split_chain on clariden-ln001: GATE=4055741 NP=6 NN=3 MAX=40
+21:13:57 submitted eedi_split_p2113 = 4055831 (preemptable,normal)
+21:13:59 submitted eedi_split_n2114 = 4055833 (normal)
+21:14:02 submitted eedi_split_d2115 = 4055834 (2 nodes, debug,normal)
+21:15:03 submitted eedi_split_p2116 = 4055841 (preemptable,normal)
+21:15:05 submitted eedi_split_n2117 = 4055842 (normal)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+21:16:08 submitted eedi_split_p2118 = 4055866 (preemptable,normal)
+21:16:09 submitted eedi_split_n2119 = 4055867 (normal)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+21:17:10 submitted eedi_split_p2120 = 4055871 (preemptable,normal)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+21:18:11 submitted eedi_split_p2121 = 4055876 (preemptable,normal)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+21:19:14 submitted eedi_split_p2122 = 4055887 (preemptable,normal)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+21:31:26 submitted eedi_split_p2123 = 4055959 (preemptable,normal)
+sbatch: error: QOSMaxSubmitJobPerUserLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+21:32:31 submitted eedi_split_p2124 = 4055970 (preemptable,normal)
+21:33:31 submitted eedi_split_p2125 = 4055979 (preemptable,normal)
+21:33:32 submitted eedi_split_d2126 = 4055980 (2 nodes, debug,normal)
+21:35:32 step 3 started (/users/onitsure/EEDI/logs/claims_split_refit/_finish): chain stops
+21:35:33 cancelled queued jobs: 4055959 4055876 4055833 4055887 4055842 4055867 4055980 4055970 4055979

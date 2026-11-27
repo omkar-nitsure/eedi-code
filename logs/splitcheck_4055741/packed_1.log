@@ -1,0 +1,2 @@
+[All hiter-tproj signed qq-text-jaccard t-loss-month] K3_lr0.001_l21e-05: best_epoch 40 val 0.6207 test 0.6213 auc 0.6770 (80s)
+[All hiter-tproj signed qq-text-jaccard t-loss-month] REFIT K3_lr0.001_l21e-05 x 41 epochs: test 0.6251 auc 0.6780 (7s)

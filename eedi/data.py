@@ -31,6 +31,15 @@ Question-question edges (optional, static question metadata):
   text          WWW's text rule (eedi/text.py): pairs whose SBERT question-text cosine is in the top 1% of all pairs.
   text-jaccard  WWW's question graph (teaqr.data.build_qq_edges): pairs in BOTH the text graph and the jaccard graph.
   (TEXT_QQ_RULES are kept apart from QQ_RULES so that the original 120-variant grid, all_variants(), is unchanged.)
+
+Given-split datasets (settings GIVEN_SETTINGS = "All", "filtered"; build_given): Eedi_T34_All.ft / Eedi_T34_filtered.ft, one row per
+answer (UserId, QuestionId, AnswerId, IsCorrect, DateAnswered, QuizId, Dataset), with their own split, the column Dataset = train / val /
+test, used as given. Every student of the file is evaluated (no threshold, no other students); some students have no validation
+answers (493 in each file). The question tags (SubjectId paths) come from Eedi_model_df_T34.ft by QuestionId (the files have none).
+The split is not chronological within a student: a training answer can be later than the student's first validation or test answer.
+Temporal weights are therefore clipped (recency_clip): delta = max(0, delta), an answer later than its reference time has weight 1.
+Reference times as above (first validation answer, first test answer); a student without validation answers has t_val_ref = their
+first test answer (the next time the model is used for them). The stages are those above (no other students).
 """
 import ast
 import hashlib
@@ -47,6 +56,10 @@ QQ_TARGET_DENSITY = 0.01
 TRAIN, VAL, TEST, OTHER = 0, 1, 2, 3
 PART_NAMES = {TRAIN: "train", VAL: "val", TEST: "test", OTHER: "other"}
 SETTINGS = ("S1", "S2")
+GIVEN_DATA = {"All": ("/users/onitsure/EEDI/data/Eedi_T34_All.ft", "cc233612c09a8ee387dac860466a9a95"),
+              "filtered": ("/users/onitsure/EEDI/data/Eedi_T34_filtered.ft", "1060ce415fc6bed781eb01e7707982ad")}
+GIVEN_SETTINGS = tuple(GIVEN_DATA)                                     # kept apart from SETTINGS: prepare / all_variants unchanged
+GIVEN_PARTS = {"train": TRAIN, "val": VAL, "test": TEST}
 QQ_RULES = ("none", "jaccard", "leaf")
 TEXT_QQ_RULES = ("text", "text-jaccard")
 ALL_QQ_RULES = QQ_RULES + TEXT_QQ_RULES
@@ -192,27 +205,32 @@ def build_qq(paths, rule, question_ids=None):
     return src, dst, info
 
 
-def week_delta(t_ref, t_a):
-    """Whole weeks between t_a and t_ref (t_a <= t_ref), as int64."""
+def week_delta(t_ref, t_a, clip=False):
+    """Whole weeks between t_a and t_ref (t_a <= t_ref), as int64. clip: t_a may be later than t_ref, delta = max(0, floor(...))."""
     days = (t_ref - t_a) / np.timedelta64(1, "D")
+    if clip:
+        return np.maximum(np.floor(days / 7).astype(np.int64), 0)
     assert np.all(days >= 0), "an answer is later than its reference time"
     return np.floor(days / 7).astype(np.int64)
 
 
-def month_delta(t_ref, t_a):
-    """Calendar months between t_a and t_ref (WWW: 12 (y_ref - y_a) + (m_ref - m_a))."""
+def month_delta(t_ref, t_a, clip=False):
+    """Calendar months between t_a and t_ref (WWW: 12 (y_ref - y_a) + (m_ref - m_a)). clip: t_a may be later, delta = max(0, ...)."""
     r, a = pd.DatetimeIndex(t_ref), pd.DatetimeIndex(t_a)
+    if clip:
+        return np.maximum((12 * (r.year - a.year) + (r.month - a.month)).to_numpy().astype(np.int64), 0)
     assert np.all(np.asarray(t_ref) >= np.asarray(t_a)), "an answer is later than its reference time"
     return (12 * (r.year - a.year) + (r.month - a.month)).to_numpy().astype(np.int64)
 
 
-def temporal_weights(t_ref, t_a, unit):
-    """1 / (1 + delta); t_ref NaT (a never-evaluated student) -> weight 1."""
+def temporal_weights(t_ref, t_a, unit, clip=False):
+    """1 / (1 + delta); t_ref NaT (a never-evaluated student) -> weight 1. clip (the given-split datasets): an answer later than its
+    reference time has delta 0 (weight 1) instead of failing."""
     t_ref, t_a = np.asarray(t_ref, dtype="datetime64[ns]"), np.asarray(t_a, dtype="datetime64[ns]")
     w = np.ones(len(t_a), dtype=np.float64)
     m = ~np.isnat(t_ref)
     if m.any():
-        delta = week_delta(t_ref[m], t_a[m]) if unit == "week" else month_delta(t_ref[m], t_a[m])
+        delta = week_delta(t_ref[m], t_a[m], clip) if unit == "week" else month_delta(t_ref[m], t_a[m], clip)
         assert (delta >= 0).all()
         w[m] = 1.0 / (1.0 + delta)
     return w
@@ -258,6 +276,69 @@ def build(setting, qq_rule="none", path=DATA_PATH, min_answers=MIN_ANSWERS, df=N
                 qq_src=qq_src, qq_dst=qq_dst, qq_info=qq_info, split_fingerprint=split_fp, paths=paths)
 
 
+def load_given(setting):
+    """A given-split dataset (GIVEN_DATA), checked, with each question's SubjectId from Eedi_model_df_T34.ft."""
+    path, md5 = GIVEN_DATA[setting]
+    got = file_md5(path)
+    assert got == md5, f"{path}: md5 {got}, expected {md5}"
+    df = pd.read_feather(path, columns=["UserId", "QuestionId", "AnswerId", "IsCorrect", "DateAnswered", "Dataset"])
+    assert df.notna().all().all(), "missing values"
+    assert set(df["IsCorrect"].unique()) <= {0, 1}, "IsCorrect is not 0/1"
+    assert set(df["Dataset"].unique()) == set(GIVEN_PARTS), f"Dataset values {sorted(df['Dataset'].unique())}"
+    assert not df.duplicated(["UserId", "QuestionId"]).any(), "a student answers a question twice"
+    assert df["AnswerId"].is_unique
+    tags = load_answers()                                               # md5-checked; one SubjectId per question (asserted there)
+    q_subj = tags.drop_duplicates("QuestionId").set_index("QuestionId")["SubjectId"]
+    assert df["QuestionId"].isin(q_subj.index).all(), "a question without a SubjectId in Eedi_model_df_T34.ft"
+    df["SubjectId"] = df["QuestionId"].map(q_subj).to_numpy()
+    return df.reset_index(drop=True)
+
+
+def build_given(setting, qq_rule="none", df=None):
+    """build() for a given-split dataset (GIVEN_SETTINGS): the file's own split, every student evaluated, clipped temporal weights."""
+    assert setting in GIVEN_SETTINGS and qq_rule in ALL_QQ_RULES
+    d = load_given(setting) if df is None else df
+    part = d["Dataset"].map(GIVEN_PARTS).to_numpy(np.int8)
+    user_ids = np.sort(d["UserId"].unique())
+    question_ids = np.sort(d["QuestionId"].unique())
+    u2idx = {u: i for i, u in enumerate(user_ids)}
+    q2idx = {q: i for i, q in enumerate(question_ids)}
+    u = d["UserId"].map(u2idx).to_numpy(np.int64)
+    q = d["QuestionId"].map(q2idx).to_numpy(np.int64)
+    t = d["DateAnswered"].to_numpy("datetime64[ns]")
+    for p_code in (TRAIN, TEST):
+        assert np.bincount(u[part == p_code], minlength=len(user_ids)).min() > 0, f"a student without {PART_NAMES[p_code]} answers"
+
+    t_val_ref = np.full(len(user_ids), np.datetime64("NaT"), dtype="datetime64[ns]")
+    t_test_ref = t_val_ref.copy()
+    for p_code, ref in ((VAL, t_val_ref), (TEST, t_test_ref)):
+        m = part == p_code
+        first = pd.Series(t[m]).groupby(u[m]).min()
+        ref[first.index.to_numpy()] = first.to_numpy("datetime64[ns]")
+    no_val = np.isnat(t_val_ref)
+    t_val_ref[no_val] = t_test_ref[no_val]                              # no validation answers: the first test answer
+    assert not np.isnat(t_val_ref).any() and not np.isnat(t_test_ref).any()
+
+    paths = subject_paths(d, question_ids)
+    qq_src, qq_dst, qq_info = build_qq(paths, qq_rule, question_ids)
+
+    split_fp = hashlib.sha1(np.stack([d["AnswerId"].to_numpy(np.int64), part.astype(np.int64)], 1).tobytes()).hexdigest()
+    path, md5 = GIVEN_DATA[setting]
+    return dict(setting=setting, qq_rule=qq_rule, min_answers=None, n_users=len(user_ids), n_questions=len(question_ids), user_ids=user_ids,
+                question_ids=question_ids, u=u, q=q, y=d["IsCorrect"].to_numpy(np.int64), t=t, part=part, answer_id=d["AnswerId"].to_numpy(),
+                is_eval_user=np.ones(len(user_ids), dtype=bool), n_evaluated=len(user_ids), t_val_ref=t_val_ref, t_test_ref=t_test_ref,
+                qq_src=qq_src, qq_dst=qq_dst, qq_info=qq_info, split_fingerprint=split_fp, paths=paths,
+                split="given", recency_clip=True, data_path=path, data_md5=md5, n_students_without_val=int(no_val.sum()))
+
+
+def build_any(setting, qq_rule="none", min_answers=MIN_ANSWERS):
+    """build() for S1 / S2, build_given() for the given-split datasets (min_answers must then be the default: no threshold)."""
+    if setting in GIVEN_SETTINGS:
+        assert min_answers == MIN_ANSWERS, "--min-answers does not apply to the given-split datasets"
+        return build_given(setting, qq_rule)
+    return build(setting, qq_rule, min_answers=min_answers)
+
+
 def stage(d, stage_name):
     """Index arrays of one stage. Every 'graph' is a set of answers (rows of d) used as message-passing edges; 'train' are the answers
     the loss is computed on (each epoch some of them are hidden from the graph, train.py); 'val' / 'test' the scored pairs. ref_* are
@@ -291,6 +372,12 @@ def check_stage(d, s):
         assert not np.isin(val, s["val_graph"]).any(), "LEAKAGE: validation answers in the validation graph"
         assert not np.isin(val, test).any()
     assert (d["part"][s["test"]] == TEST).all()
+    if d.get("recency_clip"):
+        # given split: answers may be later than their reference time (clipped weights); every student has both reference times
+        assert d["is_eval_user"].all()
+        for idx, ref in ((s["train"], s["train_ref"]), (s["test_graph"], s["test_graph_ref"])):
+            assert not np.isnat(ref).any(), "a student of a given-split dataset lacks a reference time"
+        return
     for idx, ref in ((s["train"], s["train_ref"]), (s["test_graph"], s["test_graph_ref"])):
         m = ~np.isnat(ref)
         assert (d["t"][idx][m] < ref[m]).all(), "an answer in a graph or loss is not earlier than its student's reference time"

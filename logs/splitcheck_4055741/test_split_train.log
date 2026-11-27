@@ -1,0 +1,13 @@
+  ok All hiter-tproj t-edge-month: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (4918 test students, 4425 validation)
+  ok All lightgcn-tproj t-loss-month: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (4918 test students, 4425 validation)
+  ok filtered hiter-tproj t-loss-month: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (2575 test students, 2082 validation)
+  ok filtered lightgcn-tproj t-edge-month: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (2575 test students, 2082 validation)
+  ok filtered hiter-tproj t-none-None: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (2575 test students, 2082 validation)
+  ok filtered lightgcn-tproj t-loss-week: first-epoch loss (clipped weights), determinism, test / validation label independence, recorded = saved metrics (2575 test students, 2082 validation)
+  ok refit of both models (last of the epochs, all students tested)
+ok loss formula (BCE, temporal loss weights, ego L2) and hold-out fraction
+ok determinism and label independence (trainonly)
+ok determinism and label independence (refit)
+ok refit uses the last of `epochs` epochs
+  ok tests/test_train.py loss formula, determinism, label independence (both stages), refit length on filtered
+ALL GIVEN-SPLIT TESTS PASSED (train)

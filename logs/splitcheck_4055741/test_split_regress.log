@@ -1,0 +1,8 @@
+  ok threshold 200 S1: build (none, jaccard), stages, temporal weights, stage tensors = the backed-up data.py
+  ok threshold 200 S2: build (none, jaccard), stages, temporal weights, stage tensors = the backed-up data.py
+  ok threshold 50 S1: build (none, jaccard), stages, temporal weights, stage tensors = the backed-up data.py
+  ok threshold 50 S2: build (none, jaccard), stages, temporal weights, stage tensors = the backed-up data.py
+  ok split fingerprints = outputs/S1, outputs_t50/S1; S1 provenance keys and values as before; build_any dispatch
+  ok outputs_t50: check_records output = the backed-up version's (66 variants, 858 records checked, exit 1); tables.py frames = the backed-up version's (66 variants)
+  ok outputs_hiter_text: check_records output = the backed-up version's (24 variants, 312 records checked, exit 1); tables.py frames = the backed-up version's (24 variants)
+ALL GIVEN-SPLIT TESTS PASSED (regress)

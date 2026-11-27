@@ -1,0 +1,192 @@
+{
+ "setting": "filtered",
+ "model": "hiter-tproj",
+ "design": "signed",
+ "qq": "text-jaccard",
+ "temporal": "none",
+ "temporal_mode": "none",
+ "unit": null,
+ "hidden": 64,
+ "eval_every": 10,
+ "holdout": 0.5,
+ "seed": 0,
+ "device": "cuda",
+ "threads": 8,
+ "text_features": {
+  "text_path": "/users/onitsure/EEDI/data/Eddi_text_extracted_questions.csv",
+  "text_md5": "694e33254e88f8c220d9391d192944a0",
+  "text_column": "complete_question",
+  "sbert_model": "all-MiniLM-L6-v2",
+  "emb_md5": "a1ab47510fc3da49e527af839ff2baea"
+ },
+ "stage": "trainonly",
+ "layers": 1,
+ "lr": 0.01,
+ "l2": 0.0001,
+ "epochs": 3000,
+ "best_epoch": 100,
+ "val": {
+  "acc_student": 0.6704205385008423,
+  "acc_pooled": 0.6747630152336533,
+  "auc": 0.7364920986965751,
+  "n_pairs": 33019,
+  "n_students": 2082
+ },
+ "test": {
+  "acc_student": 0.6683869531003324,
+  "acc_pooled": 0.6731219452088553,
+  "auc": 0.7314899335642735,
+  "n_pairs": 48694,
+  "n_students": 2575
+ },
+ "curve": [
+  {
+   "epoch": 0,
+   "loss": 0.6930057986091246,
+   "val_acc_student": 0.6099272251518494,
+   "val_acc_pooled": 0.6164026772464338,
+   "val_auc": 0.6615615855350194
+  },
+  {
+   "epoch": 10,
+   "loss": 0.6297117329199987,
+   "val_acc_student": 0.6089967708091407,
+   "val_acc_pooled": 0.6138586874223931,
+   "val_auc": 0.6739869729312749
+  },
+  {
+   "epoch": 20,
+   "loss": 0.6174209265351611,
+   "val_acc_student": 0.6040169983119356,
+   "val_acc_pooled": 0.6076501408280082,
+   "val_auc": 0.6836014328545047
+  },
+  {
+   "epoch": 30,
+   "loss": 0.6082280987358551,
+   "val_acc_student": 0.613404411236156,
+   "val_acc_pooled": 0.6176141009721675,
+   "val_auc": 0.6963303977159215
+  },
+  {
+   "epoch": 40,
+   "loss": 0.5946373090444893,
+   "val_acc_student": 0.6262910325553892,
+   "val_acc_pooled": 0.6327871831369818,
+   "val_auc": 0.7046531464280392
+  },
+  {
+   "epoch": 50,
+   "loss": 0.579764972841548,
+   "val_acc_student": 0.6416558924608347,
+   "val_acc_pooled": 0.65053454071898,
+   "val_auc": 0.717645068097109
+  },
+  {
+   "epoch": 60,
+   "loss": 0.5636473065282445,
+   "val_acc_student": 0.6569880103472421,
+   "val_acc_pooled": 0.6645264847512039,
+   "val_auc": 0.7272193295386652
+  },
+  {
+   "epoch": 70,
+   "loss": 0.5479710009445684,
+   "val_acc_student": 0.6642191952838378,
+   "val_acc_pooled": 0.6686756110118417,
+   "val_auc": 0.7327385884146405
+  },
+  {
+   "epoch": 80,
+   "loss": 0.5401720798238596,
+   "val_acc_student": 0.6680787026543289,
+   "val_acc_pooled": 0.6730973076107696,
+   "val_auc": 0.7353985568223784
+  },
+  {
+   "epoch": 90,
+   "loss": 0.5301388700890839,
+   "val_acc_student": 0.6703435300499956,
+   "val_acc_pooled": 0.6749750143856568,
+   "val_auc": 0.7364474581908992
+  },
+  {
+   "epoch": 100,
+   "loss": 0.5226972684754458,
+   "val_acc_student": 0.6704205385008423,
+   "val_acc_pooled": 0.6747630152336533,
+   "val_auc": 0.7364920986965751
+  },
+  {
+   "epoch": 110,
+   "loss": 0.5145685689426094,
+   "val_acc_student": 0.6693130894344894,
+   "val_acc_pooled": 0.6745510160816499,
+   "val_auc": 0.7349512560186304
+  }
+ ],
+ "epochs_run": 118,
+ "diverged_at_epoch": 118,
+ "elapsed_s": 2.7307629585266113,
+ "curvature_c": 0.019059578752848777,
+ "data_path": "/users/onitsure/EEDI/data/Eedi_T34_filtered.ft",
+ "data_md5": "1060ce415fc6bed781eb01e7707982ad",
+ "min_answers": null,
+ "split": "given",
+ "recency_clip": true,
+ "n_students_without_val": 493,
+ "split_fingerprint": "d3155095752e747c38b46e74e7c2f59f231d7ca4",
+ "n_users": 2575,
+ "n_questions": 948,
+ "n_evaluated": 2575,
+ "qq_info": {
+  "text_path": "/users/onitsure/EEDI/data/Eddi_text_extracted_questions.csv",
+  "text_md5": "694e33254e88f8c220d9391d192944a0",
+  "text_column": "complete_question",
+  "sbert_model": "all-MiniLM-L6-v2",
+  "emb_md5": "a1ab47510fc3da49e527af839ff2baea",
+  "text_threshold": 0.6887632909537165,
+  "text_pairs": 4489,
+  "jaccard_threshold": 1.0,
+  "jaccard_pairs": 11670,
+  "questions_without_qq_edge": 80,
+  "qq_degree_median": 3.0,
+  "qq_degree_max": 16,
+  "n_pairs": 1642,
+  "density": 0.00365800952597365
+ },
+ "torch": "2.13.0+cu130",
+ "python": "3.13.5",
+ "host": "nid007666",
+ "slurm_job": "4055834",
+ "written": "2026-11-27T21:25:36",
+ "argv": [
+  "run_eedi.py",
+  "variant",
+  "--setting",
+  "filtered",
+  "--model",
+  "hiter-tproj",
+  "--design",
+  "signed",
+  "--qq",
+  "text-jaccard",
+  "--temporal",
+  "none",
+  "--layers",
+  "1",
+  "--lrs",
+  "0.01",
+  "--l2s",
+  "0.0001",
+  "--no-refit",
+  "--device",
+  "cuda",
+  "--threads",
+  "8",
+  "--out-root",
+  "outputs_split"
+ ],
+ "test_pairs_hash": "047f227074b68c22bc0fde3c34abe41498380a7d",
+ "ok": true
+}

@@ -1,0 +1,13 @@
+--- S1
+ok loss formula (BCE, temporal loss weights, ego L2) and hold-out fraction
+ok temporal weights and signs per stage
+ok determinism and label independence (trainonly)
+ok determinism and label independence (refit)
+ok refit uses the last of `epochs` epochs
+--- S2
+ok loss formula (BCE, temporal loss weights, ego L2) and hold-out fraction
+ok temporal weights and signs per stage
+ok determinism and label independence (trainonly)
+ok determinism and label independence (refit)
+ok refit uses the last of `epochs` epochs
+ALL TRAINING TESTS PASSED

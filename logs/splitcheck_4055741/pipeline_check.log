@@ -1,0 +1,6 @@
+_prepare refit claim = link to the points claim | done, one owner
+_baselines_All refit claim = link to the points claim | done, one owner
+_baselines_filtered refit claim = link to the points claim | done, one owner
+All prepared files and baselines = outputs_smoke_split's, split given
+filtered prepared files and baselines = outputs_smoke_split's, split given
+PIPELINE_OK
