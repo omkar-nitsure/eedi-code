@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/users/onitsure/EEDI/tables.py", line 89, in <module>
+    main()
+    ~~~~^^
+  File "/users/onitsure/EEDI/tables.py", line 78, in main
+    fmt(vs[(vs.qq == "none") & (vs.temporal == "none")][cols]), ""]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/pandas/core/frame.py", line 4384, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 6302, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/onitsure/venvs/cqa/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 6355, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['refit_epochs', 'refit_test_acc_student', 'refit_test_acc_pooled', 'refit_test_auc'] not in index"

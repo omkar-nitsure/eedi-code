@@ -1,0 +1,2 @@
+[S1 hiter signed qq-text-jaccard t-loss-month] K3_lr0.001_l20.0001: best_epoch 1850 val 0.7071 test 0.6950 auc 0.7452 (965s)
+[S1 hiter signed qq-text-jaccard t-loss-month] K2_lr0.001_l20.0001: best_epoch 1170 val 0.7070 test 0.6952 auc 0.7456 (669s)

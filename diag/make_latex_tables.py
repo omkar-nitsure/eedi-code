@@ -1,17 +1,37 @@
-"""Two LaTeX tables (LightGCN in the Eedi code; HiTER, the WSDM paper's model) for the 9 S1 signed settings (question graph {none, leaf,
-jaccard} x recency {none, loss-month, edge-month}), written to report/eedi_results_tables.tex (compiled with tectonic to
-report/eedi_results_tables.pdf). Every number in the table bodies is read from the result records (outputs/, outputs_hiter/,
-diag/hiter_results.json); the captions are fixed text (the user's edited version). Checks: the chosen grid point is the validation maximum
-of the 12 points, the refit's recorded selection equals it, and the HiTER-minus-LightGCN differences refer to the same refit models."""
+"""Four LaTeX tables for the S1 signed settings, written to report/eedi_results_tables.tex (compiled with tectonic to
+report/eedi_results_tables.pdf):
+  Table 1  LightGCN in the Eedi code, question graph {none, leaf, jaccard, text, text-jaccard} x recency {none, loss-month, edge-month}
+           (none/leaf/jaccard from outputs/, the two text graphs from outputs_text/);
+  Table 2  HiTER, the WSDM paper's model, question graph {none, leaf, jaccard, text, text-jaccard} x recency (none/leaf/jaccard from
+           outputs_hiter/, the two text graphs from outputs_hiter_text/);
+  Table 3  LightGCN with the question text as the starting question embeddings (lightgcn-tproj, lightgcn-tpca), question graph
+           {none, text, text-jaccard} x recency (outputs_text/);
+  Table 4  HiTER with the question text as the starting question embeddings (hiter-tproj, hiter-tpca), question graph
+           {none, text, text-jaccard} x recency (outputs_hiter_text/).
+Every number in the table bodies is read from the result records (outputs/, outputs_hiter/, outputs_text/, outputs_hiter_text/,
+diag/hiter_results.json, diag/text_results.json, diag/hiter_text_results.json); the captions of Tables 1-2 are fixed text (the user's
+edited version) plus the definition of the text graphs (Table 1, pair counts read from the records) and generated notes (a chosen point
+from a run that diverged later; rows with the bold validation accuracy to four decimals). Checks: the chosen grid point is the
+validation maximum of the 12 points, the refit's recorded selection equals it, and the differences refer to the same refit models and
+equal those of the results scripts (diag/hiter_results.py, diag/text_results.py, diag/hiter_text_results.py)."""
 import argparse
 import glob
 import json
 import os
+import sys
+
+sys.path.insert(0, "/users/onitsure/EEDI")
+from eedi.models import hiter_init_std  # noqa: E402
 
 E = "/users/onitsure/EEDI"
-QQS = ("none", "leaf", "jaccard")
+QQS = ("none", "leaf", "jaccard")                                   # the ID-table graphs of the first runs
+LG_QQS = QQS + ("text", "text-jaccard")                             # LightGCN (Table 1) and HiTER (Table 2)
+TEXT_QQS = ("none", "text", "text-jaccard")                         # text-initialised LightGCN (Table 3) and HiTER (Table 4)
+TEXT_MODELS = (("lightgcn-tproj", "projection"), ("lightgcn-tpca", "PCA"))
+HTEXT_MODELS = (("hiter-tproj", "projection"), ("hiter-tpca", "PCA"))
 TEMPS = ("none", "loss-month", "edge-month")
 TEMP_TEXT = {"none": "none", "loss-month": "loss (month)", "edge-month": "edge (month)"}
+QQ_TEXT = {"none": "none", "leaf": "leaf", "jaccard": "jaccard", "text": "text", "text-jaccard": r"text $\cap$ jaccard"}
 POW = {0.001: r"$10^{-3}$", 0.01: r"$10^{-2}$", 0.0001: r"$10^{-4}$", 1e-05: r"$10^{-5}$"}
 
 COMMON = (r"2{,}854 students with more than 200 answers; 115{,}013 test answers, signed answer edges (correct $+1$, wrong $-1$). Each row "
@@ -22,14 +42,37 @@ COMMON = (r"2{,}854 students with more than 200 answers; 115{,}013 test answers,
           r"answers). Recency: weight $1/(1+\Delta\text{ months})$ on each training answer's loss (loss) or on the graph edges (edge). One "
           r"seed (0).")
 CAPTION_LIGHTGCN = r"Eedi T34, LightGCN. " + COMMON
+TEXT_GRAPHS = (r" Question graph text: the 1\%% of question pairs whose texts are most similar (cosine similarity of their SBERT "
+               r"all-MiniLM-L6-v2 embeddings $\ge %.3f$; %s pairs), as in the WWW; text $\cap$ jaccard: the pairs in both the text "
+               r"and the jaccard graph (%s pairs).")
 CAPTION_HITER = (r"""Eedi T34, HiTER (LightGCN propagation in Lorentz (LKGR) hyperbolic geometry with a trainable
 curvature; encoder identical to the WSDM, trained with the same Eedi protocol as Table~1). """ + COMMON + r""" $c$: learned curvature of
 the refit model. $\Delta$ LightGCN: refit test accuracy minus
 LightGCN with the same setting (Table~1), Wilcoxon signed-rank $p$ over the 2{,}854 students in parentheses.""")
+CAPTION_TEXT = (r"Eedi T34, LightGCN with the question text as the starting question embeddings; protocol, student embeddings and "
+                r"question graphs as in Table~1. Each question's text is embedded with SBERT (all-MiniLM-L6-v2, 384 dimensions). "
+                r"Projection: the layer-0 embedding of question $q$ is $W x_q$, with $x_q$ its fixed text embedding and $W$ a learned "
+                r"$64 \times 384$ matrix shared by all questions (no per-question parameters). PCA: the layer-0 question embeddings start "
+                r"at the first 64 principal components of the text embeddings, scaled to a root mean square of 0.1 like LightGCN's random "
+                r"start, and are then trained freely like LightGCN's question embeddings. $\Delta$ LightGCN: refit test accuracy minus "
+                r"LightGCN (randomly initialised question embeddings) with the same question graph and recency (Table~1). The highest "
+                r"validation accuracy of this table (bold, %.6f) equals the highest of Table~1 (%.6f) to four decimals.")
+CAPTION_HTEXT = (r"Eedi T34, HiTER with the question text as the starting question embeddings; protocol, student embeddings and "
+                 r"question graphs as in Table~2, question texts embedded as in Table~3. Projection: the layer-0 (tangent) vector of "
+                 r"question $q$ is $W x_q$, with $x_q$ its fixed text embedding and $W$ a learned $64 \times 384$ matrix shared by all "
+                 r"questions (no per-question parameters; the way the WSDM model takes question features). PCA: the layer-0 question "
+                 r"vectors start at the first 64 principal components of the text embeddings, scaled to a root mean square of %.4f like "
+                 r"HiTER's random start, and are then trained freely like HiTER's question embeddings. $\Delta$ HiTER: refit test accuracy "
+                 r"minus HiTER (randomly initialised question embeddings) with the same question graph and recency (Table~2).")
 HEAD = r"""\toprule
  & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)}%s \\
 \cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-12}
 Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC%s \\
+\midrule"""
+HEAD_TEXT = r"""\toprule
+ & & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} & \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-13}
+Question init & Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC & $\Delta$ @REF@ \\
 \midrule"""
 
 
@@ -38,6 +81,7 @@ def variant(root, model, qq, tmp):
     pts = {os.path.basename(p)[:-5]: json.load(open(p)) for p in glob.glob(f"{vdir}/trainonly/*.json")}
     rf = json.load(open(f"{vdir}/refit.json"))
     assert len(pts) == 12 and all(p["epochs"] == 3000 and p["eval_every"] == 10 and p["seed"] == 0 for p in pts.values())
+    assert all(p["model"] == model and p["qq"] == qq and p["temporal"] == tmp for p in list(pts.values()) + [rf])
     sel = pts[rf["selected_from"]]
     assert sel["val"]["acc_student"] == max(p["val"]["acc_student"] for p in pts.values()) == rf["selected_val_acc_student"]
     assert (rf["layers"], rf["lr"], rf["l2"], rf["epochs"]) == (sel["layers"], sel["lr"], sel["l2"], sel["best_epoch"] + 1)
@@ -45,46 +89,163 @@ def variant(root, model, qq, tmp):
     return pts, sel, rf
 
 
-def rows(model, root, extra=None):
-    data = {(qq, tmp): variant(root, model, qq, tmp) for qq in QQS for tmp in TEMPS}
-    best_val = max(sel["val"]["acc_student"] for _, sel, _ in data.values())
+def same_metrics(a, b):
+    return all(abs(a[k] - b[k]) < 1e-12 for k in ("acc_student", "acc_pooled", "auc"))
+
+
+def best_val(data):
+    return max(sel["val"]["acc_student"] for _, sel, _ in data.values())
+
+
+def cells(sel, rf, bold):
+    v = f"{sel['val']['acc_student']:.4f}"
+    return [str(sel["layers"]), POW[sel["lr"]], POW[sel["l2"]], str(sel["best_epoch"]), rf"\textbf{{{v}}}" if bold else v,
+            f"{sel['test']['acc_student']:.4f}", str(rf["epochs"]), f"{rf['test']['acc_student']:.4f}",
+            f"{rf['test']['acc_pooled']:.4f}", f"{rf['test']['auc']:.4f}"]
+
+
+def signed(x):
+    s = f"{abs(x):.4f}"
+    return s if s == "0.0000" else ("$+$" if x > 0 else "$-$") + s
+
+
+def tie_note(data, label):
+    """Caption note when another row shows the bold (highest) validation accuracy to four decimals."""
+    bv = best_val(data)
+    best = [k for k, (_, sel, _) in data.items() if sel["val"]["acc_student"] == bv]
+    others = [k for k, (_, sel, _) in data.items() if f"{sel['val']['acc_student']:.4f}" == f"{bv:.4f}" and sel["val"]["acc_student"] != bv]
+    if not others:
+        return ""
+    return " Bold: the highest validation accuracy, %.6f (%s); %s." % (bv, label(best[0]), "; ".join(
+        f"{label(k)}: {data[k][1]['val']['acc_student']:.6f}" for k in others))
+
+
+def diverged_choice_note(data, label):
+    """Caption note for chosen points taken from a run that diverged later (the best checkpoint before the divergence counts)."""
+    notes = []
+    for k, (pts, sel, rf) in data.items():
+        if sel["diverged_at_epoch"] is not None:
+            assert sel["best_epoch"] < sel["diverged_at_epoch"] and rf["diverged_at_epoch"] is None and rf["epochs"] == sel["best_epoch"] + 1
+            notes.append(f"the chosen point of {label(k)} is the epoch-{sel['best_epoch']} checkpoint of an lr {POW[sel['lr']]} run that "
+                         f"diverged (non-finite loss) at epoch {sel['diverged_at_epoch']}; its refit ({rf['epochs']} epochs) did not diverge")
+    if not notes:
+        return ""
+    s = "; ".join(notes)
+    return " " + s[0].upper() + s[1:] + "."
+
+
+def body(groups, data, lead, extra=None, sep=lambda g: r"\addlinespace"):
+    """groups: lists of keys of `data`; one row per key, `sep(group)` before every group but the first; bold: the table's highest
+    validation accuracy."""
+    bv = best_val(data)
     out = []
-    for qq in QQS:
-        for tmp in TEMPS:
-            pts, sel, rf = data[(qq, tmp)]
-            v = sel["val"]["acc_student"]
-            b = (lambda s: rf"\textbf{{{s}}}") if v == best_val else (lambda s: s)       # bold: highest validation accuracy of the table
-            cells = [qq, TEMP_TEXT[tmp], str(sel["layers"]), POW[sel["lr"]], POW[sel["l2"]], str(sel["best_epoch"]), b(f"{v:.4f}"),
-                     f"{sel['test']['acc_student']:.4f}", str(rf["epochs"]), f"{rf['test']['acc_student']:.4f}",
-                     f"{rf['test']['acc_pooled']:.4f}", f"{rf['test']['auc']:.4f}"]
-            if extra:
-                cells += extra(qq, tmp, pts, rf)
-            out.append(" & ".join(cells) + r" \\")
-        if qq != QQS[-1]:
-            out.append(r"\addlinespace")
-    return data, out
+    for gi, keys in enumerate(groups):
+        if gi:
+            out.append(sep(keys))
+        for k in keys:
+            pts, sel, rf = data[k]
+            row = lead(k) + cells(sel, rf, sel["val"]["acc_student"] == bv) + (extra(k, pts, rf) if extra else [])
+            out.append(" & ".join(row) + r" \\")
+    return out
 
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default=f"{E}/report/eedi_results_tables.tex")
 A = ap.parse_args()
 hres = json.load(open(f"{E}/diag/hiter_results.json"))
-lg_data, lg_rows = rows("lightgcn", "outputs")
+tres = json.load(open(f"{E}/diag/text_results.json"))
+htres = json.load(open(f"{E}/diag/hiter_text_results.json"))
+
+# Table 1: LightGCN
+lg = {(qq, tmp): variant("outputs_text" if qq.startswith("text") else "outputs", "lightgcn", qq, tmp) for qq in LG_QQS for tmp in TEMPS}
+for (qq, tmp), (_, sel, rf) in lg.items():                          # = diag/text_results.py
+    t = tres[f"lightgcn qq-{qq} t-{tmp}"]
+    assert t["chosen"] == rf["selected_from"] and t["val"] == sel["val"]["acc_student"] and same_metrics(t["refit_test"], rf["test"])
+info = {qq: [lg[(qq, tmp)][2]["qq_info"] for tmp in TEMPS] for qq in ("text", "text-jaccard")}
+assert all(i == info[qq][0] for qq in info for i in info[qq])       # the same graph in the three recency modes
+assert info["text-jaccard"][0]["text_threshold"] == info["text"][0]["text_threshold"]
+assert info["text-jaccard"][0]["text_pairs"] == info["text"][0]["n_pairs"]
+assert info["text-jaccard"][0]["jaccard_pairs"] == lg[("jaccard", "none")][2]["qq_info"]["n_pairs"]
+fmt_n = lambda n: f"{n:,}".replace(",", "{,}")                      # noqa: E731
+caption_lg = CAPTION_LIGHTGCN + TEXT_GRAPHS % (info["text"][0]["text_threshold"], fmt_n(info["text"][0]["n_pairs"]),
+                                               fmt_n(info["text-jaccard"][0]["n_pairs"]))
+lg_rows = body([[(qq, tmp) for tmp in TEMPS] for qq in LG_QQS], lg, lambda k: [QQ_TEXT[k[0]], TEMP_TEXT[k[1]]])
 
 
-def hiter_extra(qq, tmp, pts, rf):
+# Table 2: HiTER
+def hiter_extra(k, pts, rf):
+    qq, tmp = k
+    if qq.startswith("text"):                                       # = diag/hiter_text_results.py
+        h = htres[f"hiter qq-{qq} t-{tmp}"]
+        lsel = lg[(qq, tmp)][2]
+        diff = rf["test"]["acc_student"] - lsel["test"]["acc_student"]
+        assert h["chosen"] == rf["selected_from"] and same_metrics(h["refit_test"], rf["test"]) and same_metrics(h["lightgcn_same"]["refit_test"], lsel["test"])
+        assert abs(diff - h["vs_lightgcn_same"]["diff"]) < 1e-12
+        return [signed(diff)]
     h = hres[f"qq-{qq} t-{tmp}"]
     assert h["chosen"] == rf["selected_from"] and h["refit_test"]["acc_student"] == rf["test"]["acc_student"]
-    lsel = lg_data[(qq, tmp)][2]
+    lsel = lg[(qq, tmp)][2]
     assert abs(h["lightgcn"]["refit_test"]["acc_student"] - lsel["test"]["acc_student"]) < 1e-12
     assert abs((rf["test"]["acc_student"] - lsel["test"]["acc_student"]) - h["vs_lightgcn_same"]["diff"]) < 1e-12
-    diff = h["vs_lightgcn_same"]["diff"]
-    return [("$+$" if diff >= 0 else "$-$") + f"{abs(diff):.4f}"]
+    return [signed(h["vs_lightgcn_same"]["diff"])]
 
 
-hi_data, hi_rows = rows("hiter", "outputs_hiter", hiter_extra)
-div = [p for pts, _, _ in hi_data.values() for p in pts.values() if p["diverged_at_epoch"] is not None]
-assert all(p["lr"] == 0.01 for p in div) and len(div) == sum(p["lr"] == 0.01 for pts, _, _ in hi_data.values() for p in pts.values())
+hi = {(qq, tmp): variant("outputs_hiter_text" if qq.startswith("text") else "outputs_hiter", "hiter", qq, tmp) for qq in LG_QQS for tmp in TEMPS}
+hi_rows = body([[(qq, tmp) for tmp in TEMPS] for qq in LG_QQS], hi, lambda k: [QQ_TEXT[k[0]], TEMP_TEXT[k[1]]], hiter_extra)
+div = [p for pts, _, _ in hi.values() for p in pts.values() if p["diverged_at_epoch"] is not None]
+assert all(p["lr"] == 0.01 for p in div) and len(div) == sum(p["lr"] == 0.01 for pts, _, _ in hi.values() for p in pts.values())
+label_hi = lambda k: f"{QQ_TEXT[k[0]]}, {TEMP_TEXT[k[1]]}"          # noqa: E731
+caption_hi = CAPTION_HITER + " Question graphs text and text $\\cap$ jaccard as in Table~1." + diverged_choice_note(hi, label_hi) + tie_note(hi, label_hi)
+
+
+# Table 3: LightGCN with text-initialised question embeddings
+def text_extra(k, pts, rf):
+    m, qq, tmp = k
+    t = tres[f"{m} qq-{qq} t-{tmp}"]
+    assert t["chosen"] == rf["selected_from"] and same_metrics(t["refit_test"], rf["test"])
+    assert rf["text_features"]["sbert_model"] == "all-MiniLM-L6-v2"
+    diff = rf["test"]["acc_student"] - lg[(qq, tmp)][2]["test"]["acc_student"]
+    # the same difference through text_results.py's paired per-student comparisons: (variant - ID/no graph) - (ID same graph - ID/no graph)
+    cross = t["vs_id_nograph_same_temporal"]["diff"] - tres[f"lightgcn qq-{qq} t-{tmp}"]["vs_id_nograph_same_temporal"]["diff"]
+    assert abs(diff - cross) < 1e-12
+    return [signed(diff)]
+
+
+tx = {(m, qq, tmp): variant("outputs_text", m, qq, tmp) for m, _ in TEXT_MODELS for qq in TEXT_QQS for tmp in TEMPS}
+assert not [p for pts, _, _ in tx.values() for p in pts.values() if p["diverged_at_epoch"] is not None]
+INIT_TEXT = dict(TEXT_MODELS)
+tx_rows = body([[(m, qq, tmp) for tmp in TEMPS] for m, _ in TEXT_MODELS for qq in TEXT_QQS], tx,
+               lambda k: [INIT_TEXT[k[0]], QQ_TEXT[k[1]], TEMP_TEXT[k[2]]], text_extra,
+               sep=lambda keys: r"\midrule" if keys[0][1] == TEXT_QQS[0] else r"\addlinespace")
+bv_tx, bv_lg = best_val(tx), best_val(lg)
+assert f"{bv_tx:.4f}" == f"{bv_lg:.4f}"                             # the caption's statement
+caption_tx = CAPTION_TEXT % (bv_tx, bv_lg)
+assert not diverged_choice_note(tx, str) and not tie_note(tx, str) and not tie_note(lg, str)   # Tables 1 and 3 need no such notes
+
+
+# Table 4: HiTER with text-initialised question embeddings
+def htext_extra(k, pts, rf):
+    m, qq, tmp = k
+    h = htres[f"{m} qq-{qq} t-{tmp}"]
+    assert h["chosen"] == rf["selected_from"] and same_metrics(h["refit_test"], rf["test"])
+    assert rf["text_features"]["sbert_model"] == "all-MiniLM-L6-v2"
+    diff = rf["test"]["acc_student"] - hi[(qq, tmp)][2]["test"]["acc_student"]
+    assert abs(diff - h["vs_hiter_same_graph_temporal"]["diff"]) < 1e-12      # = diag/hiter_text_results.py's paired comparison
+    return [signed(diff)]
+
+
+htx = {(m, qq, tmp): variant("outputs_hiter_text", m, qq, tmp) for m, _ in HTEXT_MODELS for qq in TEXT_QQS for tmp in TEMPS}
+hdiv = [p for pts, _, _ in htx.values() for p in pts.values() if p["diverged_at_epoch"] is not None]
+assert all(p["lr"] == 0.01 for p in hdiv) and len(hdiv) == sum(p["lr"] == 0.01 for pts, _, _ in htx.values() for p in pts.values())
+HINIT_TEXT = dict(HTEXT_MODELS)
+label_htx = lambda k: f"{HINIT_TEXT[k[0]]}, {QQ_TEXT[k[1]]}, {TEMP_TEXT[k[2]]}"     # noqa: E731
+htx_rows = body([[(m, qq, tmp) for tmp in TEMPS] for m, _ in HTEXT_MODELS for qq in TEXT_QQS], htx,
+                lambda k: [HINIT_TEXT[k[0]], QQ_TEXT[k[1]], TEMP_TEXT[k[2]]], htext_extra,
+                sep=lambda keys: r"\midrule" if keys[0][1] == TEXT_QQS[0] else r"\addlinespace")
+nq = {rf["n_questions"] for _, _, rf in htx.values()}
+hid = {rf["hidden"] for _, _, rf in htx.values()}
+assert len(nq) == 1 and len(hid) == 1
+caption_htx = CAPTION_HTEXT % hiter_init_std(nq.pop(), hid.pop()) + diverged_choice_note(htx, label_htx) + tie_note(htx, label_htx)
 
 tex = rf"""\documentclass[10pt]{{article}}
 \usepackage[landscape,margin=1.6cm]{{geometry}}
@@ -97,7 +258,7 @@ tex = rf"""\documentclass[10pt]{{article}}
 \begin{{table}}[p]
 \centering
 \small
-\caption{{{CAPTION_LIGHTGCN}}}
+\caption{{{caption_lg}}}
 \begin{{tabular}}{{llcccrcc rccc}}
 {HEAD % ("", "")}
 {chr(10).join(lg_rows)}
@@ -108,10 +269,32 @@ tex = rf"""\documentclass[10pt]{{article}}
 \begin{{table}}[p]
 \centering
 \small
-\caption{{{CAPTION_HITER}}}
+\caption{{{caption_hi}}}
 \begin{{tabular}}{{llcccrcc rccc c}}
 {HEAD % (" & ", r" & $\Delta$ LightGCN")}
 {chr(10).join(hi_rows)}
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+
+\begin{{table}}[p]
+\centering
+\small
+\caption{{{caption_tx}}}
+\begin{{tabular}}{{lllcccrcc rccc c}}
+{HEAD_TEXT.replace("@REF@", "LightGCN")}
+{chr(10).join(tx_rows)}
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+
+\begin{{table}}[p]
+\centering
+\small
+\caption{{{caption_htx}}}
+\begin{{tabular}}{{lllcccrcc rccc c}}
+{HEAD_TEXT.replace("@REF@", "HiTER")}
+{chr(10).join(htx_rows)}
 \bottomrule
 \end{{tabular}}
 \end{{table}}

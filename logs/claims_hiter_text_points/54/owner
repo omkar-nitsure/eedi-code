@@ -1,0 +1,1 @@
+4047880.0 2026-11-26T20:23:27 nid007657 gpu1 w2 --setting S1 --model hiter --design signed --qq text --temporal edge-month --layers 2 --lrs 0.001 --l2s 1e-05 --no-refit

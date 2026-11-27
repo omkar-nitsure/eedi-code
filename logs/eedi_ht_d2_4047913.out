@@ -1,0 +1,27 @@
+== Thu Nov 26 20:35:24 CET 2026 hiter_text_finish job 4047913 restart 0 partition debug nodes nid[007647,007652,007655]
+gate: check job 4047877 passed everything
+-- step 1: grid points  20:35:24 (stop claiming after 660 s; 0 = no limit)
+== Thu Nov 26 20:35:24 CET 2026 job 4047913 restart 0 partition debug nodes nid[007647,007652,007655] (3) PER_GPU=3 THREADS=8 OUT=outputs_hiter_text TASKS=/users/onitsure/EEDI/jobs/tasks_hiter_text_points.txt (288) CLAIM=/users/onitsure/EEDI/logs/claims_hiter_text_points EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=660 logs /users/onitsure/EEDI/logs/run_4047913_r0
+nid007652: workers done Thu Nov 26 20:47:17 CET 2026
+nid007647: workers done Thu Nov 26 20:47:31 CET 2026
+nid007655: workers done Thu Nov 26 20:47:34 CET 2026
+srun exit 0 Thu Nov 26 20:47:34 CET 2026
+Thu Nov 26 20:47:35 CET 2026: 288 of 288 tasks done; failures in this job: 0
+outputs_hiter_text/S1/hiter-tproj/signed/qq-text__t-edge-month/K1_lr0.01_l20.0001: diverged at 91
+outputs_hiter_text/S1/hiter-tproj/signed/qq-text__t-edge-month/K1_lr0.01_l20.0001: not 3000 epochs
+outputs_hiter_text/S1/hiter-tproj/signed/qq-text__t-edge-month/K1_lr0.01_l21e-05: diverged at 92
+outputs_hiter_text/S1/hiter-tproj/signed/qq-text__t-edge-month/K1_lr0.01_l21e-05: not 3000 epochs
+outputs_hiter_text/S1/hiter-tproj/signed/qq-text__t-edge-month/K2_lr0.01_l20.0001: diverged at 107
+tables: exit 1
+== end Thu Nov 26 20:47:55 CET 2026
+-- step 2: refits  20:47:55 (stop claiming after 1 s; 0 = no limit)
+== Thu Nov 26 20:47:55 CET 2026 job 4047913 restart 0 partition debug nodes nid[007647,007652,007655] (3) PER_GPU=3 THREADS=8 OUT=outputs_hiter_text TASKS=/users/onitsure/EEDI/jobs/tasks_hiter_text_refit.txt (24) CLAIM=/users/onitsure/EEDI/logs/claims_hiter_text_refit EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=1 logs /users/onitsure/EEDI/logs/run_4047913_r0
+nid007647: workers done Thu Nov 26 20:47:58 CET 2026
+nid007652: workers done Thu Nov 26 20:47:58 CET 2026
+nid007655: workers done Thu Nov 26 20:47:58 CET 2026
+srun exit 0 Thu Nov 26 20:47:58 CET 2026
+Thu Nov 26 20:47:58 CET 2026: 0 of 24 tasks done; failures in this job: 0
+final check not run by this job (unfinished tasks or baselines, or already done by another job)
+== end Thu Nov 26 20:47:58 CET 2026
+-- step 3: 0 of 24 refits done  20:47:58
+refits unfinished: results not made by this job

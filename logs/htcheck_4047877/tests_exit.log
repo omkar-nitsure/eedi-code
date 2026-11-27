@@ -1,0 +1,8 @@
+test_metrics exit 0
+test_data exit 0
+test_models exit 0
+test_baselines exit 0
+test_hiter exit 0
+test_text exit 0
+test_train exit 0
+test_hiter_text exit 0

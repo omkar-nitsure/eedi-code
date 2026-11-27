@@ -1,0 +1,81 @@
+packed A start 19:59:51
+packed A done 20:02:04
+packed B done 20:03:14
+twins done 20:06:00
+regression runs done 20:06:00
+S1/hiter/signed/qq-leaf__t-none/trainonly/K1_lr0.001_l21e-05 BIT-IDENTICAL 760 760 None None 0.694775714193743 0.694775714193743
+S1/hiter/signed/qq-jaccard__t-edge-month/trainonly/K1_lr0.01_l20.0001 BIT-IDENTICAL 90 90 129 129 0.6941889581388669 0.6941889581388669
+S1/lightgcn/signed/qq-none__t-loss-month/trainonly/K1_lr0.01_l20.0001 BIT-IDENTICAL 70 70 None None 0.6912593308091985 0.6912593308091985
+S1/lightgcn-tpca/signed/qq-text__t-none/trainonly/K1_lr0.01_l20.0001 BIT-IDENTICAL 50 50 None None 0.6946675360912224 0.6946675360912224
+S1/lightgcn-tproj/signed/qq-text-jaccard__t-loss-month/trainonly/K1_lr0.001_l21e-05 BIT-IDENTICAL 830 830 None None 0.6831768521580217 0.6831768521580217
+REGRESSION_OK
+S1/hiter-tproj/signed/qq-text__t-loss-month trainonly/K1_lr0.001_l20.0001 GPU2 == GPU3 870 0.699234180622299 0.6850703056356371 c 0.0087 255s
+S1/hiter-tproj/signed/qq-text__t-loss-month refit GPU2 == GPU3 870 None 0.6919547343297745 c 0.0087 78s
+S1/hiter-tpca/signed/qq-text-jaccard__t-edge-month trainonly/K1_lr0.001_l21e-05 GPU2 == GPU3 870 0.7048392675999138 0.6933772393938452 c 0.0180 255s
+S1/hiter-tpca/signed/qq-text-jaccard__t-edge-month refit GPU2 == GPU3 870 None 0.6976024998085213 c 0.0228 78s
+GPU_TWIN_OK
+outputs_smoke_hiter_text/S1/hiter-tpca/signed/qq-text-jaccard__t-edge-month/trainonly/K1_lr0.001_l21e-05.json: epochs 3000 best_epoch 870 val 0.7048 test 0.6934 diverged None c 0.0180 255s
+outputs_smoke_hiter_text/S1/hiter-tproj/signed/qq-text__t-loss-month/trainonly/K1_lr0.001_l20.0001.json: epochs 3000 best_epoch 870 val 0.6992 test 0.6851 diverged None c 0.0087 255s
+outputs_smoke_hiter_text_pack/S1/hiter-tpca/signed/qq-text-jaccard__t-edge-month/trainonly/K3_lr0.001_l21e-05.json: epochs 300 best_epoch 299 val 0.6716 test 0.6650 diverged None c 0.4785 98s
+outputs_smoke_hiter_text_pack/S1/hiter-tproj/signed/qq-text__t-loss-month/trainonly/K3_lr0.001_l20.0001.json: epochs 300 best_epoch 10 val 0.6299 test 0.6232 diverged None c 0.9896 98s
+outputs_smoke_hiter_text_pack/S1/hiter/signed/qq-text-jaccard__t-loss-month/trainonly/K3_lr0.001_l21e-05.json: epochs 300 best_epoch 299 val 0.6706 test 0.6608 diverged None c 0.4795 58s
+outputs_smoke_hiter_text_pack/S1/hiter/signed/qq-text__t-none/trainonly/K3_lr0.001_l20.0001.json: epochs 300 best_epoch 299 val 0.6668 test 0.6593 diverged None c 0.4824 97s
+outputs_smoke_hiter_text_lr2/S1/hiter-tpca/signed/qq-none__t-none/trainonly/K3_lr0.01_l21e-05.json: epochs 300 best_epoch 70 val 0.6996 test 0.6908 diverged 80 c 0.1185 26s
+outputs_smoke_hiter_text_lr2/S1/hiter-tproj/signed/qq-none__t-edge-month/trainonly/K3_lr0.01_l20.0001.json: epochs 300 best_epoch 150 val 0.6910 test 0.6825 diverged 158 c 0.1845 43s
+2 variants, 4 records checked
+CHECK_OK
+2 variants, 4 records checked
+CHECK_OK
+packed check_records: 4 variants, 4 records checked; problems other than missing refits: 0
+PACK_CHECK_OK
+test_metrics exit 0
+test_data exit 0
+test_models exit 0
+test_baselines exit 0
+test_hiter exit 0
+test_text exit 0
+test_train exit 0
+test_hiter_text exit 0
+== /users/onitsure/EEDI/logs/htcheck_4047877/twin_tpca_a.log
+[S1 hiter-tpca signed qq-text-jaccard t-edge-month] K1_lr0.001_l21e-05: best_epoch 870 val 0.7048 test 0.6934 auc 0.7441 (255s)
+[S1 hiter-tpca signed qq-text-jaccard t-edge-month] REFIT K1_lr0.001_l21e-05 x 871 epochs: test 0.6976 auc 0.7519 (78s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/twin_tpca_b.log
+[S1 hiter-tpca signed qq-text-jaccard t-edge-month] K1_lr0.001_l21e-05: best_epoch 870 val 0.7048 test 0.6934 auc 0.7441 (256s)
+[S1 hiter-tpca signed qq-text-jaccard t-edge-month] REFIT K1_lr0.001_l21e-05 x 871 epochs: test 0.6976 auc 0.7519 (78s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/twin_tproj_a.log
+[S1 hiter-tproj signed qq-text t-loss-month] K1_lr0.001_l20.0001: best_epoch 870 val 0.6992 test 0.6851 auc 0.7324 (255s)
+[S1 hiter-tproj signed qq-text t-loss-month] REFIT K1_lr0.001_l20.0001 x 871 epochs: test 0.6920 auc 0.7410 (78s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/twin_tproj_b.log
+[S1 hiter-tproj signed qq-text t-loss-month] K1_lr0.001_l20.0001: best_epoch 870 val 0.6992 test 0.6851 auc 0.7324 (256s)
+[S1 hiter-tproj signed qq-text t-loss-month] REFIT K1_lr0.001_l20.0001 x 871 epochs: test 0.6920 auc 0.7410 (78s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/packed_a0.log
+[S1 hiter-tproj signed qq-text t-loss-month] K3_lr0.001_l20.0001: best_epoch 10 val 0.6299 test 0.6232 auc 0.6788 (98s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/packed_a1.log
+[S1 hiter-tpca signed qq-text-jaccard t-edge-month] K3_lr0.001_l21e-05: best_epoch 299 val 0.6716 test 0.6650 auc 0.7227 (98s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/packed_a2.log
+[S1 hiter signed qq-text t-none] K3_lr0.001_l20.0001: best_epoch 299 val 0.6668 test 0.6593 auc 0.7196 (97s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/packed_b0.log
+[S1 hiter signed qq-text-jaccard t-loss-month] K3_lr0.001_l21e-05: best_epoch 299 val 0.6706 test 0.6608 auc 0.7197 (58s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/packed_b1.log
+!! non-finite loss at epoch 158: training stopped
+[S1 hiter-tproj signed qq-none t-edge-month] K3_lr0.01_l20.0001: best_epoch 150 val 0.6910 test 0.6825 auc 0.7307 (43s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/packed_b2.log
+!! non-finite loss at epoch 80: training stopped
+[S1 hiter-tpca signed qq-none t-none] K3_lr0.01_l21e-05: best_epoch 70 val 0.6996 test 0.6908 auc 0.7404 (26s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/regress_hiter_jaccard_div.log
+!! non-finite loss at epoch 129: training stopped
+[S1 hiter signed qq-jaccard t-edge-month] K1_lr0.01_l20.0001: best_epoch 90 val 0.7043 test 0.6942 auc 0.7445 (22s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/regress_hiter_leaf.log
+[S1 hiter signed qq-leaf t-none] K1_lr0.001_l21e-05: best_epoch 760 val 0.7047 test 0.6948 auc 0.7445 (244s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/regress_lightgcn.log
+[S1 lightgcn signed qq-none t-loss-month] K1_lr0.01_l20.0001: best_epoch 70 val 0.7060 test 0.6913 auc 0.7408 (178s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/regress_lightgcn_tpca.log
+[S1 lightgcn-tpca signed qq-text t-none] K1_lr0.01_l20.0001: best_epoch 50 val 0.7035 test 0.6947 auc 0.7434 (168s)
+== /users/onitsure/EEDI/logs/htcheck_4047877/regress_lightgcn_tproj.log
+[S1 lightgcn-tproj signed qq-text-jaccard t-loss-month] K1_lr0.001_l21e-05: best_epoch 830 val 0.6981 test 0.6832 auc 0.7312 (178s)
+max memory per GPU (MiB):
+  gpu 0 605
+  gpu 1 9
+  gpu 2 8
+  gpu 3 8
+== end Thu Nov 26 20:06:14 CET 2026

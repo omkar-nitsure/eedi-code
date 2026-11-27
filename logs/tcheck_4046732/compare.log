@@ -1,0 +1,6 @@
+S1/lightgcn/signed/qq-none__t-loss-month/trainonly/K1_lr0.01_l20.0001 BIT-IDENTICAL 70 70 0.6912593308091985 0.6912593308091985
+S1/lightgcn/signed/qq-jaccard__t-edge-month/trainonly/K1_lr0.01_l20.0001 BIT-IDENTICAL 80 80 0.6929340733561558 0.6929340733561558
+S1/jgcf/signed/qq-leaf__t-edge-week/trainonly/K1_lr0.001_l21e-05 BIT-IDENTICAL 400 400 0.6960621704253437 0.6960621704253437
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_regress_text/S1/hiter/signed/qq-leaf__t-none/trainonly/K1_lr0.001_l21e-05.json'

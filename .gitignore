@@ -16,3 +16,17 @@ outputs_hiter/**/trainonly/*.npz
 outputs_hiter/test_scores/
 outputs_smoke_hiter/
 outputs_regress_hiter/
+# Question-text run (outputs_text/): same rules as outputs/ (pairs files are symlinks to outputs/S1), and the scratch test folders
+outputs_text/*/pairs_*.npz
+outputs_text/**/trainonly/*.npz
+outputs_smoke_text/
+outputs_smoke_text2/
+outputs_regress_text/
+# HiTER question-text run (outputs_hiter_text/): same rules as outputs/, and the scratch test folders
+outputs_hiter_text/*/pairs_*.npz
+outputs_hiter_text/**/trainonly/*.npz
+outputs_smoke_hiter_text/
+outputs_smoke_hiter_text2/
+outputs_smoke_hiter_text_pack/
+outputs_smoke_hiter_text_lr2/
+outputs_regress_hiter_text/

@@ -1,0 +1,1 @@
+[S1 lightgcn-tpca signed qq-text-jaccard t-edge-month] K3_lr0.01_l21e-05: best_epoch 160 val 0.7044 test 0.6954 auc 0.7452 (253s)

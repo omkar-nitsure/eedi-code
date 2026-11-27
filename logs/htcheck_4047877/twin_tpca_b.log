@@ -1,0 +1,2 @@
+[S1 hiter-tpca signed qq-text-jaccard t-edge-month] K1_lr0.001_l21e-05: best_epoch 870 val 0.7048 test 0.6934 auc 0.7441 (256s)
+[S1 hiter-tpca signed qq-text-jaccard t-edge-month] REFIT K1_lr0.001_l21e-05 x 871 epochs: test 0.6976 auc 0.7519 (78s)

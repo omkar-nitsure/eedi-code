@@ -1,0 +1,35 @@
+smoke alone exit 0 16:54:38
+smoke packed done 16:59:05
+smoke twin exit 0
+regression runs done 16:59:05
+S1/lightgcn/signed/qq-none__t-loss-month/trainonly/K1_lr0.01_l20.0001 BIT-IDENTICAL 70 70 0.6912593308091985 0.6912593308091985
+S1/lightgcn/signed/qq-jaccard__t-edge-month/trainonly/K1_lr0.01_l20.0001 BIT-IDENTICAL 80 80 0.6929340733561558 0.6929340733561558
+S1/jgcf/signed/qq-leaf__t-edge-week/trainonly/K1_lr0.001_l21e-05 BIT-IDENTICAL 400 400 0.6960621704253437 0.6960621704253437
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs_regress_text/S1/hiter/signed/qq-leaf__t-none/trainonly/K1_lr0.001_l21e-05.json'
+outputs_smoke_text/S1/lightgcn-tpca/signed/qq-text-jaccard__t-edge-month: missing refit.json
+outputs_smoke_text/S1/lightgcn-tproj/signed/qq-none__t-edge-month: missing refit.json
+outputs_smoke_text/S1/lightgcn/signed/qq-text__t-none: missing refit.json
+test_metrics exit 0
+test_data exit 0
+test_models exit 0
+test_baselines exit 0
+test_hiter exit 0
+test_text exit 0
+test_train exit 0
+== /users/onitsure/EEDI/logs/tcheck_4046732/smoke_alone.log
+[S1 lightgcn-tproj signed qq-text t-loss-month] K3_lr0.001_l20.0001: best_epoch 1680 val 0.7037 test 0.6914 auc 0.7385 (66s)
+[S1 lightgcn-tproj signed qq-text t-loss-month] REFIT K3_lr0.001_l20.0001 x 1681 epochs: test 0.6976 auc 0.7467 (33s)
+== /users/onitsure/EEDI/logs/tcheck_4046732/smoke_packed_0.log
+[S1 lightgcn-tpca signed qq-text-jaccard t-edge-month] K3_lr0.01_l21e-05: best_epoch 160 val 0.7044 test 0.6954 auc 0.7452 (253s)
+== /users/onitsure/EEDI/logs/tcheck_4046732/smoke_packed_1.log
+[S1 lightgcn signed qq-text t-none] K3_lr0.001_l21e-05: best_epoch 1670 val 0.7050 test 0.6937 auc 0.7438 (241s)
+== /users/onitsure/EEDI/logs/tcheck_4046732/smoke_packed_2.log
+[S1 lightgcn-tproj signed qq-none t-edge-month] K3_lr0.01_l21e-05: best_epoch 220 val 0.7005 test 0.6905 auc 0.7392 (253s)
+== /users/onitsure/EEDI/logs/tcheck_4046732/smoke_packed_3.log
+[S1 lightgcn-tpca signed qq-none t-loss-month] K3_lr0.001_l21e-05: best_epoch 1460 val 0.7076 test 0.6958 auc 0.7450 (246s)
+== /users/onitsure/EEDI/logs/tcheck_4046732/smoke_twin.log
+[S1 lightgcn-tproj signed qq-text t-loss-month] K3_lr0.001_l20.0001: best_epoch 1680 val 0.7037 test 0.6914 auc 0.7385 (66s)
+[S1 lightgcn-tproj signed qq-text t-loss-month] REFIT K3_lr0.001_l20.0001 x 1681 epochs: test 0.6976 auc 0.7467 (33s)
+== end Thu Nov 26 16:59:09 CET 2026

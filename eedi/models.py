@@ -15,8 +15,25 @@ HiTER (the WSDM paper's model; copied from WSDM wsdm/models.py: LKGRLightGCNEnco
   Free tables for students and questions (no question text), each initialised like WSDM's xavier user table. Output: log_o(z), so that
   z_u . z_q = log_o(z_u) . log_o(z_q) = WSDM's log0_dot score. Float64, WSDM's default dtype. Flat limit (c -> 0): LightGCN with the same
   weights. Output dimension = hidden + 1 (time coordinate 0).
+LightGCN with question text (eedi/text.py; X = the fixed 384-dim SBERT embeddings of the questions, rows in question-index order):
+  lightgcn-tproj  E0 = [student table ; X W^T]: the student table exactly as LightGCN (same N(0, 0.1) draw for a given seed), the
+                  question rows the text through a learned bias-free Linear(384, hidden) (WWW InputProjection, PyTorch default init).
+                  Propagation, output and ego L2 (on these E0 rows, as WWW) as LightGCN.
+  lightgcn-tpca   LightGCN whose question rows start at text.pca_init(X, hidden) instead of N(0, 0.1) (same student rows), then all
+                  rows are trained freely.
+HiTER with question text (the same X; float64 like HiTER):
+  hiter-tproj     HiTER whose layer-0 tangent vectors are [student table ; X W^T]: the student table exactly as HiTER (same xavier draw
+                  for a given seed), the question rows the text through a learned bias-free Linear(384, hidden) with PyTorch's default
+                  init, cast to float64 - WSDM's InputEmbedding.question, i.e. WSDM's own HiTER input (WSDM projects the same SBERT
+                  features this way). Propagation, curvature, output and ego L2 (on these rows) as HiTER.
+  hiter-tpca      HiTER whose question rows start at text.pca_init(X, hidden) scaled to the RMS of HiTER's own question table
+                  (hiter_init_std: xavier_uniform with ReLU gain on an (n_questions, hidden + 1) table, 0.0638 for 919 questions and
+                  hidden 64) instead of the xavier draw (same student rows), then all rows are trained freely.
 Score of a (student, question) pair: z_u . z_q, the logit of P(correct).
 """
+import math
+
+import numpy as np
 import torch
 
 from . import lorentz as L
@@ -107,8 +124,9 @@ class HiTER(torch.nn.Module):
 
     def forward(self, g):
         c = self.c
-        w = g.weights("sym_joint", self.emb.dtype)
-        x = L.expmap0(L.tangent0(self.emb), c)
+        e0 = self.ego()                                     # = self.emb for HiTER (the same tensor); [students ; X W^T] for hiter-tproj
+        w = g.weights("sym_joint", e0.dtype)
+        x = L.expmap0(L.tangent0(e0), c)
         tangents = [L.logmap0(x, c)]
         for _ in range(self.layers):
             x = general_point_aggregate(x, g.src, g.dst, w, c, g.n)
@@ -117,16 +135,91 @@ class HiTER(torch.nn.Module):
         return L.logmap0(z, c)
 
 
-MODELS = {"lightgcn": LightGCN, "jgcf": JGCF, "hiter": HiTER}
+class LightGCNTextProj(torch.nn.Module):
+    def __init__(self, n_users, n_questions, hidden, layers, q_feat):
+        super().__init__()
+        assert q_feat.dim() == 2 and q_feat.shape[0] == n_questions
+        self.n_users, self.layers = n_users, layers
+        full = torch.empty(n_users + n_questions, hidden)
+        with torch.no_grad():
+            full.normal_(0.0, 0.1)                                 # LightGCN's draw: identical student rows for a given seed
+        self.user = torch.nn.Parameter(full[:n_users].clone())
+        self.register_buffer("q_feat", q_feat.detach().to(torch.float32).clone())
+        self.proj = torch.nn.Linear(q_feat.shape[1], hidden, bias=False)
+
+    def ego(self):
+        return torch.cat([self.user, self.proj(self.q_feat)], dim=0)
+
+    def forward(self, g):
+        e0 = self.ego()
+        w = g.weights("sym_joint", e0.dtype)
+        embs = [e0]
+        for _ in range(self.layers):
+            embs.append(g.propagate(embs[-1], w))
+        return torch.stack(embs).mean(dim=0)
 
 
-def make_model(name, n_users, n_questions, hidden=64, layers=3):
+class LightGCNTextPCA(LightGCN):
+    def __init__(self, n_users, n_questions, hidden, layers, q_init):
+        super().__init__(n_users, n_questions, hidden, layers)    # same student rows as LightGCN for a given seed
+        assert tuple(q_init.shape) == (n_questions, hidden)
+        with torch.no_grad():
+            self.emb[n_users:] = q_init.to(self.emb.dtype)
+
+
+def hiter_init_std(n_rows, hidden):
+    """RMS of a HiTER table entry at initialisation: xavier_uniform with ReLU gain on an (n_rows, hidden + 1) table (fan_in = hidden + 1,
+    fan_out = n_rows) is U(-b, b) with b = gain * sqrt(6 / (n_rows + hidden + 1)), whose standard deviation is b / sqrt(3)."""
+    return torch.nn.init.calculate_gain("relu") * math.sqrt(6.0 / (n_rows + hidden + 1)) / math.sqrt(3.0)
+
+
+class HiTERTextProj(HiTER):
+    def __init__(self, n_users, n_questions, hidden, layers, q_feat, c_init=1.0):
+        super().__init__(n_users, n_questions, hidden, layers, c_init)       # HiTER's draws: identical student rows for a given seed
+        assert q_feat.dim() == 2 and q_feat.shape[0] == n_questions
+        user = self.emb.detach()[:n_users].clone()
+        del self.emb
+        self.user = torch.nn.Parameter(user)
+        self.register_buffer("q_feat", q_feat.detach().to(torch.float64).clone())
+        self.proj = torch.nn.Linear(q_feat.shape[1], hidden, bias=False).double()   # WSDM InputEmbedding.question, then model.double()
+
+    def ego(self):
+        return torch.cat([self.user, self.proj(self.q_feat)], dim=0)
+
+
+class HiTERTextPCA(HiTER):
+    def __init__(self, n_users, n_questions, hidden, layers, q_init, c_init=1.0):
+        super().__init__(n_users, n_questions, hidden, layers, c_init)       # same student rows as HiTER for a given seed
+        assert tuple(q_init.shape) == (n_questions, hidden) and q_init.dtype == torch.float64
+        with torch.no_grad():
+            self.emb[n_users:] = q_init
+
+
+MODELS = {"lightgcn": LightGCN, "jgcf": JGCF, "hiter": HiTER, "lightgcn-tproj": LightGCNTextProj, "lightgcn-tpca": LightGCNTextPCA,
+          "hiter-tproj": HiTERTextProj, "hiter-tpca": HiTERTextPCA}
+TEXT_MODELS = ("lightgcn-tproj", "lightgcn-tpca", "hiter-tproj", "hiter-tpca")
+
+
+def make_model(name, n_users, n_questions, hidden=64, layers=3, q_feat=None):
+    """q_feat: the question text embeddings (n_questions x 384 tensor), only for TEXT_MODELS."""
+    assert (q_feat is not None) == (name in TEXT_MODELS), f"{name}: q_feat must be given exactly for {TEXT_MODELS}"
     if name == "lightgcn":
         return LightGCN(n_users, n_questions, hidden, layers)
     if name == "jgcf":
         return JGCF(n_users, n_questions, hidden, K=layers)
     if name == "hiter":
         return HiTER(n_users, n_questions, hidden, layers)
+    if name == "lightgcn-tproj":
+        return LightGCNTextProj(n_users, n_questions, hidden, layers, q_feat)
+    if name == "lightgcn-tpca":
+        from .text import pca_init
+        return LightGCNTextPCA(n_users, n_questions, hidden, layers, torch.from_numpy(pca_init(q_feat.cpu().numpy(), hidden)))
+    if name == "hiter-tproj":
+        return HiTERTextProj(n_users, n_questions, hidden, layers, q_feat)
+    if name == "hiter-tpca":
+        from .text import pca_init
+        q_init = pca_init(q_feat.cpu().numpy(), hidden, init_std=hiter_init_std(n_questions, hidden), dtype=np.float64)
+        return HiTERTextPCA(n_users, n_questions, hidden, layers, torch.from_numpy(q_init))
     raise ValueError(name)
 
 

@@ -86,14 +86,15 @@ def _metrics(st, users_t, y_t, logits):
 
 
 def run(st, model_name, layers, lr, l2, epochs=3000, eval_every=10, holdout=0.5, hidden=64, seed=0, use_last_epoch=False,
-        verbose=False, log_every=None):
-    """Train and test. Returns a result dict (metrics, curve, the selected epoch, the test logits as a float32 numpy array)."""
+        verbose=False, log_every=None, q_feat=None):
+    """Train and test. Returns a result dict (metrics, curve, the selected epoch, the test logits as a float32 numpy array).
+    q_feat: question text embeddings for the text models (models.TEXT_MODELS), else None."""
     assert 0.0 < holdout < 1.0
     t0 = time.time()
     torch.manual_seed(seed)
     np.random.seed(seed)
     gen = torch.Generator().manual_seed(seed)                         # the hold-out draws (CPU generator, device independent)
-    model = make_model(model_name, st.nu, st.nq, hidden, layers).to(st.device)
+    model = make_model(model_name, st.nu, st.nq, hidden, layers, q_feat=q_feat).to(st.device)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     n_train = st.tr_u.numel()
     best = dict(val=-1.0, epoch=-1, state=None, metrics=None)

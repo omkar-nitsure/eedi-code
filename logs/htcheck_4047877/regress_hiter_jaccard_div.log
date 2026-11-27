@@ -1,0 +1,2 @@
+!! non-finite loss at epoch 129: training stopped
+[S1 hiter signed qq-jaccard t-edge-month] K1_lr0.01_l20.0001: best_epoch 90 val 0.7043 test 0.6942 auc 0.7445 (22s)

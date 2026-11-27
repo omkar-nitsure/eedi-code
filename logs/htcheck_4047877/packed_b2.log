@@ -1,0 +1,2 @@
+!! non-finite loss at epoch 80: training stopped
+[S1 hiter-tpca signed qq-none t-none] K3_lr0.01_l21e-05: best_epoch 70 val 0.6996 test 0.6908 auc 0.7404 (26s)

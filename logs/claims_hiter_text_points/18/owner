@@ -1,0 +1,1 @@
+4047880.0 2026-11-26T20:06:37 nid007657 gpu0 w2 --setting S1 --model hiter-tproj --design signed --qq none --temporal edge-month --layers 3 --lrs 0.001 --l2s 1e-05 --no-refit

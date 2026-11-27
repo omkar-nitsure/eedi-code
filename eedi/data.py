@@ -27,6 +27,9 @@ Question-question edges (optional, static question metadata):
            ~1% of all pairs (all tag-sharing pairs if fewer share a tag). Tags = the SubjectId path without its first two levels (the
            root, constant, and the 3-valued broad level; for 934 of the 948 questions these are the two finest levels).
   leaf     pairs with the same finest-level subject (the last element of the path).
+  text          WWW's text rule (eedi/text.py): pairs whose SBERT question-text cosine is in the top 1% of all pairs.
+  text-jaccard  WWW's question graph (teaqr.data.build_qq_edges): pairs in BOTH the text graph and the jaccard graph.
+  (TEXT_QQ_RULES are kept apart from QQ_RULES so that the original 120-variant grid, all_variants(), is unchanged.)
 """
 import ast
 import hashlib
@@ -44,6 +47,8 @@ TRAIN, VAL, TEST, OTHER = 0, 1, 2, 3
 PART_NAMES = {TRAIN: "train", VAL: "val", TEST: "test", OTHER: "other"}
 SETTINGS = ("S1", "S2")
 QQ_RULES = ("none", "jaccard", "leaf")
+TEXT_QQ_RULES = ("text", "text-jaccard")
+ALL_QQ_RULES = QQ_RULES + TEXT_QQ_RULES
 UNITS = ("week", "month")
 
 
@@ -152,8 +157,9 @@ def leaf_qq_edges(paths):
     return np.concatenate(src).astype(np.int64), np.concatenate(dst).astype(np.int64)
 
 
-def build_qq(paths, rule):
-    """Undirected question-question pairs (src < dst) under `rule`, plus a description."""
+def build_qq(paths, rule, question_ids=None):
+    """Undirected question-question pairs (src < dst) under `rule`, plus a description. The text rules need question_ids (the
+    QuestionIds of the question index, to look up the text embeddings)."""
     if rule == "none":
         return np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.int64), {}
     n = len(paths)
@@ -163,6 +169,20 @@ def build_qq(paths, rule):
     elif rule == "leaf":
         src, dst = leaf_qq_edges(paths)
         info = {}
+    elif rule in TEXT_QQ_RULES:
+        from . import text
+        assert question_ids is not None and len(question_ids) == n
+        t_src, t_dst, _, t_thr = text.text_qq_edges(text.load_embeddings(question_ids))
+        info = dict(text.info(), text_threshold=t_thr, text_pairs=int(len(t_src)))
+        if rule == "text":
+            src, dst = t_src, t_dst
+        else:
+            j_src, j_dst, _, j_thr = jaccard_qq_edges([set(p[2:]) for p in paths])
+            both = np.intersect1d(t_src * n + t_dst, j_src * n + j_dst)              # pair codes i * n + j (i < j), sorted
+            src, dst = both // n, both % n
+            info.update(jaccard_threshold=j_thr, jaccard_pairs=int(len(j_src)))
+        deg = np.bincount(np.concatenate([src, dst]), minlength=n)
+        info.update(questions_without_qq_edge=int((deg == 0).sum()), qq_degree_median=float(np.median(deg)), qq_degree_max=int(deg.max()))
     else:
         raise ValueError(rule)
     assert len(src) > 0, f"question-question rule {rule}: no edges"
@@ -199,7 +219,7 @@ def temporal_weights(t_ref, t_a, unit):
 
 def build(setting, qq_rule="none", path=DATA_PATH, min_answers=MIN_ANSWERS, df=None):
     """Everything the stages need for one setting and question-question rule."""
-    assert setting in SETTINGS and qq_rule in QQ_RULES
+    assert setting in SETTINGS and qq_rule in ALL_QQ_RULES
     df = load_answers(path) if df is None else df
     counts = df.groupby("UserId").size()
     evaluated = np.sort(counts.index[counts > min_answers].to_numpy())
@@ -228,7 +248,7 @@ def build(setting, qq_rule="none", path=DATA_PATH, min_answers=MIN_ANSWERS, df=N
         ref[first.index.to_numpy()] = first.to_numpy("datetime64[ns]")
 
     paths = subject_paths(d, question_ids)
-    qq_src, qq_dst, qq_info = build_qq(paths, qq_rule)
+    qq_src, qq_dst, qq_info = build_qq(paths, qq_rule, question_ids)
 
     split_fp = hashlib.sha1(np.stack([d["AnswerId"].to_numpy(np.int64), part.astype(np.int64)], 1).tobytes()).hexdigest()
     return dict(setting=setting, qq_rule=qq_rule, n_users=len(user_ids), n_questions=len(question_ids), user_ids=user_ids,

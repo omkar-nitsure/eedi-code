@@ -1,0 +1,18 @@
+== Thu Nov 26 20:40:10 CET 2026 hiter_text_finish job 4048015 restart 0 partition preemptable nodes nid007210
+gate: check job 4047877 passed everything
+-- step 1: grid points  20:40:10 (stop claiming after 1620 s; 0 = no limit)
+== Thu Nov 26 20:40:10 CET 2026 job 4048015 restart 0 partition preemptable nodes nid007210 (1) PER_GPU=3 THREADS=8 OUT=outputs_hiter_text TASKS=/users/onitsure/EEDI/jobs/tasks_hiter_text_points.txt (288) CLAIM=/users/onitsure/EEDI/logs/claims_hiter_text_points EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=1620 logs /users/onitsure/EEDI/logs/run_4048015_r0
+nid007210: workers done Thu Nov 26 20:48:39 CET 2026
+srun exit 0 Thu Nov 26 20:48:39 CET 2026
+Thu Nov 26 20:48:39 CET 2026: 288 of 288 tasks done; failures in this job: 0
+final check not run by this job (unfinished tasks or baselines, or already done by another job)
+== end Thu Nov 26 20:48:39 CET 2026
+-- step 2: refits  20:48:39 (stop claiming after 1111 s; 0 = no limit)
+== Thu Nov 26 20:48:39 CET 2026 job 4048015 restart 0 partition preemptable nodes nid007210 (1) PER_GPU=3 THREADS=8 OUT=outputs_hiter_text TASKS=/users/onitsure/EEDI/jobs/tasks_hiter_text_refit.txt (24) CLAIM=/users/onitsure/EEDI/logs/claims_hiter_text_refit EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=1111 logs /users/onitsure/EEDI/logs/run_4048015_r0
+nid007210: workers done Thu Nov 26 20:51:02 CET 2026
+srun exit 0 Thu Nov 26 20:51:02 CET 2026
+Thu Nov 26 20:51:02 CET 2026: 4 of 24 tasks done; failures in this job: 0
+final check not run by this job (unfinished tasks or baselines, or already done by another job)
+== end Thu Nov 26 20:51:02 CET 2026
+-- step 3: 4 of 24 refits done  20:51:02
+refits unfinished: results not made by this job

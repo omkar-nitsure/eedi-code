@@ -1,0 +1,1 @@
+4046986.0 2026-11-26T17:21:57 nid007651 gpu3 w0 --setting S1 --model lightgcn-tproj --design signed --qq text-jaccard --temporal loss-month --layers 3 --lrs 0.001 --l2s 0.0001 --no-refit

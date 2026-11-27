@@ -1,0 +1,172 @@
+{
+ "setting": "S1",
+ "model": "hiter-tproj",
+ "design": "signed",
+ "qq": "text",
+ "temporal": "none",
+ "temporal_mode": "none",
+ "unit": null,
+ "hidden": 64,
+ "eval_every": 10,
+ "holdout": 0.5,
+ "seed": 0,
+ "device": "cuda",
+ "threads": 8,
+ "text_features": {
+  "text_path": "/users/onitsure/EEDI/data/Eddi_text_extracted_questions.csv",
+  "text_md5": "694e33254e88f8c220d9391d192944a0",
+  "text_column": "complete_question",
+  "sbert_model": "all-MiniLM-L6-v2",
+  "emb_md5": "a1ab47510fc3da49e527af839ff2baea"
+ },
+ "stage": "trainonly",
+ "layers": 2,
+ "lr": 0.01,
+ "l2": 0.0001,
+ "epochs": 3000,
+ "best_epoch": 90,
+ "val": {
+  "acc_student": 0.6786877092096502,
+  "acc_pooled": 0.6784664103144085,
+  "auc": 0.731368329278462,
+  "n_pairs": 114946,
+  "n_students": 2854
+ },
+ "test": {
+  "acc_student": 0.6690487436530036,
+  "acc_pooled": 0.6690808865084816,
+  "auc": 0.7164026077516042,
+  "n_pairs": 115013,
+  "n_students": 2854
+ },
+ "curve": [
+  {
+   "epoch": 0,
+   "loss": 0.6930590688565694,
+   "val_acc_student": 0.6274258821526632,
+   "val_acc_pooled": 0.6280775320585318,
+   "val_auc": 0.6810802178857697
+  },
+  {
+   "epoch": 10,
+   "loss": 0.6298990516281581,
+   "val_acc_student": 0.6253133909930997,
+   "val_acc_pooled": 0.6258764985297444,
+   "val_auc": 0.6855200151568379
+  },
+  {
+   "epoch": 20,
+   "loss": 0.6124697955755622,
+   "val_acc_student": 0.616262543028841,
+   "val_acc_pooled": 0.6156891061889931,
+   "val_auc": 0.6905236269461871
+  },
+  {
+   "epoch": 30,
+   "loss": 0.6061814932177244,
+   "val_acc_student": 0.6199173556330351,
+   "val_acc_pooled": 0.6204130635254815,
+   "val_auc": 0.6923057340021889
+  },
+  {
+   "epoch": 40,
+   "loss": 0.6022660374273069,
+   "val_acc_student": 0.6250869183097718,
+   "val_acc_pooled": 0.6259808953769597,
+   "val_auc": 0.6958124216061905
+  },
+  {
+   "epoch": 50,
+   "loss": 0.5985208416642854,
+   "val_acc_student": 0.6294433578657822,
+   "val_acc_pooled": 0.6298174795121187,
+   "val_auc": 0.6988823910829773
+  },
+  {
+   "epoch": 60,
+   "loss": 0.5927595011400414,
+   "val_acc_student": 0.642700866539591,
+   "val_acc_pooled": 0.6429975814730395,
+   "val_auc": 0.705667963995733
+  },
+  {
+   "epoch": 70,
+   "loss": 0.5856298807211645,
+   "val_acc_student": 0.656189223189032,
+   "val_acc_pooled": 0.6556122005115446,
+   "val_auc": 0.7137790211762389
+  },
+  {
+   "epoch": 80,
+   "loss": 0.5766401539268756,
+   "val_acc_student": 0.6676384240003265,
+   "val_acc_pooled": 0.6672089502897013,
+   "val_auc": 0.7220786553630661
+  },
+  {
+   "epoch": 90,
+   "loss": 0.5689868108195342,
+   "val_acc_student": 0.6786877092096502,
+   "val_acc_pooled": 0.6784664103144085,
+   "val_auc": 0.731368329278462
+  }
+ ],
+ "epochs_run": 100,
+ "diverged_at_epoch": 100,
+ "elapsed_s": 19.568358182907104,
+ "curvature_c": 0.18507647677553773,
+ "data_path": "/users/onitsure/EEDI/data/Eedi_model_df_T34.ft",
+ "data_md5": "1170c61cf16ce98af6f519ed72cb7bd9",
+ "split_fingerprint": "08f5c1892dec883ad3701574db001890a54c8126",
+ "n_users": 2854,
+ "n_questions": 919,
+ "n_evaluated": 2854,
+ "qq_info": {
+  "text_path": "/users/onitsure/EEDI/data/Eddi_text_extracted_questions.csv",
+  "text_md5": "694e33254e88f8c220d9391d192944a0",
+  "text_column": "complete_question",
+  "sbert_model": "all-MiniLM-L6-v2",
+  "emb_md5": "a1ab47510fc3da49e527af839ff2baea",
+  "text_threshold": 0.6910483719620757,
+  "text_pairs": 4219,
+  "questions_without_qq_edge": 47,
+  "qq_degree_median": 5.0,
+  "qq_degree_max": 61,
+  "n_pairs": 4219,
+  "density": 0.010001872832315128
+ },
+ "torch": "2.13.0+cu130",
+ "python": "3.13.5",
+ "host": "nid007532",
+ "slurm_job": "4047915",
+ "written": "2026-11-26T20:44:21",
+ "argv": [
+  "run_eedi.py",
+  "variant",
+  "--setting",
+  "S1",
+  "--model",
+  "hiter-tproj",
+  "--design",
+  "signed",
+  "--qq",
+  "text",
+  "--temporal",
+  "none",
+  "--layers",
+  "2",
+  "--lrs",
+  "0.01",
+  "--l2s",
+  "0.0001",
+  "--no-refit",
+  "--device",
+  "cuda",
+  "--threads",
+  "8",
+  "--out-root",
+  "outputs_hiter_text"
+ ],
+ "test_pairs_hash": "3944475d4de05c2064c4f16495e45e2eb8b13cee",
+ "ok": true
+}

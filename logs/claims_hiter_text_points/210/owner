@@ -1,0 +1,1 @@
+4047914.0 2026-11-26T20:43:54 nid007520 gpu3 w2 --setting S1 --model hiter-tproj --design signed --qq none --temporal edge-month --layers 2 --lrs 0.01 --l2s 1e-05 --no-refit

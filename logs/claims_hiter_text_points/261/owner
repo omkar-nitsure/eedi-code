@@ -1,0 +1,1 @@
+4047913.0 2026-11-26T20:44:42 nid007652 gpu0 w2 --setting S1 --model hiter-tproj --design signed --qq text --temporal loss-month --layers 1 --lrs 0.01 --l2s 0.0001 --no-refit

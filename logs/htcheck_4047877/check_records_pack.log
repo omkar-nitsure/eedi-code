@@ -1,0 +1,6 @@
+4 variants, 4 records checked
+PROBLEMS:
+outputs_smoke_hiter_text_pack/S1/hiter-tpca/signed/qq-text-jaccard__t-edge-month: missing refit.json
+outputs_smoke_hiter_text_pack/S1/hiter-tproj/signed/qq-text__t-loss-month: missing refit.json
+outputs_smoke_hiter_text_pack/S1/hiter/signed/qq-text-jaccard__t-loss-month: missing refit.json
+outputs_smoke_hiter_text_pack/S1/hiter/signed/qq-text__t-none: missing refit.json

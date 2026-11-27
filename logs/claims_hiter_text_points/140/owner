@@ -1,0 +1,1 @@
+4048015.0 2026-11-26T20:40:22 nid007210 gpu2 w1 --setting S1 --model hiter-tpca --design signed --qq text-jaccard --temporal none --layers 1 --lrs 0.001 --l2s 1e-05 --no-refit

@@ -1,0 +1,6 @@
+[S1 lightgcn signed qq-text t-loss-month] K3_lr0.001_l21e-05: best_epoch 1430 val 0.7078 test 0.6955 auc 0.7454 (253s)
+[S1 lightgcn-tpca signed qq-none t-edge-month] K3_lr0.01_l21e-05: best_epoch 180 val 0.7044 test 0.6946 auc 0.7448 (252s)
+[S1 lightgcn-tproj signed qq-none t-loss-month] K2_lr0.01_l21e-05: best_epoch 160 val 0.7000 test 0.6859 auc 0.7337 (195s)
+[S1 lightgcn-tpca signed qq-text t-loss-month] K2_lr0.01_l20.0001: best_epoch 90 val 0.7067 test 0.6958 auc 0.7451 (193s)
+[S1 lightgcn-tproj signed qq-none t-edge-month] K1_lr0.01_l20.0001: best_epoch 120 val 0.6989 test 0.6878 auc 0.7370 (138s)
+[S1 lightgcn-tpca signed qq-text t-edge-month] K1_lr0.001_l21e-05: best_epoch 630 val 0.7047 test 0.6954 auc 0.7455 (137s)

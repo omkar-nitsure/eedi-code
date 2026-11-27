@@ -1,0 +1,1 @@
+4046986.0 2026-11-26T17:26:13 nid007650 gpu2 w1 --setting S1 --model lightgcn --design signed --qq text --temporal none --layers 2 --lrs 0.01 --l2s 1e-05 --no-refit

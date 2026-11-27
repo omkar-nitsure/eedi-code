@@ -1,0 +1,173 @@
+{
+ "setting": "S1",
+ "model": "hiter-tproj",
+ "design": "signed",
+ "qq": "none",
+ "temporal": "none",
+ "temporal_mode": "none",
+ "unit": null,
+ "hidden": 64,
+ "eval_every": 10,
+ "holdout": 0.5,
+ "seed": 0,
+ "device": "cuda",
+ "threads": 8,
+ "text_features": {
+  "text_path": "/users/onitsure/EEDI/data/Eddi_text_extracted_questions.csv",
+  "text_md5": "694e33254e88f8c220d9391d192944a0",
+  "text_column": "complete_question",
+  "sbert_model": "all-MiniLM-L6-v2",
+  "emb_md5": "a1ab47510fc3da49e527af839ff2baea"
+ },
+ "stage": "trainonly",
+ "layers": 2,
+ "lr": 0.01,
+ "l2": 1e-05,
+ "epochs": 3000,
+ "best_epoch": 110,
+ "val": {
+  "acc_student": 0.6850908301504223,
+  "acc_pooled": 0.6846084248255703,
+  "auc": 0.7381984845991132,
+  "n_pairs": 114946,
+  "n_students": 2854
+ },
+ "test": {
+  "acc_student": 0.6744105363244388,
+  "acc_pooled": 0.6740455426777843,
+  "auc": 0.7215525348495014,
+  "n_pairs": 115013,
+  "n_students": 2854
+ },
+ "curve": [
+  {
+   "epoch": 0,
+   "loss": 0.6930495441683819,
+   "val_acc_student": 0.6274938499611763,
+   "val_acc_pooled": 0.6280949315330677,
+   "val_auc": 0.6812556981985651
+  },
+  {
+   "epoch": 10,
+   "loss": 0.6276370107412625,
+   "val_acc_student": 0.6251217057029296,
+   "val_acc_pooled": 0.6257286029961895,
+   "val_auc": 0.6854576765063642
+  },
+  {
+   "epoch": 20,
+   "loss": 0.6109693063960573,
+   "val_acc_student": 0.6168434042999306,
+   "val_acc_pooled": 0.6164372835940355,
+   "val_auc": 0.6891185652102927
+  },
+  {
+   "epoch": 30,
+   "loss": 0.6046692193925198,
+   "val_acc_student": 0.619904532754126,
+   "val_acc_pooled": 0.6201085727211039,
+   "val_auc": 0.6910671332180588
+  },
+  {
+   "epoch": 40,
+   "loss": 0.6007343725956863,
+   "val_acc_student": 0.6263309016100773,
+   "val_acc_pooled": 0.6271901588572025,
+   "val_auc": 0.6952031839023844
+  },
+  {
+   "epoch": 50,
+   "loss": 0.5968307065177025,
+   "val_acc_student": 0.62997940750111,
+   "val_acc_pooled": 0.63044386059541,
+   "val_auc": 0.697996347100046
+  },
+  {
+   "epoch": 60,
+   "loss": 0.5910533085246841,
+   "val_acc_student": 0.6419883208971447,
+   "val_acc_pooled": 0.6422059053816574,
+   "val_auc": 0.7042976275567207
+  },
+  {
+   "epoch": 70,
+   "loss": 0.5851187247365488,
+   "val_acc_student": 0.652942095736939,
+   "val_acc_pooled": 0.6524889948323561,
+   "val_auc": 0.7103394649882404
+  },
+  {
+   "epoch": 80,
+   "loss": 0.5781126940356826,
+   "val_acc_student": 0.6616216504763066,
+   "val_acc_pooled": 0.6610843352530753,
+   "val_auc": 0.7164007965318354
+  },
+  {
+   "epoch": 90,
+   "loss": 0.5733264682946566,
+   "val_acc_student": 0.6693867925161228,
+   "val_acc_pooled": 0.6690445948532354,
+   "val_auc": 0.7227933929476422
+  },
+  {
+   "epoch": 100,
+   "loss": 0.5662499533125424,
+   "val_acc_student": 0.6770304659413227,
+   "val_acc_pooled": 0.677074452351539,
+   "val_auc": 0.7303700146873103
+  },
+  {
+   "epoch": 110,
+   "loss": 0.5586372089961299,
+   "val_acc_student": 0.6850908301504223,
+   "val_acc_pooled": 0.6846084248255703,
+   "val_auc": 0.7381984845991132
+  }
+ ],
+ "epochs_run": 120,
+ "diverged_at_epoch": 120,
+ "elapsed_s": 26.505813360214233,
+ "curvature_c": 0.20126305446557266,
+ "data_path": "/users/onitsure/EEDI/data/Eedi_model_df_T34.ft",
+ "data_md5": "1170c61cf16ce98af6f519ed72cb7bd9",
+ "split_fingerprint": "08f5c1892dec883ad3701574db001890a54c8126",
+ "n_users": 2854,
+ "n_questions": 919,
+ "n_evaluated": 2854,
+ "qq_info": {},
+ "torch": "2.13.0+cu130",
+ "python": "3.13.5",
+ "host": "nid007652",
+ "slurm_job": "4047913",
+ "written": "2026-11-26T20:44:29",
+ "argv": [
+  "run_eedi.py",
+  "variant",
+  "--setting",
+  "S1",
+  "--model",
+  "hiter-tproj",
+  "--design",
+  "signed",
+  "--qq",
+  "none",
+  "--temporal",
+  "none",
+  "--layers",
+  "2",
+  "--lrs",
+  "0.01",
+  "--l2s",
+  "1e-05",
+  "--no-refit",
+  "--device",
+  "cuda",
+  "--threads",
+  "8",
+  "--out-root",
+  "outputs_hiter_text"
+ ],
+ "test_pairs_hash": "3944475d4de05c2064c4f16495e45e2eb8b13cee",
+ "ok": true
+}

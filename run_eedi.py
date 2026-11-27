@@ -6,6 +6,9 @@
         the 12-point grid on the train-only stage (skipping finished points), then the refit of the point with the best validation
         per-student accuracy (first in grid order among ties) for best_epoch + 1 epochs
   python run_eedi.py list-variants               every variant, one command-line fragment per line
+  python run_eedi.py text-embed                   the SBERT embeddings of the question texts -> data/question_text_minilm.npz (once,
+        before any run with a text model, lightgcn-tproj / lightgcn-tpca / hiter-tproj / hiter-tpca, or a text question graph,
+        --qq text / text-jaccard)
 
 Outputs (under --out-root, default outputs/): <setting>/<model>/<design>/qq-<rule>__t-<temporal>/trainonly/<point>.json (+ .npz with the
 test logits in the order of <setting>/pairs_test.npz) and .../refit.json (+ refit.npz); <setting>/baselines.json; <setting>/data.json.
@@ -24,7 +27,9 @@ import torch
 
 from eedi import baselines as B
 from eedi import data as D
+from eedi import text as TX
 from eedi import train as T
+from eedi.models import TEXT_MODELS
 
 LAYERS, LRS, L2S = (1, 2, 3), (1e-3, 1e-2), (1e-4, 1e-5)
 TEMPORAL_VARIANTS = ("none", "loss-week", "loss-month", "edge-week", "edge-month")
@@ -122,6 +127,10 @@ def cmd_variant(a):
     pairs = np.load(os.path.join(a.out_root, a.setting, "pairs_test.npz"))
     cfg_base = dict(setting=a.setting, model=a.model, design=a.design, qq=a.qq, temporal=a.temporal, temporal_mode=mode, unit=unit,
                     hidden=HIDDEN, eval_every=EVAL_EVERY, holdout=HOLDOUT, seed=SEED, device=a.device, threads=a.threads)
+    q_feat = None
+    if a.model in TEXT_MODELS:
+        q_feat = torch.from_numpy(TX.load_embeddings(d["question_ids"]))
+        cfg_base["text_features"] = TX.info()
     grid = list(itertools.product(a.layers, a.lrs, a.l2s))
 
     s_tr = D.stage(d, "trainonly")
@@ -134,7 +143,8 @@ def cmd_variant(a):
         if os.path.exists(path) and not a.force:
             records.append(json.load(open(path)))
             continue
-        r = T.run(st, a.model, layers, lr, l2, epochs=a.epochs, eval_every=EVAL_EVERY, holdout=HOLDOUT, hidden=HIDDEN, seed=SEED)
+        r = T.run(st, a.model, layers, lr, l2, epochs=a.epochs, eval_every=EVAL_EVERY, holdout=HOLDOUT, hidden=HIDDEN, seed=SEED,
+                  q_feat=q_feat)
         logits = r.pop("test_logits")
         rec = dict(cfg_base, stage="trainonly", layers=layers, lr=lr, l2=l2, epochs=a.epochs, **r, **provenance(d),
                    test_pairs_hash=pairs_hash(d, s_tr["test"]), ok=True)
@@ -153,7 +163,7 @@ def cmd_variant(a):
     s_rf = D.stage(d, "refit")
     st = T.StageTensors(d, s_rf, a.design, mode, unit, dev)
     r = T.run(st, a.model, best["layers"], best["lr"], best["l2"], epochs=best["best_epoch"] + 1, eval_every=EVAL_EVERY, holdout=HOLDOUT,
-              hidden=HIDDEN, seed=SEED, use_last_epoch=True)
+              hidden=HIDDEN, seed=SEED, use_last_epoch=True, q_feat=q_feat)
     logits = r.pop("test_logits")
     rec = dict(cfg_base, stage="refit", layers=best["layers"], lr=best["lr"], l2=best["l2"], epochs=best["best_epoch"] + 1,
                selected_from=point_key(best["layers"], best["lr"], best["l2"]), selected_val_acc_student=best["val"]["acc_student"],
@@ -171,12 +181,12 @@ def all_variants():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["prepare", "baselines", "variant", "list-variants"])
+    ap.add_argument("command", choices=["prepare", "baselines", "variant", "list-variants", "text-embed"])
     ap.add_argument("--out-root", default="outputs")
     ap.add_argument("--setting", choices=D.SETTINGS)
-    ap.add_argument("--model", choices=["lightgcn", "jgcf", "hiter"])
+    ap.add_argument("--model", choices=["lightgcn", "jgcf", "hiter", *TEXT_MODELS])
     ap.add_argument("--design", choices=T.DESIGNS)
-    ap.add_argument("--qq", choices=D.QQ_RULES, default="none")
+    ap.add_argument("--qq", choices=D.ALL_QQ_RULES, default="none")
     ap.add_argument("--temporal", choices=TEMPORAL_VARIANTS, default="none")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--threads", type=int, default=8)
@@ -191,6 +201,8 @@ def main():
         print("\n".join(all_variants()))
     elif a.command == "prepare":
         cmd_prepare(a)
+    elif a.command == "text-embed":
+        print(f"wrote {TX.write_embeddings(force=a.force)}: {TX.info()}")
     elif a.command == "baselines":
         assert a.setting, "--setting"
         cmd_baselines(a)

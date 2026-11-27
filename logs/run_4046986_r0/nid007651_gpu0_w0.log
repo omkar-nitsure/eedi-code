@@ -1,0 +1,7 @@
+[S1 lightgcn signed qq-text-jaccard t-none] K3_lr0.001_l21e-05: best_epoch 1640 val 0.7051 test 0.6934 auc 0.7434 (248s)
+[S1 lightgcn-tpca signed qq-none t-none] K3_lr0.001_l20.0001: best_epoch 1690 val 0.7048 test 0.6948 auc 0.7440 (241s)
+[S1 lightgcn signed qq-text t-edge-month] K2_lr0.001_l20.0001: best_epoch 1210 val 0.7055 test 0.6945 auc 0.7451 (197s)
+[S1 lightgcn-tpca signed qq-none t-loss-month] K2_lr0.01_l21e-05: best_epoch 100 val 0.7065 test 0.6949 auc 0.7438 (192s)
+[S1 lightgcn signed qq-text-jaccard t-loss-month] K1_lr0.001_l21e-05: best_epoch 500 val 0.7070 test 0.6951 auc 0.7446 (133s)
+[S1 lightgcn-tpca signed qq-none t-none] K1_lr0.001_l20.0001: best_epoch 660 val 0.7045 test 0.6937 auc 0.7429 (127s)
+[S1 lightgcn-tpca signed qq-text t-edge-month] REFIT K3_lr0.001_l20.0001 x 1721 epochs: test 0.6995 auc 0.7526 (73s)

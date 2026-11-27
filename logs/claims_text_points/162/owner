@@ -1,0 +1,1 @@
+4046986.0 2026-11-26T17:29:47 nid007650 gpu3 w0 --setting S1 --model lightgcn-tpca --design signed --qq none --temporal loss-month --layers 2 --lrs 0.001 --l2s 1e-05 --no-refit
