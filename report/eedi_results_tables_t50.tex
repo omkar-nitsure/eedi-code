@@ -9,32 +9,32 @@
 \begin{table}[p]
 \centering
 \small
-\caption{Eedi T34, LightGCN. 4{,}886 students with more than 50 answers; 138{,}743 test answers, signed answer edges (correct $+1$, wrong $-1$). Each row is one setting: 12 grid points ($K \in \{1,2,3\}$ layers $\times$ lr $\in \{10^{-3}, 10^{-2}\}$ $\times$ L2 $\in \{10^{-4}, 10^{-5}\}$), 3{,}000 epochs each, validation every 10 epochs; the chosen point and epoch have the highest validation accuracy. Refit: retrained on train $+$ validation answers for best epoch $+\,1$ epochs and tested once. Accuracies are per student (mean over students of the share of their test answers predicted correctly, prediction $=$ logit $\ge 0$) except Pooled (over all test answers). Recency: weight $1/(1+\Delta\text{ months})$ on each training answer's loss (loss) or on the graph edges (edge). One seed (0). Question graph text: the 1\% of question pairs whose texts are most similar (cosine similarity of their SBERT all-MiniLM-L6-v2 embeddings $\ge 0.689$; 4{,}489 pairs), as in the WWW; text $\cap$ jaccard: the pairs in both the text and the jaccard graph (1{,}642 pairs).}
-\begin{tabular}{llcccrcc rccc}
+\caption{Eedi T34, LightGCN. 4{,}886 students with more than 50 answers; 138{,}743 test answers, signed answer edges (correct $+1$, wrong $-1$). Each row is one setting: 12 grid points ($K \in \{1,2,3\}$ layers $\times$ lr $\in \{10^{-3}, 10^{-2}\}$ $\times$ L2 $\in \{10^{-4}, 10^{-5}\}$), 3{,}000 epochs each, validation every 10 epochs; the chosen point and epoch have the highest validation accuracy. Refit: retrained on train $+$ validation answers for best epoch $+\,1$ epochs and tested once. Accuracies are per student (mean over students of the share of their test answers predicted correctly, prediction $=$ logit $\ge 0$) except Pooled (over all test answers). Recency: weight $1/(1+\Delta\text{ months})$ on each training answer's loss (loss) or on the graph edges (edge). One seed (0). Question graph text: the 1\% of question pairs whose texts are most similar (cosine similarity of their SBERT all-MiniLM-L6-v2 embeddings $\ge 0.689$; 4{,}489 pairs), as in the WWW; text $\cap$ jaccard: the pairs in both the text and the jaccard graph (1{,}642 pairs). Question init: random, randomly initialised question embeddings; projection, each question's text is embedded with SBERT (all-MiniLM-L6-v2, 384 dimensions) and the layer-0 embedding of question $q$ is $W x_q$, with $x_q$ its fixed text embedding and $W$ a learned $64 \times 384$ matrix shared by all questions (no per-question parameters).}
+\begin{tabular}{lllcccrcc rccc}
 \toprule
- & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} \\
-\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-12}
-Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC \\
+ & & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-13}
+Question init & Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC \\
 \midrule
-none & none & 3 & $10^{-3}$ & $10^{-4}$ & 1590 & 0.7017 & 0.6880 & 1591 & 0.6930 & 0.6969 & 0.7506 \\
-none & loss (month) & 2 & $10^{-3}$ & $10^{-4}$ & 630 & \textbf{0.7030} & 0.6891 & 631 & 0.6939 & 0.6981 & 0.7527 \\
-none & edge (month) & 3 & $10^{-2}$ & $10^{-4}$ & 140 & 0.7012 & 0.6879 & 141 & 0.6913 & 0.6949 & 0.7492 \\
+random & none & none & 3 & $10^{-3}$ & $10^{-4}$ & 1590 & 0.7017 & 0.6880 & 1591 & 0.6930 & 0.6969 & 0.7506 \\
+random & none & loss (month) & 2 & $10^{-3}$ & $10^{-4}$ & 630 & \textbf{0.7030} & 0.6891 & 631 & 0.6939 & 0.6981 & 0.7527 \\
+random & none & edge (month) & 3 & $10^{-2}$ & $10^{-4}$ & 140 & 0.7012 & 0.6879 & 141 & 0.6913 & 0.6949 & 0.7492 \\
 \addlinespace
-leaf & none & 3 & $10^{-3}$ & $10^{-4}$ & 1610 & 0.7023 & 0.6872 & 1611 & 0.6927 & 0.6971 & 0.7510 \\
-leaf & loss (month) & 2 & $10^{-3}$ & $10^{-5}$ & 530 & 0.7028 & 0.6890 & 531 & 0.6943 & 0.6984 & 0.7527 \\
-leaf & edge (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1580 & 0.7021 & 0.6876 & 1581 & 0.6935 & 0.6972 & 0.7513 \\
+random & leaf & none & 3 & $10^{-3}$ & $10^{-4}$ & 1610 & 0.7023 & 0.6872 & 1611 & 0.6927 & 0.6971 & 0.7510 \\
+random & leaf & loss (month) & 2 & $10^{-3}$ & $10^{-5}$ & 530 & 0.7028 & 0.6890 & 531 & 0.6943 & 0.6984 & 0.7527 \\
+random & leaf & edge (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1580 & 0.7021 & 0.6876 & 1581 & 0.6935 & 0.6972 & 0.7513 \\
 \addlinespace
-jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1620 & 0.7018 & 0.6875 & 1621 & 0.6928 & 0.6971 & 0.7510 \\
-jaccard & loss (month) & 3 & $10^{-2}$ & $10^{-5}$ & 110 & 0.7028 & 0.6896 & 111 & 0.6943 & 0.6986 & 0.7530 \\
-jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1580 & 0.7018 & 0.6884 & 1581 & 0.6936 & 0.6976 & 0.7516 \\
+random & jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1620 & 0.7018 & 0.6875 & 1621 & 0.6928 & 0.6971 & 0.7510 \\
+random & jaccard & loss (month) & 3 & $10^{-2}$ & $10^{-5}$ & 110 & 0.7028 & 0.6896 & 111 & 0.6943 & 0.6986 & 0.7530 \\
+random & jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1580 & 0.7018 & 0.6884 & 1581 & 0.6936 & 0.6976 & 0.7516 \\
+\midrule
+projection & text & none & 3 & $10^{-3}$ & $10^{-4}$ & 1570 & 0.6970 & 0.6856 & 1571 & 0.6914 & 0.6935 & 0.7451 \\
+projection & text & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1480 & 0.6996 & 0.6870 & 1481 & 0.6932 & 0.6960 & 0.7482 \\
+projection & text & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1640 & 0.6981 & 0.6874 & 1641 & 0.6922 & 0.6942 & 0.7460 \\
 \addlinespace
-text & none & 3 & $10^{-3}$ & $10^{-5}$ & 1490 & 0.7017 & 0.6878 & 1491 & 0.6925 & 0.6963 & 0.7504 \\
-text & loss (month) & 2 & $10^{-3}$ & $10^{-4}$ & 530 & 0.7029 & 0.6894 & 531 & 0.6940 & 0.6980 & 0.7524 \\
-text & edge (month) & 2 & $10^{-2}$ & $10^{-4}$ & 100 & 0.7016 & 0.6876 & 101 & 0.6918 & 0.6958 & 0.7495 \\
-\addlinespace
-text $\cap$ jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1610 & 0.7017 & 0.6875 & 1611 & 0.6933 & 0.6971 & 0.7508 \\
-text $\cap$ jaccard & loss (month) & 3 & $10^{-2}$ & $10^{-5}$ & 70 & 0.7028 & 0.6888 & 71 & 0.6939 & 0.6979 & 0.7512 \\
-text $\cap$ jaccard & edge (month) & 2 & $10^{-2}$ & $10^{-4}$ & 100 & 0.7012 & 0.6873 & 101 & 0.6916 & 0.6954 & 0.7492 \\
+projection & text $\cap$ jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1580 & 0.6972 & 0.6857 & 1581 & 0.6914 & 0.6936 & 0.7452 \\
+projection & text $\cap$ jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1480 & 0.6997 & 0.6866 & 1481 & 0.6934 & 0.6962 & 0.7484 \\
+projection & text $\cap$ jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1770 & 0.6983 & 0.6865 & 1771 & 0.6921 & 0.6941 & 0.7459 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -44,106 +44,32 @@ text $\cap$ jaccard & edge (month) & 2 & $10^{-2}$ & $10^{-4}$ & 100 & 0.7012 & 
 \small
 \caption{Eedi T34, HiTER (LightGCN propagation in Lorentz (LKGR) hyperbolic geometry with a trainable
 curvature; encoder identical to the WSDM, trained with the same Eedi protocol as Table~1). 4{,}886 students with more than 50 answers; 138{,}743 test answers, signed answer edges (correct $+1$, wrong $-1$). Each row is one setting: 12 grid points ($K \in \{1,2,3\}$ layers $\times$ lr $\in \{10^{-3}, 10^{-2}\}$ $\times$ L2 $\in \{10^{-4}, 10^{-5}\}$), 3{,}000 epochs each, validation every 10 epochs; the chosen point and epoch have the highest validation accuracy. Refit: retrained on train $+$ validation answers for best epoch $+\,1$ epochs and tested once. Accuracies are per student (mean over students of the share of their test answers predicted correctly, prediction $=$ logit $\ge 0$) except Pooled (over all test answers). Recency: weight $1/(1+\Delta\text{ months})$ on each training answer's loss (loss) or on the graph edges (edge). One seed (0). $\Delta$ LightGCN: refit test accuracy minus
-LightGCN with the same setting (Table~1). Question graphs text and text $\cap$ jaccard as in Table~1.}
-\begin{tabular}{llcccrcc rccc c}
-\toprule
- & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} &  \\
-\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-12}
-Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC & $\Delta$ LightGCN \\
-\midrule
-none & none & 3 & $10^{-2}$ & $10^{-4}$ & 210 & 0.7014 & 0.6861 & 211 & 0.6915 & 0.6957 & 0.7502 & $-$0.0016 \\
-none & loss (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1180 & 0.7025 & 0.6897 & 1181 & 0.6947 & 0.6987 & 0.7530 & $+$0.0008 \\
-none & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1930 & 0.7020 & 0.6881 & 1931 & 0.6943 & 0.6972 & 0.7514 & $+$0.0030 \\
-\addlinespace
-leaf & none & 3 & $10^{-3}$ & $10^{-4}$ & 1940 & 0.7018 & 0.6878 & 1941 & 0.6938 & 0.6971 & 0.7513 & $+$0.0011 \\
-leaf & loss (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1720 & \textbf{0.7032} & 0.6884 & 1721 & 0.6947 & 0.6986 & 0.7534 & $+$0.0004 \\
-leaf & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2090 & 0.7026 & 0.6873 & 2091 & 0.6943 & 0.6973 & 0.7516 & $+$0.0008 \\
-\addlinespace
-jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1940 & 0.7015 & 0.6878 & 1941 & 0.6935 & 0.6967 & 0.7513 & $+$0.0008 \\
-jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1960 & 0.7029 & 0.6881 & 1961 & 0.6945 & 0.6984 & 0.7533 & $+$0.0002 \\
-jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1900 & 0.7020 & 0.6892 & 1901 & 0.6935 & 0.6969 & 0.7517 & $-$0.0001 \\
-\addlinespace
-text & none & 3 & $10^{-2}$ & $10^{-5}$ & 200 & 0.7014 & 0.6861 & 201 & 0.6911 & 0.6956 & 0.7497 & $-$0.0014 \\
-text & loss (month) & 2 & $10^{-3}$ & $10^{-5}$ & 920 & 0.7026 & 0.6893 & 921 & 0.6946 & 0.6986 & 0.7535 & $+$0.0006 \\
-text & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1890 & 0.7020 & 0.6888 & 1891 & 0.6939 & 0.6972 & 0.7516 & $+$0.0021 \\
-\addlinespace
-text $\cap$ jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1970 & 0.7014 & 0.6880 & 1971 & 0.6939 & 0.6969 & 0.7513 & $+$0.0006 \\
-text $\cap$ jaccard & loss (month) & 2 & $10^{-3}$ & $10^{-4}$ & 930 & 0.7027 & 0.6894 & 931 & 0.6947 & 0.6987 & 0.7535 & $+$0.0008 \\
-text $\cap$ jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1900 & 0.7019 & 0.6884 & 1901 & 0.6942 & 0.6972 & 0.7515 & $+$0.0026 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[p]
-\centering
-\small
-\caption{Eedi T34, LightGCN with the question text as the starting question embeddings; protocol, student embeddings and question graphs as in Table~1. Each question's text is embedded with SBERT (all-MiniLM-L6-v2, 384 dimensions). Projection: the layer-0 embedding of question $q$ is $W x_q$, with $x_q$ its fixed text embedding and $W$ a learned $64 \times 384$ matrix shared by all questions (no per-question parameters). PCA: the layer-0 question embeddings start at the first 64 principal components of the text embeddings, scaled to a root mean square of 0.1 like LightGCN's random start, and are then trained freely like LightGCN's question embeddings. $\Delta$ LightGCN: refit test accuracy minus LightGCN (randomly initialised question embeddings) with the same question graph and recency (Table~1). Bold: the highest validation accuracy, 0.703675 (PCA, text, loss (month)); PCA, none, loss (month): 0.703667.}
+LightGCN with the same setting (Table~1). Question graphs text and text $\cap$ jaccard as in Table~1. Question init as in Table~1; projection: the layer-0 (tangent) vector of question $q$ is $W x_q$.}
 \begin{tabular}{lllcccrcc rccc c}
 \toprule
  & & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} & \\
 \cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-13}
 Question init & Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC & $\Delta$ LightGCN \\
 \midrule
-projection & none & none & 3 & $10^{-2}$ & $10^{-4}$ & 210 & 0.6973 & 0.6857 & 211 & 0.6904 & 0.6931 & 0.7451 & $-$0.0026 \\
-projection & none & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1690 & 0.7000 & 0.6861 & 1691 & 0.6925 & 0.6957 & 0.7478 & $-$0.0015 \\
-projection & none & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1800 & 0.6982 & 0.6867 & 1801 & 0.6921 & 0.6942 & 0.7459 & $+$0.0008 \\
+random & none & none & 3 & $10^{-2}$ & $10^{-4}$ & 210 & 0.7014 & 0.6861 & 211 & 0.6915 & 0.6957 & 0.7502 & $-$0.0016 \\
+random & none & loss (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1180 & 0.7025 & 0.6897 & 1181 & 0.6947 & 0.6987 & 0.7530 & $+$0.0008 \\
+random & none & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1930 & 0.7020 & 0.6881 & 1931 & 0.6943 & 0.6972 & 0.7514 & $+$0.0030 \\
 \addlinespace
-projection & text & none & 3 & $10^{-3}$ & $10^{-4}$ & 1570 & 0.6970 & 0.6856 & 1571 & 0.6914 & 0.6935 & 0.7451 & $-$0.0010 \\
-projection & text & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1480 & 0.6996 & 0.6870 & 1481 & 0.6932 & 0.6960 & 0.7482 & $-$0.0008 \\
-projection & text & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1640 & 0.6981 & 0.6874 & 1641 & 0.6922 & 0.6942 & 0.7460 & $+$0.0004 \\
+random & leaf & none & 3 & $10^{-3}$ & $10^{-4}$ & 1940 & 0.7018 & 0.6878 & 1941 & 0.6938 & 0.6971 & 0.7513 & $+$0.0011 \\
+random & leaf & loss (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1720 & \textbf{0.7032} & 0.6884 & 1721 & 0.6947 & 0.6986 & 0.7534 & $+$0.0004 \\
+random & leaf & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2090 & 0.7026 & 0.6873 & 2091 & 0.6943 & 0.6973 & 0.7516 & $+$0.0008 \\
 \addlinespace
-projection & text $\cap$ jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1580 & 0.6972 & 0.6857 & 1581 & 0.6914 & 0.6936 & 0.7452 & $-$0.0019 \\
-projection & text $\cap$ jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1480 & 0.6997 & 0.6866 & 1481 & 0.6934 & 0.6962 & 0.7484 & $-$0.0005 \\
-projection & text $\cap$ jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1770 & 0.6983 & 0.6865 & 1771 & 0.6921 & 0.6941 & 0.7459 & $+$0.0005 \\
+random & jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1940 & 0.7015 & 0.6878 & 1941 & 0.6935 & 0.6967 & 0.7513 & $+$0.0008 \\
+random & jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1960 & 0.7029 & 0.6881 & 1961 & 0.6945 & 0.6984 & 0.7533 & $+$0.0002 \\
+random & jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1900 & 0.7020 & 0.6892 & 1901 & 0.6935 & 0.6969 & 0.7517 & $-$0.0001 \\
 \midrule
-PCA & none & none & 3 & $10^{-3}$ & $10^{-4}$ & 1530 & 0.7017 & 0.6884 & 1531 & 0.6942 & 0.6978 & 0.7519 & $+$0.0011 \\
-PCA & none & loss (month) & 1 & $10^{-3}$ & $10^{-5}$ & 450 & 0.7037 & 0.6891 & 451 & 0.6956 & 0.6994 & 0.7535 & $+$0.0016 \\
-PCA & none & edge (month) & 3 & $10^{-2}$ & $10^{-4}$ & 150 & 0.7017 & 0.6890 & 151 & 0.6938 & 0.6975 & 0.7514 & $+$0.0025 \\
+projection & text & none & 3 & $10^{-3}$ & $10^{-4}$ & 2120 & 0.6988 & 0.6871 & 2121 & 0.6914 & 0.6942 & 0.7455 & $-$0.0001 \\
+projection & text & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2800 & 0.7003 & 0.6864 & 2801 & 0.6929 & 0.6958 & 0.7475 & $-$0.0003 \\
+projection & text & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2120 & 0.6992 & 0.6873 & 2121 & 0.6920 & 0.6950 & 0.7462 & $-$0.0002 \\
 \addlinespace
-PCA & text & none & 3 & $10^{-3}$ & $10^{-4}$ & 1500 & 0.7016 & 0.6886 & 1501 & 0.6938 & 0.6975 & 0.7521 & $+$0.0013 \\
-PCA & text & loss (month) & 1 & $10^{-3}$ & $10^{-5}$ & 440 & \textbf{0.7037} & 0.6893 & 441 & 0.6960 & 0.6996 & 0.7537 & $+$0.0020 \\
-PCA & text & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1660 & 0.7017 & 0.6896 & 1661 & 0.6948 & 0.6976 & 0.7523 & $+$0.0030 \\
-\addlinespace
-PCA & text $\cap$ jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1570 & 0.7014 & 0.6882 & 1571 & 0.6941 & 0.6978 & 0.7521 & $+$0.0008 \\
-PCA & text $\cap$ jaccard & loss (month) & 1 & $10^{-3}$ & $10^{-5}$ & 450 & 0.7036 & 0.6894 & 451 & 0.6957 & 0.6995 & 0.7536 & $+$0.0018 \\
-PCA & text $\cap$ jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1340 & 0.7017 & 0.6897 & 1341 & 0.6937 & 0.6974 & 0.7515 & $+$0.0021 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[p]
-\centering
-\small
-\caption{Eedi T34, HiTER with the question text as the starting question embeddings; protocol, student embeddings and question graphs as in Table~2, question texts embedded as in Table~3. Projection: the layer-0 (tangent) vector of question $q$ is $W x_q$, with $x_q$ its fixed text embedding and $W$ a learned $64 \times 384$ matrix shared by all questions. PCA: the layer-0 question vectors start at the first 64 principal components of the text embeddings, scaled to a root mean square of 0.0628 like HiTER's random start, and are then trained freely like HiTER's question embeddings. $\Delta$ HiTER: refit test accuracy minus HiTER (randomly initialised question embeddings) with the same question graph and recency (Table~2).}
-\begin{tabular}{lllcccrcc rccc c}
-\toprule
- & & & \multicolumn{4}{c}{Chosen grid point} & \multicolumn{2}{c}{Train-only} & \multicolumn{4}{c}{Refit (main result)} & \\
-\cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-13}
-Question init & Question graph & Recency & $K$ & lr & L2 & Best ep. & Val & Test & Epochs & Test & Pooled & AUC & $\Delta$ HiTER \\
-\midrule
-projection & none & none & 3 & $10^{-3}$ & $10^{-4}$ & 1990 & 0.6985 & 0.6866 & 1991 & 0.6915 & 0.6942 & 0.7457 & 0.0000 \\
-projection & none & loss (month) & 2 & $10^{-3}$ & $10^{-4}$ & 1280 & 0.6984 & 0.6861 & 1281 & 0.6923 & 0.6951 & 0.7472 & $-$0.0024 \\
-projection & none & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1960 & 0.6990 & 0.6878 & 1961 & 0.6923 & 0.6953 & 0.7466 & $-$0.0019 \\
-\addlinespace
-projection & text & none & 3 & $10^{-3}$ & $10^{-4}$ & 2120 & 0.6988 & 0.6871 & 2121 & 0.6914 & 0.6942 & 0.7455 & $+$0.0002 \\
-projection & text & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2800 & 0.7003 & 0.6864 & 2801 & 0.6929 & 0.6958 & 0.7475 & $-$0.0017 \\
-projection & text & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2120 & 0.6992 & 0.6873 & 2121 & 0.6920 & 0.6950 & 0.7462 & $-$0.0019 \\
-\addlinespace
-projection & text $\cap$ jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1930 & 0.6983 & 0.6870 & 1931 & 0.6914 & 0.6940 & 0.7457 & $-$0.0026 \\
-projection & text $\cap$ jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2250 & 0.7005 & 0.6868 & 2251 & 0.6937 & 0.6968 & 0.7490 & $-$0.0010 \\
-projection & text $\cap$ jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2110 & 0.6987 & 0.6874 & 2111 & 0.6920 & 0.6947 & 0.7465 & $-$0.0022 \\
-\midrule
-PCA & none & none & 2 & $10^{-2}$ & $10^{-4}$ & 130 & 0.7021 & 0.6886 & 131 & 0.6920 & 0.6962 & 0.7510 & $+$0.0005 \\
-PCA & none & loss (month) & 2 & $10^{-3}$ & $10^{-5}$ & 840 & 0.7027 & 0.6899 & 841 & 0.6956 & 0.6993 & 0.7539 & $+$0.0009 \\
-PCA & none & edge (month) & 3 & $10^{-3}$ & $10^{-5}$ & 1680 & 0.7021 & 0.6896 & 1681 & 0.6936 & 0.6970 & 0.7520 & $-$0.0006 \\
-\addlinespace
-PCA & text & none & 3 & $10^{-3}$ & $10^{-5}$ & 1630 & 0.7018 & 0.6882 & 1631 & 0.6929 & 0.6968 & 0.7514 & $+$0.0018 \\
-PCA & text & loss (month) & 2 & $10^{-2}$ & $10^{-5}$ & 100 & \textbf{0.7029} & 0.6904 & 101 & 0.6952 & 0.6994 & 0.7535 & $+$0.0006 \\
-PCA & text & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1630 & 0.7019 & 0.6896 & 1631 & 0.6939 & 0.6974 & 0.7520 & 0.0000 \\
-\addlinespace
-PCA & text $\cap$ jaccard & none & 2 & $10^{-2}$ & $10^{-4}$ & 130 & 0.7021 & 0.6883 & 131 & 0.6924 & 0.6964 & 0.7511 & $-$0.0015 \\
-PCA & text $\cap$ jaccard & loss (month) & 2 & $10^{-3}$ & $10^{-4}$ & 750 & 0.7028 & 0.6897 & 751 & 0.6954 & 0.6992 & 0.7536 & $+$0.0007 \\
-PCA & text $\cap$ jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 1650 & 0.7018 & 0.6894 & 1651 & 0.6936 & 0.6974 & 0.7521 & $-$0.0006 \\
+projection & text $\cap$ jaccard & none & 3 & $10^{-3}$ & $10^{-4}$ & 1930 & 0.6983 & 0.6870 & 1931 & 0.6914 & 0.6940 & 0.7457 & 0.0000 \\
+projection & text $\cap$ jaccard & loss (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2250 & 0.7005 & 0.6868 & 2251 & 0.6937 & 0.6968 & 0.7490 & $+$0.0003 \\
+projection & text $\cap$ jaccard & edge (month) & 3 & $10^{-3}$ & $10^{-4}$ & 2110 & 0.6987 & 0.6874 & 2111 & 0.6920 & 0.6947 & 0.7465 & $-$0.0001 \\
 \bottomrule
 \end{tabular}
 \end{table}

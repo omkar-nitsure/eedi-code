@@ -60,3 +60,6 @@ logs/claims_split_refit/_baselines_filtered
 logs/split_tables_build/
 logs/split_tables_build_usercap/
 logs/split_tables_build_usercap2/
+# Build folders of the merged results tables (diag/make_latex_tables.py, 2026-11-27; local copy of the 21-row generator)
+logs/merge_tables_build/
+logs/tables15_build/
