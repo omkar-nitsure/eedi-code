@@ -1,0 +1,25 @@
+== Fri Dec  4 15:53:40 CET 2026 split_id job 4106911 restart 0 partition preemptable nodes nid006708 OUT=outputs_split_id points 24 refits 2 PER_GPU=3
+-- step 1: prepare, baselines, grid points  15:53:40
+== Fri Dec  4 15:53:40 CET 2026 job 4106911 restart 0 partition preemptable nodes nid006708 (1) PER_GPU=3 THREADS=8 OUT=outputs_split_id TASKS=/users/onitsure/EEDI/jobs/tasks_split_id_points.txt (24) CLAIM=/users/onitsure/EEDI/logs/claims_split_id_points EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=0 MIN_ANSWERS=200 PREPARE_ARGS='--given-split' BASELINE_SETTINGS='All filtered' logs /users/onitsure/EEDI/logs/run_4106911_r0
+nid006708: workers done Fri Dec  4 16:00:10 CET 2026
+srun exit 0 Fri Dec  4 16:00:10 CET 2026
+Fri Dec  4 16:00:11 CET 2026: 24 of 24 tasks done; failures in this job: 0
+2 variants, 24 records checked
+PROBLEMS:
+outputs_split_id/All/lightgcn/signed/qq-none__t-loss-month: missing refit.json
+outputs_split_id/filtered/lightgcn/signed/qq-none__t-loss-month: missing refit.json
+tables: exit 1
+== end Fri Dec  4 16:00:20 CET 2026
+-- step 2: refits  16:00:21
+== Fri Dec  4 16:00:21 CET 2026 job 4106911 restart 0 partition preemptable nodes nid006708 (1) PER_GPU=3 THREADS=8 OUT=outputs_split_id TASKS=/users/onitsure/EEDI/jobs/tasks_split_id_refit.txt (2) CLAIM=/users/onitsure/EEDI/logs/claims_split_id_refit EXTRA='' CHECK_EPOCHS=3000 STOP_CLAIMING_AFTER=0 MIN_ANSWERS=200 PREPARE_ARGS='--given-split' BASELINE_SETTINGS='All filtered' logs /users/onitsure/EEDI/logs/run_4106911_r0
+nid006708: workers done Fri Dec  4 16:01:38 CET 2026
+srun exit 0 Fri Dec  4 16:01:38 CET 2026
+Fri Dec  4 16:01:38 CET 2026: 2 of 2 tasks done; failures in this job: 0
+2 variants, 26 records checked
+CHECK_OK
+tables: exit 0
+== end Fri Dec  4 16:01:47 CET 2026
+-- step 3: check_records  16:01:47
+2 variants, 26 records checked
+CHECK_OK
+== SPLIT_ID_OK Fri Dec  4 16:01:49 CET 2026

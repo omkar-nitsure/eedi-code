@@ -63,3 +63,12 @@ logs/split_tables_build_usercap2/
 # Build folders of the merged results tables (diag/make_latex_tables.py, 2026-11-27; local copy of the 21-row generator)
 logs/merge_tables_build/
 logs/tables15_build/
+# Given-split run of the "> 200 answers" main row (outputs_split_id/: LightGCN, ID question table, no question graph, loss-month;
+# jobs/split_id.sbatch): same rules as outputs_split/
+outputs_split_id/*/pairs_*.npz
+outputs_split_id/**/trainonly/*.npz
+logs/claims_split_id_refit/_prepare
+logs/claims_split_id_refit/_baselines_All
+logs/claims_split_id_refit/_baselines_filtered
+# Exported test predictions with student/question ids and labels (data; regenerate with diag/export_test_predictions.py)
+test_predictions/

@@ -1,0 +1,2 @@
+[All lightgcn signed qq-none t-loss-month] K2_lr0.001_l20.0001: best_epoch 670 val 0.6960 test 0.6910 auc 0.7471 (195s)
+[filtered lightgcn signed qq-none t-loss-month] K1_lr0.001_l21e-05: best_epoch 380 val 0.6838 test 0.6744 auc 0.7415 (37s)

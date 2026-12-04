@@ -1,0 +1,1 @@
+4106911.0 2026-12-04T15:54:22 nid006708 gpu0 w1 --setting All --model lightgcn --design signed --qq none --temporal loss-month --layers 1 --lrs 0.01 --l2s 0.0001 --no-refit

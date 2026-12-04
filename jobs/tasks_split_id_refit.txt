@@ -1,0 +1,2 @@
+--setting All --model lightgcn --design signed --qq none --temporal loss-month
+--setting filtered --model lightgcn --design signed --qq none --temporal loss-month
